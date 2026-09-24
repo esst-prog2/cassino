@@ -5,9 +5,22 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'node_modules', 'public/kartyak', 'playwright-report', 'test-results'] },
+  {
+    ignores: [
+      'dist',
+      'coverage',
+      'node_modules',
+      'public/kartyak',
+      'playwright-report',
+      'test-results',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    files: ['scripts/**/*.mjs', '*.config.js'],
+    languageOptions: { globals: { ...globals.node } },
+  },
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
@@ -29,7 +42,10 @@ export default tseslint.config(
         'error',
         {
           patterns: [
-            { group: ['react', 'react-dom', 'react-router*', '**/ui/**', '**/persistence/**'], message: 'A domain réteg nem függhet UI-tól vagy böngészőtől.' },
+            {
+              group: ['react', 'react-dom', 'react-router*', '**/ui/**', '**/persistence/**'],
+              message: 'A domain réteg nem függhet UI-tól vagy böngészőtől.',
+            },
           ],
         },
       ],

@@ -70,7 +70,7 @@ function lapokIdbol(ids: readonly CardId[]): Card[] {
   return ids.map(cardById);
 }
 
-function utesLapjai(nezet: JatekosNezet, move: Move): { kez: Card[]; asztal: Card[] } {
+function utesLapjai(move: Move): { kez: Card[]; asztal: Card[] } {
   if (move.kind === 'lerakas') {
     return { kez: lapokIdbol([move.kezlap]), asztal: [] };
   }
@@ -88,7 +88,7 @@ interface Prioritas {
 
 function oktatoPrioritas(nezet: JatekosNezet, move: Move): Prioritas {
   const profil = getProfile(nezet.profil);
-  const { kez, asztal } = utesLapjai(nezet, move);
+  const { kez, asztal } = utesLapjai(move);
 
   if (move.kind === 'lerakas') {
     const lap = kez[0] as Card;
@@ -129,7 +129,7 @@ export function oktatoValasztas(nezet: JatekosNezet, lepesek: readonly Move[]): 
 
 export function normalErtekeles(nezet: JatekosNezet, move: Move): number {
   const profil = getProfile(nezet.profil);
-  const { kez, asztal } = utesLapjai(nezet, move);
+  const { kez, asztal } = utesLapjai(move);
 
   if (move.kind === 'lerakas') {
     const lap = kez[0] as Card;
@@ -196,7 +196,7 @@ export function normalValasztas(
 // ---------------------------------------------------------------------------
 
 function magyarazatot(nezet: JatekosNezet, move: Move): BotMagyarazat {
-  const { kez, asztal } = utesLapjai(nezet, move);
+  const { kez, asztal } = utesLapjai(move);
   if (move.kind === 'lerakas') {
     const lap = kez[0] as Card;
     return {

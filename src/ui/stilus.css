@@ -1,0 +1,480 @@
+/*
+ * Mobil-first elrendezés 320 CSS-pixeltől, vízszintes oldalmozgatás nélkül —
+ * QA "Használhatóság 320 CSS-pixel álló nézetben".
+ * A kijelölést nem csak szín jelzi: keret, jelölő ikon és szöveges állapot is.
+ */
+
+:root {
+  --asztal: #14452f;
+  --asztal-sotet: #0f2a1d;
+  --lap: #faf8f4;
+  --szoveg: #f3f6f4;
+  --szoveg-sotet: #16241c;
+  --kiemeles: #f2c14e;
+  --hiba: #ffb4a8;
+  --hiba-hatter: #5a1b13;
+  --info-hatter: #123a4a;
+  --keret: rgba(255, 255, 255, 0.35);
+  --racs: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--asztal-sotet);
+  color: var(--szoveg);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: var(--racs);
+  padding-bottom: calc(var(--racs) + env(safe-area-inset-bottom));
+  max-width: 48rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.rejtett {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.atugras {
+  position: absolute;
+  left: -999px;
+}
+.atugras:focus {
+  position: static;
+  display: inline-block;
+  padding: 0.5rem;
+  background: var(--kiemeles);
+  color: var(--szoveg-sotet);
+}
+
+.fejlec {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem var(--racs);
+  padding-top: calc(0.5rem + env(safe-area-inset-top));
+  background: var(--asztal);
+  border-bottom: 1px solid var(--keret);
+}
+
+.fejlec__cim {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: var(--kiemeles);
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0.5rem 0;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0.75rem 0 0.25rem;
+}
+h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+button,
+.gomb {
+  display: inline-block;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.9rem;
+  margin: 0.2rem 0.2rem 0.2rem 0;
+  border: 1px solid var(--keret);
+  border-radius: 0.5rem;
+  background: #1d5a3d;
+  color: var(--szoveg);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.kiemelt,
+.gomb.kiemelt {
+  background: var(--kiemeles);
+  color: var(--szoveg-sotet);
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kiemeles);
+  outline-offset: 2px;
+}
+
+fieldset {
+  border: 1px solid var(--keret);
+  border-radius: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+label {
+  display: block;
+  padding: 0.35rem 0;
+}
+
+.kapcsolo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 1rem 0;
+}
+
+.sugo {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* --- Játéktér --- */
+
+.jatekter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pontsav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: space-between;
+  background: var(--asztal);
+  border: 1px solid var(--keret);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.pontsav__nev {
+  font-weight: 700;
+  margin-right: 0.35rem;
+}
+
+.pontsav__kozep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cimke {
+  display: inline-block;
+  border: 1px solid var(--keret);
+  border-radius: 0.35rem;
+  padding: 0 0.35rem;
+  font-size: 0.8rem;
+}
+
+.cimke--jatszhato {
+  background: #1d5a3d;
+}
+.cimke--csak-ismerteto {
+  background: #3b3b52;
+}
+
+.sor__cim {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  opacity: 0.9;
+}
+
+.lapsor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 3.5rem;
+}
+
+.lapsor--racs {
+  align-content: flex-start;
+}
+
+.lapsor--atlapolt > * + * {
+  margin-left: -1.1rem;
+}
+
+.talon {
+  font-size: 0.8rem;
+  margin: 0.2rem 0 0;
+  opacity: 0.85;
+}
+
+.ures {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.kartya {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 3.25rem;
+  height: 4.6rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 0.35rem;
+  background: var(--lap);
+  overflow: hidden;
+}
+
+.kartya--kicsi {
+  width: 2.4rem;
+  height: 3.4rem;
+}
+
+.kartya img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kartya__felirat {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--szoveg-sotet);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0.2rem;
+  padding: 0 0.15rem;
+  margin-bottom: 0.1rem;
+}
+
+.kartya__jel {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.15rem;
+  z-index: 2;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--szoveg-sotet);
+}
+
+.kartya--kivalasztva {
+  border-color: var(--kiemeles);
+  transform: translateY(-0.35rem);
+  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.5);
+}
+
+.kartya--szabalyos {
+  border-color: #7fd1a3;
+  border-style: dashed;
+}
+
+.kartya--ajanlott {
+  border-color: #7fd1a3;
+}
+
+.allapotsor {
+  margin: 0;
+  font-size: 0.9rem;
+  min-height: 1.4rem;
+}
+
+.uzenet {
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.uzenet--hiba {
+  background: var(--hiba-hatter);
+  color: var(--hiba);
+  border: 1px solid var(--hiba);
+}
+
+.uzenet--info,
+.uzenet--oktato {
+  background: var(--info-hatter);
+  border: 1px solid var(--keret);
+}
+
+.segitseg {
+  background: #10313f;
+  border: 1px solid var(--keret);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.segitseg ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.muveletsav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.35rem 0 calc(0.35rem + env(safe-area-inset-bottom));
+  background: var(--asztal-sotet);
+  border-top: 1px solid var(--keret);
+}
+
+.muveletsav button {
+  flex: 1 1 auto;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.4rem;
+}
+
+.pontbontas,
+.osszegzo {
+  border: 1px solid var(--keret);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.pontbontas ul,
+.osszegzo ul {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
+}
+
+.leckelista,
+.valtozatlista {
+  padding-left: 1.2rem;
+}
+
+.leckelista li,
+.valtozatlista li {
+  margin: 0.35rem 0;
+}
+
+.leckelista li[data-allapot='zarolt'] {
+  opacity: 0.65;
+}
+
+.statisztika {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.5rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--keret);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+}
+
+.statisztika dt {
+  font-weight: 600;
+}
+.statisztika dd {
+  margin: 0;
+  text-align: right;
+}
+
+.tablazatdoboz {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--keret);
+  padding: 0.3rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sw-jelzes {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem calc(0.5rem + env(safe-area-inset-left))
+    calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--info-hatter);
+  border-top: 1px solid var(--keret);
+  font-size: 0.9rem;
+  z-index: 10;
+}
+
+@media (min-width: 30rem) {
+  .kartya {
+    width: 3.75rem;
+    height: 5.3rem;
+  }
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Mozgáscsökkentési igény tiszteletben tartása. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .kartya--kivalasztva {
+    transform: none;
+  }
+}

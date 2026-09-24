@@ -41,7 +41,7 @@ Jelölés: **[MODELL]** = a műszaki modell (vagy a planning-report eldöntött 
 - **[SAJÁT] Bemondható-e a győzelem soron kívül?** Egyik forrás sem mondja meg, hogy a „Kint
   vagyok” csak a saját körben adható-e le. Döntés: a bemondás bármikor leadható, amíg a játszma
   fut, mert a feltétel a biztos pontokon áll, nem a körön. Hiány: a `Győzelem 11 pontnál,
-  bemondással` szabály nem rendelkezik a bemondás időzítéséről.
+bemondással` szabály nem rendelkezik a bemondás időzítéséről.
 
 - **[SAJÁT] Mit lát a bot a pontállásból?** A `Játékosnézet` entitás „a pontállást” sorolja fel,
   de a lapmemóriát tiltja. Döntés: a nézet csak összesített számokat kap (játszmapont, biztos pont,
@@ -56,6 +56,5 @@ Jelölés: **[MODELL]** = a műszaki modell (vagy a planning-report eldöntött 
   (`src/application/bot.ts`). Hiány: a modell szándékosan nem nevesít súlyokat.
 
 - **[SAJÁT] Az oktató bot prioritássorrendje.** A modell csak „egyszerű, reprodukálható
-  prioritásokat” követel. Döntés: 1. tábla, 2. több pontlapérték, 3. több lap, 4. több pikk,
-  5. stabil lépéskulcs; lerakásnál: 1. ne adjon oda pontlapot, 2. magasabb lapérték, 3. stabil kulcs.
+  prioritásokat” követel. Döntés: 1. tábla, 2. több pontlapérték, 3. több lap, 4. több pikk, 5. stabil lépéskulcs; lerakásnál: 1. ne adjon oda pontlapot, 2. magasabb lapérték, 3. stabil kulcs.
   Hiány: a konkrét sorrend sehol nincs kimondva.

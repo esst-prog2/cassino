@@ -1,0 +1,100 @@
+/**
+ * Hozzáférhető kártyakomponens — QA "Képernyőolvasós azonosíthatóság",
+ * `offline-mobile-pwa` · "Akadálymentes kártyaazonosítás".
+ *
+ * A lap magyar néven azonosítható, billentyűzettel működik, és az állapotát nem csak
+ * szín jelzi: keret, jelölő ikon és szöveges állapot is.
+ */
+
+import type { Card } from '../../domain';
+import { cardName, cardShortLabel } from '../../domain';
+
+export type KartyaAllapot = 'alap' | 'szabalyos' | 'kivalasztva' | 'ajanlott';
+
+export interface KartyaProps {
+  readonly lap: Card;
+  readonly allapot?: KartyaAllapot;
+  readonly hatlap?: boolean;
+  readonly letiltva?: boolean;
+  readonly meret?: 'kicsi' | 'normal';
+  readonly onValaszt?: (lap: Card) => void;
+  readonly leirasToldalek?: string;
+}
+
+const ALLAPOT_SZOVEG: Record<KartyaAllapot, string> = {
+  alap: '',
+  szabalyos: 'szabályos lépés',
+  kivalasztva: 'kiválasztva',
+  ajanlott: 'ajánlott',
+};
+
+const ALLAPOT_JEL: Record<KartyaAllapot, string> = {
+  alap: '',
+  szabalyos: '•',
+  kivalasztva: '✓',
+  ajanlott: '★',
+};
+
+export function kartyaKep(lap: Card): string {
+  return `${import.meta.env.BASE_URL}kartyak/${lap.id}.svg`;
+}
+
+export function hatlapKep(): string {
+  return `${import.meta.env.BASE_URL}kartyak/hatlap.svg`;
+}
+
+export function Kartya({
+  lap,
+  allapot = 'alap',
+  hatlap = false,
+  letiltva = false,
+  meret = 'normal',
+  onValaszt,
+  leirasToldalek,
+}: KartyaProps) {
+  const nev = hatlap ? 'lefordított lap' : cardName(lap);
+  const allapotSzo = ALLAPOT_SZOVEG[allapot];
+  const cimke = [nev, allapotSzo, leirasToldalek].filter(Boolean).join(', ');
+  const osztalyok = [
+    'kartya',
+    `kartya--${meret}`,
+    `kartya--${allapot}`,
+    hatlap ? 'kartya--hatlap' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  if (!onValaszt) {
+    return (
+      <span className={osztalyok} role="img" aria-label={cimke} data-lap={lap.id}>
+        <img src={hatlap ? hatlapKep() : kartyaKep(lap)} alt="" aria-hidden="true" />
+        <span className="kartya__jel" aria-hidden="true">
+          {ALLAPOT_JEL[allapot]}
+        </span>
+        <span className="kartya__felirat" aria-hidden="true">
+          {hatlap ? '' : cardShortLabel(lap)}
+        </span>
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={osztalyok}
+      aria-label={cimke}
+      aria-pressed={allapot === 'kivalasztva'}
+      disabled={letiltva}
+      data-lap={lap.id}
+      onClick={() => onValaszt(lap)}
+    >
+      <img src={hatlap ? hatlapKep() : kartyaKep(lap)} alt="" aria-hidden="true" />
+      <span className="kartya__jel" aria-hidden="true">
+        {ALLAPOT_JEL[allapot]}
+      </span>
+      <span className="kartya__felirat" aria-hidden="true">
+        {hatlap ? '' : cardShortLabel(lap)}
+      </span>
+    </button>
+  );
+}

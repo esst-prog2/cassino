@@ -17,12 +17,7 @@ import type { GameState, PlayerId } from './types';
 import { masikJatekos } from './types';
 
 export type PontKategoria =
-  | 'kartyatobbseg'
-  | 'pikktobbseg'
-  | 'karo10'
-  | 'pikk2'
-  | 'aszok'
-  | 'tablak';
+  'kartyatobbseg' | 'pikktobbseg' | 'karo10' | 'pikk2' | 'aszok' | 'tablak';
 
 export interface PontTetel {
   readonly kategoria: PontKategoria;
@@ -227,8 +222,12 @@ export function pontbontasAllapotbol(
 /**
  * Halmozott biztos pont: a korábbi leosztások lezárt pontjai plusz a folyó leosztás
  * biztos pontjai. A győzelmi bemondás feltétele ezen a számon áll.
+ *
+ * Lezárt leosztásnál a leosztás pontjai már beépültek a játszmapontokba, ezért ott nem
+ * számítjuk kétszer (`leosztasPontozva`).
  */
 export function halmozottBiztosPont(state: GameState, jatekos: PlayerId): number {
+  if (state.leosztasPontozva) return state.jatszmaPontok[jatekos];
   const bontas = pontbontasAllapotbol(state);
   return state.jatszmaPontok[jatekos] + bontas[jatekos].biztos;
 }

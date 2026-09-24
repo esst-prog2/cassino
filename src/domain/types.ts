@@ -21,29 +21,41 @@ export type LeosztasSzakasz =
 
 /** Egy szabályos lépés: ütés vagy — ütés hiányában — egylapos lerakás. */
 export type Move =
-  | { readonly kind: 'utes'; readonly kezlapok: readonly CardId[]; readonly asztaliLapok: readonly CardId[] }
+  | {
+      readonly kind: 'utes';
+      readonly kezlapok: readonly CardId[];
+      readonly asztaliLapok: readonly CardId[];
+    }
   | { readonly kind: 'lerakas'; readonly kezlap: CardId };
 
 /** A felületről érkező szándék. */
 export type Command =
-  | { readonly type: 'utes'; readonly kezlapok: readonly CardId[]; readonly asztaliLapok: readonly CardId[] }
+  | {
+      readonly type: 'utes';
+      readonly kezlapok: readonly CardId[];
+      readonly asztaliLapok: readonly CardId[];
+    }
   | { readonly type: 'lerakas'; readonly kezlap: CardId }
   | { readonly type: 'bemondas' };
 
 /** Elutasítási okkódok; a tartalmi réteg fordítja magyar magyarázattá. */
-export type ReasonCode =
-  | 'NEM_A_JATEKOS_KOVETKEZIK'
-  | 'A_JATSZMA_LEZARULT'
-  | 'URES_KIVALASZTAS'
-  | 'TUL_SOK_KEZLAP'
-  | 'ISMERETLEN_KEZLAP'
-  | 'ISMERETLEN_ASZTALI_LAP'
-  | 'ISMETELT_LAP_A_KIVALASZTASBAN'
-  | 'KEZLAPOK_OSSZEGE_TOBB_MINT_13'
-  | 'OSSZEGEK_NEM_EGYEZNEK'
-  | 'UTES_KOTELEZO'
-  | 'KORAI_BEMONDAS'
-  | 'A_LEOSZTAS_LEZARULT';
+export const REASON_CODE_LISTA = [
+  'NEM_A_JATEKOS_KOVETKEZIK',
+  'A_JATSZMA_LEZARULT',
+  'A_LEOSZTAS_LEZARULT',
+  'URES_KIVALASZTAS',
+  'TUL_SOK_KEZLAP',
+  'ISMERETLEN_KEZLAP',
+  'ISMERETLEN_ASZTALI_LAP',
+  'ISMETELT_LAP_A_KIVALASZTASBAN',
+  'KEZLAPOK_OSSZEGE_TOBB_MINT_13',
+  'OSSZEGEK_NEM_EGYEZNEK',
+  'UTES_KOTELEZO',
+  'KORAI_BEMONDAS',
+  'A_LECKE_MAS_LEPEST_KER',
+] as const;
+
+export type ReasonCode = (typeof REASON_CODE_LISTA)[number];
 
 /** Domain esemény — a reducer ezt állítja elő, mielőtt az új állapotot létrehozná. */
 export type GameEvent =
@@ -59,7 +71,11 @@ export type GameEvent =
     }
   | { readonly type: 'lerakas'; readonly jatekos: PlayerId; readonly kezlap: CardId }
   | { readonly type: 'kezek-felfedve' }
-  | { readonly type: 'maradek-elvitele'; readonly jatekos: PlayerId; readonly lapok: readonly CardId[] }
+  | {
+      readonly type: 'maradek-elvitele';
+      readonly jatekos: PlayerId;
+      readonly lapok: readonly CardId[];
+    }
   | { readonly type: 'leosztas-pontozva'; readonly leosztas: number }
   | { readonly type: 'bemondas'; readonly jatekos: PlayerId }
   | { readonly type: 'jatszma-vege'; readonly gyoztes: PlayerId };
@@ -96,6 +112,8 @@ export interface GameState {
   readonly utolsoUto: PlayerId;
   readonly leosztasKezdo: PlayerId;
   readonly fazis: DealPhase;
+  /** A folyó leosztás pontjai már beépültek a játszmapontokba. */
+  readonly leosztasPontozva: boolean;
   readonly tablaUtan: TablaUtaniAllapot | null;
   readonly kezekFelfedve: boolean;
   readonly akcioSzamlalo: number;
@@ -105,4 +123,9 @@ export interface GameState {
 
 export type CommandResult =
   | { readonly ok: true; readonly state: GameState; readonly esemenyek: readonly GameEvent[] }
-  | { readonly ok: false; readonly reason: ReasonCode; readonly state: GameState; readonly reszletek?: Readonly<Record<string, unknown>> };
+  | {
+      readonly ok: false;
+      readonly reason: ReasonCode;
+      readonly state: GameState;
+      readonly reszletek?: Readonly<Record<string, unknown>>;
+    };

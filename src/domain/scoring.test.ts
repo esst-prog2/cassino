@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { cardById, fullDeck } from './cards';
 import { osszesit, pontoz } from './scoring';
 import type { ProfileId } from './profiles';
-import type { CardId, PlayerId } from './types';
+import type { CardId } from './cards';
+import type { PlayerId } from './types';
 
 function osztas(emberLapok: readonly CardId[]) {
   const ember = emberLapok.map(cardById);

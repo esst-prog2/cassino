@@ -35,29 +35,29 @@
 
 ## 5. Oktatási tartalom és szabályismertetők
 
-- [ ] 5.1 Definiáld a verziózott tutorial-forgatókönyv formátumát és készíts leckéket a lapértékekhez, egylapos és többlapos ütéshez, kötelező ütéshez, táblához, újraosztáshoz, pontozáshoz és bemondáshoz; tartalomteszttel ellenőrizd minden hivatkozott kártya és elfogadott lépés érvényességét.
-- [ ] 5.2 Készíts magyar magyarázatleképezést minden játékosi validációs reason code-hoz; teszttel ellenőrizd, hogy nincs felhasználónak megjelenő, lefordítatlan hibakód.
-- [ ] 5.3 Implementáld a bekapcsolt segítség szabályoskéz- és asztalikombináció-kiemelését a `legalMoves` alapján; komponensteszttel ellenőrizd a fokozatos felfedést és az összegmagyarázatot.
-- [ ] 5.4 Írd meg a magyar, angol–amerikai, Royal, Nordic és Krypkasino strukturált ismertetőjét és forrásjegyzékét; tartalomteszttel ellenőrizd a kötelező összehasonlítási mezőket és a játszható/csak ismertető címkéket.
-- [ ] 5.5 Implementáld a lecketeljesítés, segítséghasználat és a kikapcsolt segítséggel befejezett játszmák számlálásának alkalmazási logikáját; egységteszttel ellenőrizd a folytatást és a külön törölhető tanulási előrehaladást.
+- [x] 5.1 Definiáld a verziózott tutorial-forgatókönyv formátumát és készíts leckéket a lapértékekhez, egylapos és többlapos ütéshez, kötelező ütéshez, táblához, újraosztáshoz, pontozáshoz és bemondáshoz; tartalomteszttel ellenőrizd minden hivatkozott kártya és elfogadott lépés érvényességét.
+- [x] 5.2 Készíts magyar magyarázatleképezést minden játékosi validációs reason code-hoz; teszttel ellenőrizd, hogy nincs felhasználónak megjelenő, lefordítatlan hibakód.
+- [x] 5.3 Implementáld a bekapcsolt segítség szabályoskéz- és asztalikombináció-kiemelését a `legalMoves` alapján; komponensteszttel ellenőrizd a fokozatos felfedést és az összegmagyarázatot.
+- [x] 5.4 Írd meg a magyar, angol–amerikai, Royal, Nordic és Krypkasino strukturált ismertetőjét és forrásjegyzékét; tartalomteszttel ellenőrizd a kötelező összehasonlítási mezőket és a játszható/csak ismertető címkéket.
+- [x] 5.5 Implementáld a lecketeljesítés, segítséghasználat és a kikapcsolt segítséggel befejezett játszmák számlálásának alkalmazási logikáját; egységteszttel ellenőrizd a folytatást és a külön törölhető tanulási előrehaladást.
 
 ## 6. Mobilos felület és játékfolyam
 
-- [ ] 6.1 Készíts mobil-first alkalmazáshéjat kezdőoldallal, tanulás, új játék, folytatás, szabályok és beállítások útvonalakkal; böngészőteszttel ellenőrizd a vissza-/előrenavigációt és a közvetlen útvonalbetöltést.
-- [ ] 6.2 Készíts hozzáférhető kártyakomponenst helyi SVG-képpel, magyar képernyőolvasó-névvel, billentyűzetes működéssel és nem csak színre épülő állapotjelzéssel; komponensteszttel ellenőrizd a neveket és interakciókat.
-- [ ] 6.3 Készíts reszponzív játéktáblát a gépi kéz, talon, asztal, emberi kéz, pontállás és műveletsáv számára; vizuális vagy Playwright-teszttel ellenőrizd 320, 375 és 768 CSS-pixel szélességen vízszintes oldalmozgatás nélkül.
-- [ ] 6.4 Implementáld a kéz- és asztali lapok kijelölését, ütés megerősítését, lerakást, segítségkérést és „Kint vagyok” műveletet; komponens- és integrációs tesztekkel ellenőrizd a szabályos és elutasított folyamatokat.
-- [ ] 6.5 Kösd be a botkört gondolkodási állapottal és az oktató magyarázattal; fake-timer teszttel ellenőrizd, hogy a felület nem blokkol és a játékos nem léphet a bot köre alatt.
-- [ ] 6.6 Készíts leosztás- és játszmaösszegző nézetet tételes pontbontással, új játék és visszanézés lehetőségével; integrációs teszttel ellenőrizd mindkét pontozási profilt.
-- [ ] 6.7 Készíts beállítási, szabályprofil-, bot-szintválasztó és segítség-kapcsoló felületet; teszttel ellenőrizd, hogy a profilváltás csak új játszmára hat, az aktív profil játék közben látható, a segítség alapértelmezésben be van kapcsolva, játék közben bármikor átállítható, és a szintválasztás ettől független.
-- [ ] 6.8 Kösd be a vezetett leckéket és a tanulási áttekintőt; end-to-end teszttel ellenőrizd egy lecke teljesítését, a következő feloldását és a visszatérés utáni állapotot.
+- [x] 6.1 Készíts mobil-first alkalmazáshéjat kezdőoldallal, tanulás, új játék, folytatás, szabályok és beállítások útvonalakkal; böngészőteszttel ellenőrizd a vissza-/előrenavigációt és a közvetlen útvonalbetöltést.
+- [x] 6.2 Készíts hozzáférhető kártyakomponenst helyi SVG-képpel, magyar képernyőolvasó-névvel, billentyűzetes működéssel és nem csak színre épülő állapotjelzéssel; komponensteszttel ellenőrizd a neveket és interakciókat.
+- [x] 6.3 Készíts reszponzív játéktáblát a gépi kéz, talon, asztal, emberi kéz, pontállás és műveletsáv számára; vizuális vagy Playwright-teszttel ellenőrizd 320, 375 és 768 CSS-pixel szélességen vízszintes oldalmozgatás nélkül.
+- [x] 6.4 Implementáld a kéz- és asztali lapok kijelölését, ütés megerősítését, lerakást, segítségkérést és „Kint vagyok” műveletet; komponens- és integrációs tesztekkel ellenőrizd a szabályos és elutasított folyamatokat.
+- [x] 6.5 Kösd be a botkört gondolkodási állapottal és az oktató magyarázattal; fake-timer teszttel ellenőrizd, hogy a felület nem blokkol és a játékos nem léphet a bot köre alatt.
+- [x] 6.6 Készíts leosztás- és játszmaösszegző nézetet tételes pontbontással, új játék és visszanézés lehetőségével; integrációs teszttel ellenőrizd mindkét pontozási profilt.
+- [x] 6.7 Készíts beállítási, szabályprofil-, bot-szintválasztó és segítség-kapcsoló felületet; teszttel ellenőrizd, hogy a profilváltás csak új játszmára hat, az aktív profil játék közben látható, a segítség alapértelmezésben be van kapcsolva, játék közben bármikor átállítható, és a szintválasztás ettől független.
+- [x] 6.8 Kösd be a vezetett leckéket és a tanulási áttekintőt; end-to-end teszttel ellenőrizd egy lecke teljesítését, a következő feloldását és a visszatérés utáni állapotot.
 
 ## 7. Helyi mentés, assetek és PWA
 
-- [ ] 7.1 Implementáld a verziózott helyi adattárat az aktív játszma, beállítások, tanulási előrehaladás és statisztika külön rekordjaival; egységteszttel ellenőrizd a round-trip mentést és a sérült vagy ismeretlen verzió biztonságos kezelését.
-- [ ] 7.2 Kösd be az automatikus játékmentést, a folytatást, valamint a részleges és teljes adattörlést; böngészőteszttel ellenőrizd az oldal-újratöltés utáni konzisztens folytatást és a megerősített törlést.
-- [ ] 7.3 Szerezd be a `https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards` tároló kész, 54 lapos CC0/közkincs SVG-kártyakészletét, helyezd el helyileg, és mellékeld a forrás- és licencdokumentumot; ellenőrizd, hogy mind az 52 használt lap és a hátlap buildelhető külső URL nélkül.
-- [ ] 7.4 Készíts PWA-manifesztet, maszkolható és szabványos ikonokat, theme/safe-area beállításokat és standalone módot; PWA-audittal ellenőrizd a telepíthetőségi feltételeket HTTPS production builden.
+- [x] 7.1 Implementáld a verziózott helyi adattárat az aktív játszma, beállítások, tanulási előrehaladás és statisztika külön rekordjaival; egységteszttel ellenőrizd a round-trip mentést és a sérült vagy ismeretlen verzió biztonságos kezelését.
+- [x] 7.2 Kösd be az automatikus játékmentést, a folytatást, valamint a részleges és teljes adattörlést; böngészőteszttel ellenőrizd az oldal-újratöltés utáni konzisztens folytatást és a megerősített törlést.
+- [x] 7.3 Szerezd be a `https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards` tároló kész, 54 lapos CC0/közkincs SVG-kártyakészletét, helyezd el helyileg, és mellékeld a forrás- és licencdokumentumot; ellenőrizd, hogy mind az 52 használt lap és a hátlap buildelhető külső URL nélkül.
+- [x] 7.4 Készíts PWA-manifesztet, maszkolható és szabványos ikonokat, theme/safe-area beállításokat és standalone módot; PWA-audittal ellenőrizd a telepíthetőségi feltételeket HTTPS production builden.
 - [ ] 7.5 Állítsd be a verziózott service worker cache-t az alkalmazáshéjhoz, leckékhez, szabályokhoz és kártyákhoz, régi-cache takarítással és frissítési jelzéssel; production Playwright-teszttel ellenőrizd az első betöltés utáni teljes offline újranyitást.
 
 ## 8. Hozzáférhetőség és kiadási ellenőrzés

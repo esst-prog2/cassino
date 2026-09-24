@@ -5,3 +5,4 @@ export * from './types';
 export * from './moves';
 export * from './scoring';
 export * from './engine';
+export * from './allapot';

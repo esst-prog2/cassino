@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      'virtual:pwa-register/react': new URL('./src/test/pwaStub.ts', import.meta.url).pathname,
+    },
+  },
   test: {
     globals: true,
     projects: [

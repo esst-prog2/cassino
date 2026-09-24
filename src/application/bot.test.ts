@@ -77,7 +77,7 @@ describe('Oktató szint (tasks 4.2)', () => {
     expect(d.magyarazat).not.toBeNull();
     expect(d.magyarazat?.osszeg).toBe(11);
     expect(d.magyarazat?.kezlapok).toEqual(['kőr bubi']);
-    expect(d.magyarazat?.asztaliLapok.sort()).toEqual(['káró ötös', 'treff hatos']);
+    expect([...(d.magyarazat?.asztaliLapok ?? [])].sort()).toEqual(['káró ötös', 'treff hatos']);
   });
 
   it('kikapcsolt segítségnél az oktató szint sem magyaráz', () => {

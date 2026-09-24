@@ -32,10 +32,7 @@ describe('Modulhatárok (tasks 1.4)', () => {
     const tiltott = /^(react|react-dom|react-router|@testing-library)/;
     for (const fajl of fajlok(join(GYOKER, 'domain'))) {
       for (const imp of importok(readFileSync(fajl, 'utf8'))) {
-        expect(
-          tiltott.test(imp),
-          `${relative(GYOKER, fajl)} tiltott importja: ${imp}`,
-        ).toBe(false);
+        expect(tiltott.test(imp), `${relative(GYOKER, fajl)} tiltott importja: ${imp}`).toBe(false);
         expect(
           /\.\.\/(ui|persistence|application|content)/.test(imp),
           `${relative(GYOKER, fajl)} felső rétegre hivatkozik: ${imp}`,

@@ -11,10 +11,7 @@ function biztosPontosAllapot(tablaszam: number, profil: ProfileId = '3+1', jatsz
     kezek: { ember: ['K5'], gep: ['T5'] },
     asztal: ['K7'],
     gyujtott: { ember: ['P1', 'K1', 'R1', 'T1', 'R10', 'P2'], gep: [] },
-    tablak: Array.from({ length: tablaszam }, (_, i) => ({
-      jatekos: 'ember' as const,
-      akcioSorszam: i + 1,
-    })),
+    tablak: { ember: tablaszam },
     jatszmaPontok: { ember: jatszmaPont, gep: 0 },
     soronLevo: 'ember',
   });

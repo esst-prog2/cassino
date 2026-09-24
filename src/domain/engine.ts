@@ -63,6 +63,7 @@ function uresAllapot(profil: ProfileId): GameState {
     utolsoUto: 'ember',
     leosztasKezdo: 'ember',
     fazis: 'normal-akcio',
+    leosztasPontozva: false,
     tablaUtan: null,
     kezekFelfedve: false,
     akcioSzamlalo: 0,
@@ -105,6 +106,7 @@ function oszdALeosztast(state: GameState, kezdo: PlayerId, random: RandomSource)
     utolsoUto: kezdo,
     leosztasKezdo: kezdo,
     fazis: 'normal-akcio',
+    leosztasPontozva: false,
     tablaUtan: null,
     kezekFelfedve: false,
     akcioSzamlalo: 0,
@@ -132,7 +134,10 @@ export function szabalyosLepesek(state: GameState, jatekos: PlayerId): Move[] {
 export function leosztasSzakasz(state: GameState): LeosztasSzakasz {
   if (state.fazis === 'pontozva' || state.fazis === 'jatszma-vege') return state.fazis;
   if (state.kezekFelfedve) return 'nyilt-utolso-kor';
-  if (state.kezek[masikJatekos(state.soronLevo)].length === 0 && state.kezek[state.soronLevo].length > 0)
+  if (
+    state.kezek[masikJatekos(state.soronLevo)].length === 0 &&
+    state.kezek[state.soronLevo].length > 0
+  )
     return 'varakozas';
   return state.fazis;
 }
@@ -285,7 +290,10 @@ function alkalmazUtes(
     akcioSzamlalo,
   };
   if (tablaLett) {
-    kozbenso = { ...kozbenso, tablak: [...kozbenso.tablak, { jatekos, akcioSorszam: akcioSzamlalo }] };
+    kozbenso = {
+      ...kozbenso,
+      tablak: [...kozbenso.tablak, { jatekos, akcioSorszam: akcioSzamlalo }],
+    };
   }
 
   const esemeny: GameEvent = {
@@ -432,7 +440,7 @@ function leosztasLezarasa(state: GameState, esemenyek: GameEvent[]): GameState {
   };
   esemenyek.push({ type: 'leosztas-pontozva', leosztas: aktual.leosztasSorszam });
 
-  return { ...aktual, fazis: 'pontozva', jatszmaPontok, tablaUtan: null };
+  return { ...aktual, fazis: 'pontozva', leosztasPontozva: true, jatszmaPontok, tablaUtan: null };
 }
 
 // ---------------------------------------------------------------------------
