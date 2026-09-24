@@ -58,3 +58,59 @@ bemondással` szabály nem rendelkezik a bemondás időzítéséről.
 - **[SAJÁT] Az oktató bot prioritássorrendje.** A modell csak „egyszerű, reprodukálható
   prioritásokat” követel. Döntés: 1. tábla, 2. több pontlapérték, 3. több lap, 4. több pikk, 5. stabil lépéskulcs; lerakásnál: 1. ne adjon oda pontlapot, 2. magasabb lapérték, 3. stabil kulcs.
   Hiány: a konkrét sorrend sehol nincs kimondva.
+
+- **[SAJÁT] A lecke-sorrend és a feloldás feltétele.** A `Lecke` entitás, a
+  `Lecke-forgatókönyv formátum` interfész és a `A lecke állapotai` állapotgép is kimondja,
+  hogy a leckék száma és sorrendje egyik forrásban sem szerepel (planning-report, 14. nyitott
+  kérdés). Döntés: nyolc lecke a követelmény fogalmi sorrendjében (lapértékek, egylapos ütés,
+  többlapos ütés, kötelező ütés, tábla, újraosztás, pontozás, bemondás), lineáris feloldással:
+  az előző teljesítése oldja fel a következőt. Hiány: a lecketérkép sehol nincs leírva.
+
+- **[SAJÁT] A lecke csak a tanított lépést fogadja el.** Egyik forrás sem mondja meg, mi
+  történik, ha a tanuló szabályos, de nem a tanított lépést teszi. Döntés: a motor validációja
+  lefut, és ha a lépés szabályos, de nem az elfogadottak közé tartozik, külön okkód
+  (`A_LECKE_MAS_LEPEST_KER`) magyarázza el, hogy most más a gyakorlat — büntetés nélkül.
+
+- **[SAJÁT] Mi történik futó játszmával a frissítés aktiválásakor?** A planning-report 13.
+  nyitott kérdése; az `Alkalmazáshéj-gyorsítótár` interfész is hibaágként hagyja nyitva.
+  Döntés: a service worker soha nem aktiválódik magától (`skipWaiting: false`,
+  `clientsClaim: false`); a felület „Új verzió érhető el” jelzést ad, és a frissítés a
+  játékos kifejezett kattintására fut le. Hiány: a viselkedés nincs követelményben rögzítve.
+
+- **[SAJÁT] Mi történik, ha a helyi tár nem elérhető vagy betelt?** A `Verziózott helyi
+adattár` interfész nyitva hagyja (planning-report, 12. nyitott kérdés). Döntés: az írás és
+  az olvasás soha nem dob, hanem `nem-elerheto` státuszt ad; az alkalmazás ilyenkor is
+  játszható marad memóriában, és a kezdőoldal jelzi, hogy a haladás csak a munkamenetig
+  őrződik meg.
+
+- **[SAJÁT] Útválasztás: hash-alapú.** A `design.md` navigációs fallbacket említ, de nem
+  dönti el a routing formáját. Döntés: `HashRouter`, mert így a mély útvonalak szerveroldali
+  átirányítás nélkül, tetszőleges statikus tárhelyről és offline is betöltődnek.
+
+- **[SAJÁT] A statisztika („helyi eredmények”) tartalma.** A planning-report 17. nyitott
+  kérdése szerint egyik forrás sem definiálja. Döntés: lejátszott játszmák, megnyert
+  játszmák és az összegyűjtött táblák száma külön, verziózott rekordban; a „segítség nélkül
+  befejezett játszmák” számláló a tanulási előrehaladásban marad, ahogy a user story kéri.
+
+- **[SAJÁT] A gép gondolkodási ideje.** A `A gépi lépés válaszideje` minőségi jellemző 1
+  másodperces keretet ad, de referenciakészülék nélkül (planning-report, 21. nyitott kérdés).
+  Döntés: 450 ms-os, látható „gondolkodik” állapot, a döntés maga ennél nagyságrendekkel
+  gyorsabb; a teszt méri, hogy a választás 1 másodpercen belül marad.
+
+- **[SAJÁT] A termék szava a bemondásra.** A `Kint vagyok` glosszárium-node rögzíti, hogy a
+  narratíva „Ausz”-t is ad, és ez nincs eldöntve (planning-report, 20. nyitott kérdés).
+  Döntés: mindenütt „Kint vagyok”, ahogy a change használja.
+
+- **[SAJÁT] A célok mérőszámai.** A planning-report 1. nyitott kérdése: egyik forrás sem ad
+  alap- és célértéket. Döntés: nem találtam ki számokat; a kezdőoldal a tényleges helyi
+  értékeket mutatja (teljesített leckék, lejátszott és megnyert játszmák, segítség nélkül
+  befejezett játszmák), mérési cél nélkül. Hiány: a célok továbbra sem ellenőrizhetők.
+
+- **[SAJÁT] Konkrét szabályforrások.** A `A szabályismertetők forrásainak feltüntetése`
+  szabály kötelezi a forrásmegjelölést, de listát nem ad (planning-report, 18. nyitott
+  kérdés); a narratíva a MEK-et és a Pagatot említi. Döntés: magyar Wikipédia-szócikk, MEK és
+  Pagat a magyar változathoz, Pagat a nemzetközi változatokhoz.
+
+- **[SAJÁT] A service worker banner elhelyezése.** Nem specifikációs kérdés, de a 320
+  pixeles nézetben a fixen pozicionált sáv eltakarta a műveleteket. Döntés: `sticky`
+  pozíció, hogy a sáv helyet foglaljon és ne takarjon tartalmat.

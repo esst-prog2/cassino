@@ -9,6 +9,7 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:4173',
+    testIdAttribute: 'data-teszt',
     trace: 'on-first-retry',
   },
   projects: [

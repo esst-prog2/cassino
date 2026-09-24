@@ -332,7 +332,12 @@ export function Szabalyok() {
         ))}
       </ul>
       <h2>Összehasonlítás</h2>
-      <div className="tablazatdoboz">
+      <div
+        className="tablazatdoboz"
+        tabIndex={0}
+        role="region"
+        aria-label="Összehasonlító táblázat"
+      >
         <table>
           <caption>A változatok legfontosabb eltérései</caption>
           <thead>

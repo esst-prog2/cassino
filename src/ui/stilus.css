@@ -437,9 +437,8 @@ td {
 }
 
 .sw-jelzes {
-  position: fixed;
-  left: 0;
-  right: 0;
+  /* Sticky, nem fixed: így helyet foglal, és nem takarja el a tartalmat. */
+  position: sticky;
   bottom: 0;
   display: flex;
   flex-wrap: wrap;

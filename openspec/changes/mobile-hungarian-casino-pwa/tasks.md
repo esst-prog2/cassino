@@ -3,7 +3,7 @@
 ## 1. Projektalap és minőségi kapuk
 
 - [x] 1.1 Hozd létre a Vite + React + TypeScript alkalmazást a projekt gyökerében, és ellenőrizd, hogy a fejlesztői szerver és a production build is hibamentesen elindul.
-- [ ] 1.2 Állítsd be a Vitest, Testing Library és Playwright tesztkörnyezetet, és ellenőrizd egy-egy minimális unit-, komponens- és böngészőteszttel mindhárom futtatót.
+- [x] 1.2 Állítsd be a Vitest, Testing Library és Playwright tesztkörnyezetet, és ellenőrizd egy-egy minimális unit-, komponens- és böngészőteszttel mindhárom futtatót.
 - [x] 1.3 Állíts be formázási, lintelési és szigorú TypeScript-ellenőrzést, és ellenőrizd, hogy a tiszta projekt minden minőségi parancson átmegy.
 - [x] 1.4 Alakítsd ki a `domain`, `application`, `content`, `persistence` és `ui` modulhatárokat, és architektúrateszttel vagy importszabállyal ellenőrizd, hogy a `domain` nem függ React- vagy böngésző-API-tól.
 
@@ -58,12 +58,12 @@
 - [x] 7.2 Kösd be az automatikus játékmentést, a folytatást, valamint a részleges és teljes adattörlést; böngészőteszttel ellenőrizd az oldal-újratöltés utáni konzisztens folytatást és a megerősített törlést.
 - [x] 7.3 Szerezd be a `https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards` tároló kész, 54 lapos CC0/közkincs SVG-kártyakészletét, helyezd el helyileg, és mellékeld a forrás- és licencdokumentumot; ellenőrizd, hogy mind az 52 használt lap és a hátlap buildelhető külső URL nélkül.
 - [x] 7.4 Készíts PWA-manifesztet, maszkolható és szabványos ikonokat, theme/safe-area beállításokat és standalone módot; PWA-audittal ellenőrizd a telepíthetőségi feltételeket HTTPS production builden.
-- [ ] 7.5 Állítsd be a verziózott service worker cache-t az alkalmazáshéjhoz, leckékhez, szabályokhoz és kártyákhoz, régi-cache takarítással és frissítési jelzéssel; production Playwright-teszttel ellenőrizd az első betöltés utáni teljes offline újranyitást.
+- [x] 7.5 Állítsd be a verziózott service worker cache-t az alkalmazáshéjhoz, leckékhez, szabályokhoz és kártyákhoz, régi-cache takarítással és frissítési jelzéssel; production Playwright-teszttel ellenőrizd az első betöltés utáni teljes offline újranyitást.
 
 ## 8. Hozzáférhetőség és kiadási ellenőrzés
 
-- [ ] 8.1 Ellenőrizd és javítsd a teljes billentyűzetes használatot, fókuszsorrendet, élő státuszüzeneteket, kontrasztot és `prefers-reduced-motion` viselkedést; automatizált accessibility audit és manuális billentyűzetes próba legyen hibamentes.
-- [ ] 8.2 Készíts végponttól végpontig tesztet a tutorial első leckéjére, a segítség játék közbeni ki- és visszakapcsolására, egy teljes játszmára és a „Kint vagyok” lezárásra; ellenőrizd, hogy a tesztek mobil viewporton stabilan átmennek.
-- [ ] 8.3 Ellenőrizd production buildben, hogy játék és tanulás közben nincs backend-, analitikai vagy külső assetkérés; hálózati naplóteszttel igazold, hogy az első cache-elés után offline működik.
-- [ ] 8.4 Futtasd a teljes typecheck, lint, unit, komponens, end-to-end, production build és OpenSpec-validációs parancsokat; csak akkor jelöld késznek, ha minden ellenőrzés hibamentes.
-- [ ] 8.5 Dokumentáld a helyi fejlesztést, tesztelést, statikus telepítést, szabályforrásokat és assetlicencet a README-ben; friss környezetből követett dokumentációval ellenőrizd a build reprodukálhatóságát.
+- [x] 8.1 Ellenőrizd és javítsd a teljes billentyűzetes használatot, fókuszsorrendet, élő státuszüzeneteket, kontrasztot és `prefers-reduced-motion` viselkedést; automatizált accessibility audit és manuális billentyűzetes próba legyen hibamentes.
+- [x] 8.2 Készíts végponttól végpontig tesztet a tutorial első leckéjére, a segítség játék közbeni ki- és visszakapcsolására, egy teljes játszmára és a „Kint vagyok” lezárásra; ellenőrizd, hogy a tesztek mobil viewporton stabilan átmennek.
+- [x] 8.3 Ellenőrizd production buildben, hogy játék és tanulás közben nincs backend-, analitikai vagy külső assetkérés; hálózati naplóteszttel igazold, hogy az első cache-elés után offline működik.
+- [x] 8.4 Futtasd a teljes typecheck, lint, unit, komponens, end-to-end, production build és OpenSpec-validációs parancsokat; csak akkor jelöld késznek, ha minden ellenőrzés hibamentes.
+- [x] 8.5 Dokumentáld a helyi fejlesztést, tesztelést, statikus telepítést, szabályforrásokat és assetlicencet a README-ben; friss környezetből követett dokumentációval ellenőrizd a build reprodukálhatóságát.
