@@ -7,7 +7,7 @@ title: A normál szint értékelési szempontjai
 
 ## Rule
 
-A normál szint a szabályos lépéseket legalább a közvetlen pontszerzés, a tábla, a megszerzett kártyák és pikkek száma, valamint az ellenfélnek hagyott következő helyzet alapján értékeli. Azonos értékelésű lépések közül változatosan választ, szabálytalan vagy rejtett információn alapuló lépés nélkül. Normál játékmódban ez a szint játszik.
+A normál szint a szabályos lépéseket legalább a közvetlen pontszerzés, a tábla, a megszerzett kártyák és pikkek száma, valamint az ellenfélnek hagyott következő helyzet alapján értékeli. Azonos értékelésű lépések közül változatosan választ, szabálytalan vagy rejtett információn alapuló lépés nélkül. A lépéseihez nem fűz magyarázatot.
 
 ## Rationale
 
@@ -15,7 +15,7 @@ A magyar Kaszinóban a pont nem csak az ütés tényéből jön, hanem abból, m
 
 ## Scope
 
-A normál nehézségi szint a három szint közül, gyakorló és normál módban egyaránt. A bot nem törekszik tökéletes, teljes játékfát kereső játékra, és lapot nem számol.
+A normál nehézségi szint a két szint közül; bármelyik játszmában választható, a segítség állásától függetlenül. A bot nem törekszik tökéletes, teljes játékfát kereső játékra, és lapot nem számol.
 
 ## Derivation
 
@@ -23,7 +23,5 @@ Level: stated
 Source: change/specs/computer-opponent/spec.md · Normál ellenfél
 Source: change/design.md · Goals / Non-Goals
 Source: operátori döntés (2026-09-24) · 10. döntés
-Source: operátori döntés (2026-09-24) · 12. döntés
-Decided-by: agent-proposed-human-approved
-Quote: 10. döntés — „Három botszint van: oktató, könnyű, normál. (A change ma csak kettőt ismer — a „könnyű” visszakerül.)”
-Quote: 12. döntés — „Az oktató bot csak gyakorló módban választható; normál módban a normál bot játszik.”
+Decided-by: human
+Quote: 10. döntés — „botszintek: KETTŐ, nem három. Marad az oktató és a normál szint.”

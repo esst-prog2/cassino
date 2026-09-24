@@ -43,5 +43,5 @@ Source: operátori döntés (2026-09-24) · 6. döntés
 Source: operátori döntés (2026-09-24) · 11. döntés
 Decided-by: human
 Quote: 6. döntés — „Egy akció pontosan egy asztali készletet visz el; ugyanaz a készlet más kézlappal külön lépésnek számít.”
-Quote: 11. döntés — „A kijátszott kézlapok összegére a 13-as korlát kivétel nélkül érvényes.”
+Quote: 11. döntés — „a 13-as korlát szigorú, kivétel nélkül.”
 Inferred: A hibaágakat a designból és a szabálykövetelményekből állítottam össze; interfészhibákat egyik forrás sem sorol fel.

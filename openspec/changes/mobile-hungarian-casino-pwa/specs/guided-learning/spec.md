@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Interaktív tanulási utat biztosít, amely a teljesen kezdő játékost rögzített példákból a segítséggel, majd segítség nélkül lejátszott Kaszinó-partikig vezeti.
+Interaktív tanulási utat biztosít, amely a teljesen kezdő játékost rögzített példákból a bekapcsolt, majd a saját döntésből kikapcsolt segítséggel lejátszott Kaszinó-partikig vezeti.
 
 ## ADDED Requirements
 
@@ -18,10 +18,10 @@ A rendszer SHALL rövid, interaktív leckékben bemutatni a kártyaértékeket, 
 - **THEN** a rendszer teljesítettként jelöli a leckét és elérhetővé teszi a következő tanulási lépést
 
 ### Requirement: Szabályos lépések felfedezése
-A rendszer SHALL a gyakorlómódban kérésre megjelölni az összes szabályos kézlapválasztást, majd a kiválasztott kézlapokhoz tartozó szabályos asztali kombinációkat.
+A rendszer SHALL bekapcsolt segítség mellett megjelölni az összes szabályos kézlapválasztást, majd a kiválasztott kézlapokhoz tartozó szabályos asztali kombinációkat.
 
-#### Scenario: Segítség kérése a kézhez
-- **WHEN** a játékos a saját körében segítséget kér
+#### Scenario: Szabályos lépések megjelölése
+- **WHEN** a játékos bekapcsolt segítséggel a saját körébe kerül
 - **THEN** a rendszer kiemeli azokat a kézlapokat vagy kézlap-kombinációkat, amelyekkel szabályos ütés hajtható végre, illetve ütés hiányában jelzi a lerakási lehetőséget
 
 #### Scenario: Kombináció magyarázata
@@ -39,23 +39,31 @@ A rendszer SHALL minden elutasított játékosi művelethez rövid, a konkrét �
 - **WHEN** a játékos lerakást választ, miközben van szabályos ütése
 - **THEN** a rendszer jelzi a kötelező ütés szabályát és lehetőséget ad a szabályos kombinációk megtekintésére
 
-### Requirement: Segítségi szintek
-A rendszer SHALL külön gyakorló és normál módot biztosítani. A gyakorlómód SHALL proaktív szabályjelzéseket és opcionális lépésjavaslatot adni, míg a normál mód SHALL csak kérésre mutatni segítséget, és alaphelyzetben nem fedheti fel a lehetséges lépéseket. A magyarázó, oktató szintű gépi ellenfél csak gyakorlómódban SHALL választható lenni; normál módban a normál szintű gépi ellenfél játszik, hogy a bot magyarázata ne szivárogtasson szabálytippet.
+### Requirement: Kapcsolható segítség
+A rendszer SHALL a segítséget alapértelmezésben bekapcsolva indítani, és a játékos SHALL azt bármikor — játék közben is — ki- és visszakapcsolni. Bekapcsolt segítségnél a rendszer SHALL megmutatni a szabályos lépéseket és elmagyarázni, mit tehet a játékos; kikapcsolt segítségnél nem SHALL ilyet adni, és nem SHALL felfedni a lehetséges lépéseket. A segítség állapota MUST független lenni a gépi nehézségi szinttől, és a rendszer egyik állapotban sem SHALL a játékos helyett lépni.
 
-#### Scenario: Gyakorlómód
-- **WHEN** a játékos gyakorlómódban kerül új döntési helyzetbe
-- **THEN** a rendszer jelzi a releváns szabályt, de a játékos helyett nem hajtja végre a lépést
+#### Scenario: Bekapcsolt segítség
+- **WHEN** a játékos bekapcsolt segítséggel kerül új döntési helyzetbe
+- **THEN** a rendszer megmutatja a szabályos lépéseket, jelzi a releváns szabályt, de a játékos helyett nem hajtja végre a lépést
 
-#### Scenario: Normál mód
-- **WHEN** a játékos normál módban kerül új döntési helyzetbe és nem kér segítséget
-- **THEN** a rendszer nem emeli ki automatikusan a szabályos lépéseket
+#### Scenario: Kikapcsolt segítség
+- **WHEN** a játékos kikapcsolt segítséggel kerül új döntési helyzetbe
+- **THEN** a rendszer nem emeli ki a szabályos lépéseket és nem magyarázza el, mit tehet a játékos
 
-#### Scenario: Oktató bot csak gyakorlómódban
-- **WHEN** a játékos normál módban indít játszmát
-- **THEN** a rendszer a normál szintű gépi ellenfelet állítja be, és az oktató szintet nem kínálja fel
+#### Scenario: A segítség kikapcsolása játék közben
+- **WHEN** a játékos egy folyamatban lévő játszmában kikapcsolja a segítséget
+- **THEN** a játszma megszakítás nélkül folytatódik, és a rendszer a következő döntési helyzettől kezdve nem fed fel szabályos lépést
+
+#### Scenario: A segítség visszakapcsolása játék közben
+- **WHEN** a játékos egy folyamatban lévő játszmában visszakapcsolja a segítséget
+- **THEN** a rendszer a soron következő döntéstől kezdve újra megmutatja a szabályos lépéseket, a játszma állapotának változtatása nélkül
+
+#### Scenario: A segítség független a gépi szinttől
+- **WHEN** a játékos kikapcsolt segítséggel, oktató szintű gépi ellenfél ellen játszik
+- **THEN** a rendszer sem a felületen, sem a gép lépéséhez fűzött magyarázatban nem fed fel szabályos lépést, és a szint választhatósága nem szűkül
 
 ### Requirement: Tanulási előrehaladás
-A rendszer SHALL helyben megőrizni a leckék teljesítését, az igénybe vett segítségeket és a befejezett gyakorlójátékok számát. A játékos SHALL képes lenni ezt az előrehaladást törölni.
+A rendszer SHALL helyben megőrizni a leckék teljesítését, az igénybe vett segítségeket és a kikapcsolt segítséggel befejezett játszmák számát. A játékos SHALL képes lenni ezt az előrehaladást törölni.
 
 #### Scenario: Visszatérés a tanuláshoz
 - **WHEN** a játékos később ugyanazon az eszközön újra megnyitja az alkalmazást

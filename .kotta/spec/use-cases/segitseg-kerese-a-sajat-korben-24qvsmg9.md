@@ -18,7 +18,7 @@ A játékos a saját körében segítséget kér, és a rendszer a szabálymotor
 ## Preconditions
 
 - A játékos van soron.
-- A gyakorlómód vagy a segítségkérés elérhető az aktuális módban.
+- A segítség be van kapcsolva, vagy a játékos bekapcsolja.
 
 ## Main success scenario
 
@@ -31,12 +31,12 @@ A játékos a saját körében segítséget kér, és a rendszer a szabálymotor
 ## Alternatives
 
 - 2a. Nincs szabályos ütés: a rendszer a lerakási lehetőséget jelzi.
-- 1a. Normál módban a rendszer alaphelyzetben nem emeli ki a lehetséges lépéseket; csak kérésre mutat segítséget.
+- 1a. Kikapcsolt segítségnél a rendszer nem emeli ki a lehetséges lépéseket; a játékos a kapcsolóval bármikor visszakapcsolhatja a segítséget.
 
 ## Derivation
 
 Level: stated
 Source: change/specs/guided-learning/spec.md · Szabályos lépések felfedezése
-Source: change/specs/guided-learning/spec.md · Segítségi szintek
+Source: change/specs/guided-learning/spec.md · Kapcsolható segítség
 Decided-by: agent-proposed-human-approved
 Quote: "kijátszható kombinációk kiemelése; „miért szabályos?" magyarázat" (ÁGENS, 2026-09-23T13:06), jóváhagyva: "igen" (EMBER, 2026-09-23T13:19)

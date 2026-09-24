@@ -79,13 +79,13 @@ A pontozási profil csak a kártya- és pikktöbbség súlyát cseréli `3+1` é
 
 A bot bemenete nem a teljes `GameState`, hanem egy `PlayerView`, amelyből hiányzik az emberi kéz és a talon sorrendje. A bot lapot sem számol: a `PlayerView` csak az aktuális asztalt, a bot saját kezét, a pontállást és a szabályprofilt tartalmazza, a korábban látott vagy elvitt lapok nyilvántartását nem — egyik szinten sem.
 
-Három szint van. Az oktató szint stabil prioritásokat használ, hogy lépései jól magyarázhatók legyenek; magyarázata szabálytippet ad, ezért csak gyakorlómódban választható. A könnyű szint a közvetlen pontszerzést és a táblát értékeli, a következőhelyzet-kockázatot nem, és nem magyaráz. A normál szint heurisztikus pontszámot számít a közvetlen pontlapokra, táblára, megszerzett lapokra és pikkekre, valamint egy sekély következőhelyzet-kockázatra; normál játékmódban ez a szint játszik.
+Két szint van. Az oktató szint stabil prioritásokat használ, hogy lépései jól magyarázhatók legyenek. A normál szint heurisztikus pontszámot számít a közvetlen pontlapokra, táblára, megszerzett lapokra és pikkekre, valamint egy sekély következőhelyzet-kockázatra. A két szint bármelyik játszmában választható: a magyarázat megjelenése nem a szinthez, hanem a segítség kapcsolójához tartozik, ezért kikapcsolt segítségnél az oktató szint sem magyaráz.
 
 Az azonos pontszámú lépések közti választás injektálható véletlenforrást használ. Tesztben seedelt, normál játékban böngészős kriptográfiai véletlen szolgáltatja az értéket. A kis keresési tér miatt Web Worker nem szükséges; a bot lépése ütemezetten indul, hogy a felület előbb kirajzolhassa a gondolkodási állapotot.
 
 ### 7. A tutorial rögzített forgatókönyveket és domain reason code-okat használ
 
-A leckék verziózott, deklaratív forgatókönyvekből állnak: kezdő játékállapot, tanítási cél, elfogadott lépések és magyarázó szövegkulcsok. A gyakorlómód a szabálymotor `legalMoves` és elutasítási reason code kimenetét fordítja magyar magyarázattá, ezért nem tart fenn párhuzamos szabálykészletet.
+A leckék verziózott, deklaratív forgatókönyvekből állnak: kezdő játékállapot, tanítási cél, elfogadott lépések és magyarázó szövegkulcsok. A bekapcsolt segítség a szabálymotor `legalMoves` és elutasítási reason code kimenetét fordítja magyar magyarázattá, ezért nem tart fenn párhuzamos szabálykészletet. A segítség egyetlen logikai kapcsoló az alkalmazásrétegben: alapértelmezésben bekapcsolt, játék közben bármikor átállítható, és sem a szabálymotort, sem a bot szintjét nem érinti.
 
 A szövegek tartalmi rétegben maradnak, hogy később javíthatók vagy fordíthatók legyenek a motor módosítása nélkül. Az első kiadás felületi nyelve magyar.
 
@@ -99,7 +99,7 @@ Betöltéskor sémaellenőrzés történik. Ismeretlen vagy sérült verziónál
 
 A build kimenete alkalmazáshéjként előre gyorsítótárazza a futtatókódot, a magyar leckéket, a szabályismertetőket, a manifestet, ikonokat és minden használt kártya-SVG-t. Navigációs fallback biztosítja, hogy közvetlen újranyitás offline is az alkalmazást adja.
 
-A kártyacsomag feltétel nélkül CC0 licencű SVG-pakli; a csak public domainként hivatkozott, Byron Knoll-féle `vector-playing-cards` csomag nem kerül a buildbe. A választott CC0 pakli helyi másolatként, forrás- és licencfájllal együtt kerül az assetek mellé; futásidőben nem történik hotlinkelés.
+A kártyacsomag a `https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards` tároló kész, 54 lapos CC0/közkincs SVG-paklija, a licencfájljával együtt. A döntés nem feltételes: a korábbi, Byron Knoll-féle `vector-playing-cards` csomagra vonatkozó feltételes változat helyébe ez lép. A pakli helyi másolatként, forrás- és licencfájllal együtt kerül az assetek mellé; futásidőben nem történik hotlinkelés. Generált pakli legfeljebb tartalék, ha a kész pakli beszerzése nem lehetséges.
 
 ### 10. Hozzáférhető, állapotvezérelt mobilos interakció
 
@@ -127,7 +127,7 @@ Komponenstesztek ellenőrzik a kijelölést, magyarázatokat és helyi visszaál
 - **[A bot túl gyengének vagy kiszámíthatónak tűnhet]** → A heurisztikákat külön modulba kell zárni, seedelt szimulációkkal mérni, azonos értékű lépések közt pedig változatosan választani.
 - **[A service worker régi alkalmazásverziót tarthat cache-ben]** → Verziózott cache, aktiválás utáni régi-cache takarítás és frissítés-elérhető visszajelzés szükséges.
 - **[A helyi mentési séma később változik]** → Verziómező, explicit migrációs lánc és biztonságos újrakezdési út szükséges.
-- **[A kártyacsomag licencadata félreérthető lehet]** → A döntés lezárta: csak a feltétel nélkül CC0 licencű pakli kerül a buildbe, forrás- és licencfájllal együtt.
+- **[A kártyacsomag licencadata félreérthető lehet]** → A döntés lezárta: a nevesített CC0/közkincs pakli kerül a buildbe, a licencfájljával együtt; generált pakli csak tartalék.
 - **[A sok asztali lap zsúfolttá teheti a kis kijelzőt]** → Adaptív rács, kontrollált átlapolás, fókuszált kijelölési nézet és 320 pixeles vizuális regresszióteszt szükséges.
 
 ## Migration Plan
@@ -136,7 +136,7 @@ Komponenstesztek ellenőrzik a kijelölést, magyarázatokat és helyi visszaál
 2. A tiszta magyar szabálymotor és annak egységtesztjei elkészítése UI nélkül.
 3. A szabálymotorra épülő bot és tutorial-adapter hozzáadása.
 4. A mobilos játékfelület, helyi mentés és szabályismertetők integrálása.
-5. A CC0 licencű SVG-pakli, manifest és offline cache bekötése.
+5. A nevesített CC0/közkincs SVG-pakli, manifest és offline cache bekötése.
 6. Production build, mobilos end-to-end és offline ellenőrzés után statikus tárhelyre telepítés.
 
 Mivel nincs korábbi alkalmazás vagy felhasználói adat, adat- vagy API-migráció nem szükséges. Hibás kiadás esetén az előző statikus build visszaállítható; az új mentési formátum csak verzióemeléssel aktiválható.

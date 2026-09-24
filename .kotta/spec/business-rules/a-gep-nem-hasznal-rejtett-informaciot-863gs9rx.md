@@ -15,7 +15,7 @@ Egy ellenfél, amely belelát a játékos kezébe, nem tanít és nem is szórak
 
 ## Scope
 
-A gépi döntési logika bemenete oktató, könnyű és normál szinten egyaránt. A megjelenítést nem érinti: a nyílt utolsó körben a kezek amúgy is nyilvánosak.
+A gépi döntési logika bemenete oktató és normál szinten egyaránt. A megjelenítést nem érinti: a nyílt utolsó körben a kezek amúgy is nyilvánosak.
 
 ## Derivation
 

@@ -10,7 +10,7 @@ subjects:
 
 ## Given
 
-A játékos gyakorlómódban van, és ő van soron.
+A játékos bekapcsolt segítséggel játszik, és ő van soron.
 
 ## When
 

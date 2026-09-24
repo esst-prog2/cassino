@@ -15,12 +15,12 @@ A magyar Kaszinót nem ismerő ember az alkalmazás használatával eljut odáig
 
 ## Context
 
-A magyar Kaszinónak nincs telefonra optimalizált, tanító alkalmazása, és a szabály több ponton eltér a nemzetközileg ismert Casino-változatoktól, ezért a meglévő angol nyelvű leírásokból nem tanulható meg biztonságosan. A tanulási út három lépcsős: vezetett lecke, segítséggel játszott gyakorlómód, majd segítség nélküli normál játék.
+A magyar Kaszinónak nincs telefonra optimalizált, tanító alkalmazása, és a szabály több ponton eltér a nemzetközileg ismert Casino-változatoktól, ezért a meglévő angol nyelvű leírásokból nem tanulható meg biztonságosan. A tanulási út három lépcsős: vezetett lecke, bekapcsolt segítséggel játszott játszma, majd kikapcsolt segítséggel játszott játszma.
 
 ## Baseline and target
 
 Kiindulás: nulla — a projekt zöldmezős, nincs korábbi alkalmazás és nincs mért felhasználó.
-Cél: egyik forrás sem rögzít mérhető célértéket (például teljesített leckék arányát vagy segítség nélkül befejezett játszmák számát). A cél elérését jelenleg csak a leckék és a gyakorlómód működő megléte jelzi. Ez nyitott kérdés.
+Cél: egyik forrás sem rögzít mérhető célértéket (például teljesített leckék arányát vagy segítség nélkül befejezett játszmák számát). A cél elérését jelenleg csak a leckék és a kapcsolható segítség működő megléte jelzi. Ez nyitott kérdés.
 
 ## Derivation
 

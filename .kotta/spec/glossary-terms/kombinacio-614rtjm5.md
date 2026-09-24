@@ -11,7 +11,7 @@ Kézlapok vagy asztali lapok olyan nem üres halmaza, amelynek összértéke egy
 
 ## Usage
 
-A gyakorlómód a szabályos kézlap-kombinációkat, majd a hozzájuk tartozó szabályos asztali kombinációkat emeli ki.
+A bekapcsolt segítség a szabályos kézlap-kombinációkat, majd a hozzájuk tartozó szabályos asztali kombinációkat emeli ki.
 
 ## Non-examples
 

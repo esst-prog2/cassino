@@ -9,7 +9,7 @@ actor:
 
 ## Story
 
-Kezdő tanulóként szeretném, ha az alkalmazás helyben megőrizné a leckék teljesítését, az igénybe vett segítségeket és a befejezett gyakorlójátékok számát, hogy ugyanazon az eszközön ott folytathassam, ahol abbahagytam.
+Kezdő tanulóként szeretném, ha az alkalmazás helyben megőrizné a leckék teljesítését, az igénybe vett segítségeket és a kikapcsolt segítséggel befejezett játszmák számát, hogy ugyanazon az eszközön ott folytathassam, ahol abbahagytam.
 
 ## Value
 
@@ -19,7 +19,7 @@ A tanulási út több alkalomra oszlik; a megőrzött előrehaladás nélkül a 
 
 - Az adat a készüléken marad; nincs fiók és nincs szinkronizáció.
 - Az előrehaladás verziózott helyi rekordként tárolódik.
-- Hogy pontosan mit számol a „befejezett gyakorlójátékok" mutató, egyik forrás sem rögzíti.
+- Hogy pontosan mit számol a „kikapcsolt segítséggel befejezett játszmák" mutató, egyik forrás sem rögzíti.
 
 ## Derivation
 

@@ -25,36 +25,33 @@ A gépi ellenfél döntési logikája MUST csak a saját kézlapjait, a nyilván
 - **THEN** a döntéshez átadott információ nem tartalmazza az ellenfél rejtett lapjait vagy a még ki nem osztott lapok sorrendjét
 
 #### Scenario: A gép nem számol lapot
-- **WHEN** a gépi ellenfél oktató, könnyű vagy normál szinten értékeli a lehetséges lépéseket
+- **WHEN** a gépi ellenfél oktató vagy normál szinten értékeli a lehetséges lépéseket
 - **THEN** a döntési bemenet csak az aktuális asztalt, a gép saját kezét, a pontállást és a szabályprofilt tartalmazza, a korábban látott lapok nyilvántartását nem
 
 ### Requirement: Nehézségi szintek
-A rendszer SHALL három gépi nehézségi szintet biztosítani: oktató, könnyű és normál. Az oktató szint kizárólag gyakorlómódban SHALL választható lenni; normál játékmódban a normál szint SHALL játszani.
+A rendszer SHALL pontosan két gépi nehézségi szintet biztosítani: oktató és normál. Mindkét szint SHALL bármelyik játszmában választható lenni, és a választás MUST független lenni a segítség kapcsolójának állásától.
 
-#### Scenario: Szintválasztás gyakorlómódban
-- **WHEN** a játékos gyakorlómódban választ gépi ellenfelet
-- **THEN** a rendszer az oktató, a könnyű és a normál szintet is felajánlja
+#### Scenario: Szintválasztás
+- **WHEN** a játékos gépi ellenfelet választ egy új játszmához
+- **THEN** a rendszer pontosan az oktató és a normál szintet ajánlja fel
 
-#### Scenario: Normál mód gépi szintje
-- **WHEN** a játékos normál játékmódban indít játszmát
-- **THEN** a normál szintű gépi ellenfél játszik, és az oktató szint nem választható
+#### Scenario: A szint és a segítség független
+- **WHEN** a játékos játék közben ki- vagy bekapcsolja a segítséget
+- **THEN** a gépi ellenfél nehézségi szintje változatlan marad, és a szint választhatósága sem szűkül
 
 ### Requirement: Oktató ellenfél
-Az oktató szint SHALL egyszerű, reprodukálható prioritásokkal választani a szabályos lépések közül, és a végrehajtott lépést közérthető szabálymagyarázattal kísérni. Mivel a magyarázat szabálytippet ad, az oktató szint csak gyakorlómódban SHALL elérhető lenni.
+Az oktató szint SHALL egyszerű, reprodukálható prioritásokkal választani a szabályos lépések közül. A végrehajtott lépéshez akkor és csak akkor SHALL közérthető szabálymagyarázatot fűzni, ha a segítség be van kapcsolva; kikapcsolt segítségnél az oktató szint is magyarázat nélkül SHALL játszani.
 
 #### Scenario: Oktató lépés bemutatása
-- **WHEN** az oktató ellenfél gyakorlómódban végrehajt egy ütést
+- **WHEN** az oktató ellenfél bekapcsolt segítség mellett végrehajt egy ütést
 - **THEN** a rendszer megmutatja a kijátszott és elvitt lapok értékegyezését, valamint az esetleges pontszerző következményt
 
-### Requirement: Könnyű ellenfél
-A könnyű szint SHALL a szabályos lépések közül a közvetlen pontszerzés és a tábla szempontját figyelembe venni, de az ellenfélnek hagyott következő helyzetet nem SHALL értékelni, így gyengébben, mégis szabályosan játszik, mint a normál szint. Magyarázatot nem SHALL fűzni a lépéseihez.
-
-#### Scenario: Könnyű szint választása
-- **WHEN** a játékos a könnyű szintű gépi ellenfelet választja, és a gép sorra kerül
-- **THEN** a gép szabályos lépést hajt végre a közvetlen pontszerzés és a tábla szempontja alapján, magyarázat nélkül
+#### Scenario: Oktató szint kikapcsolt segítséggel
+- **WHEN** az oktató ellenfél kikapcsolt segítség mellett hajt végre egy lépést
+- **THEN** a rendszer nem fűz szabálymagyarázatot a lépéshez, és nem fed fel szabályos lépést
 
 ### Requirement: Normál ellenfél
-A normál szint SHALL a szabályos lépéseket legalább a közvetlen pontszerzés, a tábla, a megszerzett kártyák és pikkek száma, valamint az ellenfélnek hagyott következő helyzet alapján értékelni.
+A normál szint SHALL a szabályos lépéseket legalább a közvetlen pontszerzés, a tábla, a megszerzett kártyák és pikkek száma, valamint az ellenfélnek hagyott következő helyzet alapján értékelni. A normál szint nem SHALL magyarázatot fűzni a lépéseihez.
 
 #### Scenario: Pontszerző lap előnyben részesítése
 - **WHEN** a gép azonos kockázatú ütések közül választhat, és csak az egyik szerez közvetlenül külön pontot érő lapot

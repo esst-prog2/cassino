@@ -23,5 +23,5 @@ Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Szabályos ütés
 Source: change/design.md · 3. A szabályos lépések generálása egyetlen központi szolgáltatás
 Source: operátori döntés (2026-09-24) · 11. döntés
-Decided-by: agent-proposed-human-approved
-Quote: 11. döntés — „A kijátszott kézlapok összegére a 13-as korlát kivétel nélkül érvényes.”
+Decided-by: human
+Quote: 11. döntés — „a 13-as korlát szigorú, kivétel nélkül.”

@@ -12,7 +12,7 @@ interfaces:
 
 ## Meaning
 
-A tanuló helyben tárolt tanulási állapota: mely leckéket teljesítette, milyen segítségeket vett igénybe, és hány gyakorlójátékot fejezett be.
+A tanuló helyben tárolt tanulási állapota: mely leckéket teljesítette, milyen segítségeket vett igénybe, és hány játszmát fejezett be kikapcsolt segítséggel.
 
 ## Identity
 
@@ -22,7 +22,7 @@ Készülékenként egy rekord; nincs fiók és nincs szinkronizáció.
 
 - Teljesített leckék.
 - Igénybe vett segítségek.
-- Befejezett gyakorlójátékok száma.
+- Kikapcsolt segítséggel befejezett játszmák száma.
 
 ## Invariants
 

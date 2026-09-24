@@ -9,7 +9,7 @@ subjects:
 
 ## Given
 
-A játékos gyakorlómódban játszik, és az oktató szintű gépi ellenfél van soron.
+A játékos bekapcsolt segítséggel játszik, és az oktató szintű gépi ellenfél van soron.
 
 ## When
 
@@ -25,6 +25,6 @@ Level: stated
 Source: change/specs/computer-opponent/spec.md · Oktató ellenfél / Oktató lépés bemutatása
 Source: operátori döntés (2026-09-24) · 10. döntés
 Source: operátori döntés (2026-09-24) · 12. döntés
-Decided-by: agent-proposed-human-approved
-Quote: 10. döntés — „Három botszint van: oktató, könnyű, normál. (A change ma csak kettőt ismer — a „könnyű” visszakerül.)”
-Quote: 12. döntés — „Az oktató bot csak gyakorló módban választható; normál módban a normál bot játszik.”
+Decided-by: human
+Quote: 10. döntés — „botszintek: KETTŐ, nem három. Marad az oktató és a normál szint.”
+Quote: 12. döntés — „az lenne a gyakorlás, hogy induláskor segít (látom az osztást és elmondja, mit tehetek), és kinyomhatom, ha már tudom a szabályokat”

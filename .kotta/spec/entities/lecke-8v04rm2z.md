@@ -37,5 +37,5 @@ Level: partly-inferred
 Source: change/specs/guided-learning/spec.md · Vezetett kezdőlecke
 Source: change/design.md · 7. A tutorial rögzített forgatókönyveket és domain reason code-okat használ
 Decided-by: agent-proposed-human-approved
-Quote: "Vezetett kezdőlecke, segítséggel játszható gyakorlómód és segítség nélküli normál játékmód készül." (change/proposal.md, What Changes), az MVP-lista jóváhagyva: "igen" (EMBER, 2026-09-23T13:19)
+Quote: "Vezetett kezdőlecke és bármikor ki- és bekapcsolható játék közbeni segítség készül." (change/proposal.md, What Changes), az MVP-lista jóváhagyva: "igen" (EMBER, 2026-09-23T13:19)
 Inferred: A lecke szerkezete a design.md forgatókönyv-leírásából származik; a lecketartalmak listája a követelményből, a sorrendjük viszont sehonnan.

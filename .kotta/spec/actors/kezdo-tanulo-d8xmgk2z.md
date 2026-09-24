@@ -7,7 +7,7 @@ title: Kezdő tanuló
 
 ## Role
 
-Az a felhasználó, aki még nem tudja a magyar Kaszinó szabályait, és az alkalmazáson keresztül tanulja meg őket: előbb vezetett leckékben, majd segítséggel játszott gyakorlójátékban.
+Az a felhasználó, aki még nem tudja a magyar Kaszinó szabályait, és az alkalmazáson keresztül tanulja meg őket: előbb vezetett leckékben, majd bekapcsolt segítséggel játszott játszmákban.
 
 ## Goals
 
@@ -18,7 +18,7 @@ Az a felhasználó, aki még nem tudja a magyar Kaszinó szabályait, és az alk
 ## Responsibilities
 
 - Végigviszi a lecke kötelező lépéseit.
-- Eldönti, mikor vált gyakorlómódról segítség nélküli normál módra.
+- Eldönti, mikor kapcsolja ki a segítséget, és mikor kapcsolja vissza.
 - Ő kezdeményezi a tanulási előrehaladás törlését.
 
 ## Derivation

@@ -2,7 +2,14 @@
 
 A `change/` OpenSpec-csomagból és a `narrative.md` beszélgetésből 171 specifikációs node készült
 a `.kotta/spec/` alá, 11 formában. Az operátor 2026-09-24-i 14 döntésének átvezetése után 185 node
-van: 42 meglévő node módosult (egy át is lett nevezve), 14 pedig új. A `kotta validate` hibátlanul lefut.
+volt: 42 meglévő node módosult (egy át is lett nevezve), 14 pedig új.
+
+Egy javító menet ezután helyreigazította a 10–13. döntést, mert az előző menet ezt a négyet az ágens
+saját javaslata alapján vezette át, emberi válasz nélkül — és kettő közülük másként dőlt el.
+A javítás után **184 node** van: 4 node törölve (a „könnyű” gépi szint szabálya és példája, valamint
+az oktató bot gyakorlómódhoz kötése és annak példája), 3 új node mintázva (a kapcsolható segítség
+szabálya és két példája), 19 node módosult — ebből 3 át is lett nevezve. A `kotta validate` hibátlanul
+lefut, és `kotta questions` szerint egyetlen entitás sem hagy nyitott kérdést.
 
 | Forma | Darab |
 | --- | --- |
@@ -12,14 +19,14 @@ van: 42 meglévő node módosult (egy át is lett nevezve), 14 pedig új. A `kot
 | user-story | 9 |
 | entity | 17 |
 | state-machine | 5 |
-| business-rule | 35 |
+| business-rule | 34 |
 | example | 64 |
 | interface | 7 |
 | quality-attribute | 8 |
 | glossary-term | 19 |
 
-Levezetettség: 164 `stated`, 21 `partly-inferred`, 0 `inferred`.
-Döntés eredete: 56 `human`, 55 `agent-proposed-human-approved`, 74 `agent-decided`.
+Levezetettség: 163 `stated`, 21 `partly-inferred`, 0 `inferred`.
+Döntés eredete: 67 `human`, 43 `agent-proposed-human-approved`, 74 `agent-decided`.
 
 Az `inferred` szint azért üres, mert amit egyik forrás sem mondott ki, azt nem írtam node-ba:
 vagy a node egy szakaszán belül rögzítettem a hiányt, vagy ide, a nyitott kérdések közé került.
@@ -29,8 +36,10 @@ vagy a node egy szakaszán belül rögzítettem a hiányt, vagy ide, a nyitott k
 ## Az operátor döntései (2026-09-24)
 
 Az alábbi 14 döntés a change-deltákba és a modellbe is át van vezetve. A modellben minden érintett
-node `Derivation` szakasza `Level: stated`, a forrás az adott döntés, a `Decided-by` az 1–9. és 14.
-döntésnél `human`, a 10–13.-nál `agent-proposed-human-approved`.
+node `Derivation` szakasza `Level: stated`, a forrás az adott döntés, a `Decided-by` pedig
+mind a 14 döntésnél `human`. A 10–13. döntés eredetileg az ágens javaslataként került be
+`agent-proposed-human-approved` jelöléssel; ezt a javító menet helyreigazította, mert az operátor
+azóta a saját szavaival válaszolt, és a 10. és a 12. döntés másként dőlt el.
 
 1. A játszma több leosztásból áll; a pontok leosztásonként összeadódnak, a játszma 11 pontnál ér véget.
 2. A 11 pontos küszöb biztos pontot jelent; a többségi pontok a leosztás végén dőlnek el.
@@ -41,10 +50,16 @@ döntésnél `human`, a 10–13.-nál `agent-proposed-human-approved`.
 7. A `2+2` profilban is 11 pont a küszöb.
 8. A tábla utáni második akció ütés is lehet, és újabb táblát adhat.
 9. A gépi ellenfél nem számol lapot.
-10. Három botszint van: oktató, könnyű, normál.
-11. A 13-as korlát kivétel nélkül érvényes.
-12. Az oktató bot csak gyakorlómódban választható.
-13. A kártyacsomag feltétel nélkül CC0 licencű.
+10. **Két botszint van: oktató és normál.** („botszintek: KETTŐ, nem három. Marad az oktató és a
+    normál szint.") A „könnyű” szint kikerült a specből és a modellből is.
+11. A 13-as korlát kivétel nélkül érvényes. („a 13-as korlát szigorú, kivétel nélkül.")
+12. **A segítség kapcsoló, nem a bot szintjéhez kötött.** („az lenne a gyakorlás, hogy induláskor
+    segít (látom az osztást és elmondja, mit tehetek), és kinyomhatom, ha már tudom a szabályokat")
+    A segítség alapértelmezésben be van kapcsolva, játék közben bármikor átállítható, és független
+    a gépi nehézségi szinttől; az „oktató bot csak gyakorlómódban" megkötés kikerült.
+13. A kártyacsomag kész CC0/közkincs pakli. („kész CC0 pakli, nem generált és nem feltételes.")
+    Nevesítve: `https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards`, 54 lap,
+    a licencfájljával együtt; generált pakli legfeljebb tartalék.
 14. A klasszikus profil marad `3+1`; a `2+2` a választható profil.
 
 ---
@@ -144,11 +159,15 @@ operátori döntés jelöli; a többi továbbra is nyitva áll.
     törlése` használati eset 1b alternatívája. Két forrás két külön törlési műveletet ír elő, de a
     viszonyukat egyik sem tisztázza.
 
-16. **Melyik segítségi módhoz melyik gépi nehézségi szint tartozik?** A `A gyakorló és a normál mód
-    segítségi különbsége` szabály `Scope` szakasza. Két független tengely — gyakorló/normál mód és
-    oktató/normál bot — kapcsolata nincs kimondva. Lásd az Ütközések 6. pontját is.
+16. **Melyik segítségi módhoz melyik gépi nehézségi szint tartozik?** A korábbi `A gyakorló és a
+    normál mód segítségi különbsége` szabály `Scope` szakasza. Két független tengely — segítségi mód
+    és oktató/normál bot — kapcsolata nem volt kimondva. Lásd az Ütközések 6. pontját is.
 
-    **Eldöntve — 12. döntés:** az oktató bot csak gyakorlómódban választható; normál módban a normál bot játszik.
+    **Eldöntve — 12. döntés:** a kérdés maga volt rosszul feltéve. Nincs „segítségi mód”, amelyhez
+    szint tartozna: a segítség egy kapcsoló, amely alapértelmezésben be van kapcsolva, játék közben
+    bármikor átállítható, és **független** a gépi nehézségi szinttől. A modellben ezt
+    `A segítség bármikor ki- és bekapcsolható` és `A bekapcsolt és a kikapcsolt segítség különbsége`
+    mondja ki; az oktató bot gyakorlómódhoz kötése törölve.
 
 17. **Mit mér a „befejezett gyakorlójátékok" számláló, és mik a „helyi eredmények"?**
     A `Tanulási előrehaladás megőrzése` user story `Notes` szakasza. A statisztika tartalmát egyik
@@ -160,11 +179,13 @@ operátori döntés jelöli; a többi továbbra is nyitva áll.
     nem; ezért nem írtam bele a modellbe.
 
 19. **Melyik kártyacsomag kerül a buildbe?** Nem tudtam node-ba írni: a `design.md` 9. pontja
-    feltételes döntést ad (Byron Knoll-féle pakli, ha a public domain eredet reprodukálhatóan
-    dokumentálható, egyébként CC0 tartalék). Ez nyitott, és a `Kártya` entitás csak annyit rögzít,
-    hogy a grafika helyben csomagolt.
+    feltételes döntést adott (Byron Knoll-féle pakli, ha a public domain eredet reprodukálhatóan
+    dokumentálható, egyébként CC0 tartalék).
 
-    **Eldöntve — 13. döntés:** a kártyacsomag feltétel nélkül CC0 licencű, nem feltételes Byron Knoll-döntés.
+    **Eldöntve — 13. döntés:** kész CC0/közkincs pakli kerül a buildbe, nevesítve:
+    `https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards` 54 lapos SVG-paklija,
+    a licencfájljával együtt. A döntés nem feltételes; generált pakli legfeljebb tartalék, ha a
+    beszerzés nem lehetséges. A `Kártya` entitás ezt rögzíti.
 
 20. **Mi a termék szava a bemondásra: „Kint vagyok" vagy „Ausz"?** A `Kint vagyok` glosszárium-node
     `Non-examples` szakasza. A narratíva mindkettőt adja, a change csak az egyiket használja,
@@ -189,7 +210,9 @@ operátori döntés jelöli; a többi továbbra is nyitva áll.
    `computer-opponent` spec viszont csak kettőt ismer: oktató és normál. A „könnyű" szint eltűnt,
    nyom nélkül. A modellben a két, specifikációban rögzített szint szerepel.
 
-   **Feloldva — 10. döntés:** három botszint van — oktató, könnyű, normál —, a „könnyű” visszakerült a change-be és a modellbe.
+   **Feloldva — 10. döntés:** két botszint van — oktató és normál. Az operátor a narratíva három
+   szintje helyett a change kettejét erősítette meg, így a „könnyű” szint a specből és a modellből is
+   kikerült; az előző menet ágensi javaslata (három szint) visszavonva.
 
 2. **„11 összpont" kontra „11 biztos pont".** A `Győzelmi bemondás` követelmény törzse: „A rendszer
    SHALL 11 összpont elérésekor lehetővé tenni a bemondást." A hozzá tartozó `Korai bemondás`
@@ -223,15 +246,17 @@ operátori döntés jelöli; a többi továbbra is nyitva áll.
    sehol nincs megindokolva. A modell a specifikációt követi, de a `A kijátszott kézlapok összege
    legfeljebb 13` szabály `Inferred` sora jelzi az eltérést.
 
-   **Feloldva — 11. döntés:** a 13-as korlát kivétel nélkül érvényes; a hedge nem tér vissza.
+   **Feloldva — 11. döntés:** „a 13-as korlát szigorú, kivétel nélkül." — a hedge nem tér vissza.
 
-6. **Az oktató bot magyarázata normál módban szabálytippet szivárogtat.** A `Segítségi szintek`
-   követelmény szerint a normál mód „alaphelyzetben nem fedheti fel a lehetséges lépéseket". Az
-   `Oktató ellenfél` követelmény szerint viszont az oktató szint minden végrehajtott lépését
-   „közérthető szabálymagyarázattal" kíséri. Ha az oktató bot normál módban is játszhat, a két
-   követelmény ellentmond egymásnak; a kapcsolatuk sehol nincs szabályozva.
+6. **Az oktató bot magyarázata normál módban szabálytippet szivárogtat.** A korábbi `Segítségi
+   szintek` követelmény szerint a normál mód „alaphelyzetben nem fedheti fel a lehetséges lépéseket".
+   Az `Oktató ellenfél` követelmény szerint viszont az oktató szint minden végrehajtott lépését
+   „közérthető szabálymagyarázattal" kíséri. A két követelmény ellentmondott egymásnak.
 
-   **Feloldva — 12. döntés:** az oktató bot csak gyakorlómódban választható, ezért normál módban nem szivárogtat szabálytippet.
+   **Feloldva — 12. döntés:** nem a bot szintjének korlátozásával, hanem a segítség-kapcsolóval:
+   kikapcsolt segítségnél senki nem fed fel semmit, az oktató szint sem fűz magyarázatot a
+   lépéséhez. A `Kapcsolható segítség` követelmény és az `Oktató ellenfél` követelmény ezért ugyanarra
+   a kapcsolóra hivatkozik, és a szint választhatósága nem szűkül.
 
 7. **Tábla utáni akciók: követelmény kontra feladatlista.** A `Tábla utáni kettős lehetőség`
    forgatókönyv egyetlen további akciót ír. A `tasks.md` 3.5 viszont kifejezetten „lerakás–lerakás,
@@ -246,7 +271,8 @@ operátori döntés jelöli; a többi továbbra is nyitva áll.
    licencelési alternatívának" (ÁGENS, 13:06). A proposal állítása erősebb, mint amit a design
    igazolni tud.
 
-   **Feloldva — 13. döntés:** a licenc feltétel nélküli CC0; a proposal és a design ezen a ponton összehangolva.
+   **Feloldva — 13. döntés:** kész CC0/közkincs pakli, nevesített forrásból, licencfájllal; a
+   proposal, a design és a `Kártya` entitás ezen a ponton összehangolva.
 
 9. **A „szabályprofil" fogalom szűkülése.** A narratívában a profil tág fogalom: „osztott lapok
    száma; figurák és ász értéke; … maximális összeg; … célpontszám" (ÁGENS, 13:06). A change-ben a
@@ -310,8 +336,8 @@ Amit a forma-regiszter nem tudott befogadni, és milyen forma kellett volna hozz
    szabályban szétszórva megjelennek, de önálló, hivatkozható hatókör-határként nem. Kellett volna:
    `constraint` vagy `scope-boundary` forma.
 
-4. **Asset-eredet és licenc.** A 13. döntés lezárta a választást — feltétel nélkül CC0 pakli —, de a
-   forma továbbra is hiányzik. `design.md` 9. pont: a kártyacsomag forrása és licence. Ez build-idejű ellátásilánc-kötelezettség, nem
+4. **Asset-eredet és licenc.** A 13. döntés lezárta a választást — nevesített, kész CC0/közkincs
+   pakli —, de a forma továbbra is hiányzik. `design.md` 9. pont: a kártyacsomag forrása és licence. Ez build-idejű ellátásilánc-kötelezettség, nem
    futásidejű viselkedés; a `business-rule` formába erőltetni félrevezető lett volna. Kellett volna:
    `policy` vagy `asset-provenance` forma. Ezért maradt ki, és ezért került a nyitott kérdések közé.
 

@@ -15,7 +15,7 @@ A hiba így nem büntetés, hanem tanítási alkalom; a változatlan állapot pe
 
 ## Scope
 
-Minden játékosi parancs minden módban — gyakorló és normál módban egyaránt. A magyarázat részletessége módfüggő lehet, de az elutasítás ténye és oka nem.
+Minden játékosi parancs, bekapcsolt és kikapcsolt segítség mellett egyaránt. A magyarázat részletessége a segítség állásától függhet, de az elutasítás ténye és oka nem.
 
 ## Derivation
 
