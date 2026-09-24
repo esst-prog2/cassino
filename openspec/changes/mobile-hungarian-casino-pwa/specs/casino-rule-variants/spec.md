@@ -1,0 +1,54 @@
+# Spec Delta
+
+## Purpose
+
+Lehetővé teszi a magyar pontozási változatok egyértelmű kiválasztását, valamint a magyar és a fontosabb nemzetközi Casino-szabályok hiteles, összehasonlítható megismerését.
+
+## ADDED Requirements
+
+### Requirement: Klasszikus magyar profil az alapértelmezés
+A rendszer SHALL új telepítéskor a magyar `3+1` profilt kiválasztani, amely 3 pontot ad a kártyatöbbségért és 1 pontot a pikktöbbségért.
+
+#### Scenario: Első indítás
+- **WHEN** a felhasználónak nincs mentett szabályprofil-beállítása
+- **THEN** az új játszma a magyar `3+1` profillal indul
+
+### Requirement: Alternatív magyar pontozás
+A rendszer SHALL választható magyar `2+2` profilt biztosítani, amely 2 pontot ad a kártyatöbbségért és 2 pontot a pikktöbbségért, miközben minden más magyar játékszabály és pontkategória változatlan marad.
+
+#### Scenario: Alternatív profil kiválasztása
+- **WHEN** a játékos új játszma előtt a magyar `2+2` profilt választja
+- **THEN** a következő játszma a módosított többségi pontokkal indul
+
+#### Scenario: Profilváltás folyamatban lévő játszma közben
+- **WHEN** a játékos egy aktív játszma alatt másik pontozási profilt választana
+- **THEN** a rendszer az aktív játszma szabályait változatlanul hagyja, és a választást csak új játszmára engedi alkalmazni
+
+### Requirement: Szabályprofil láthatósága
+A rendszer SHALL a játszma indítása előtt és az aktív játszmában is egyértelműen megjeleníteni az alkalmazott szabályprofil nevét és a klasszikustól eltérő pontértékeket.
+
+#### Scenario: Aktív profil ellenőrzése
+- **WHEN** a játékos megnyitja az aktív játszma szabályösszefoglalóját
+- **THEN** a rendszer megmutatja, hogy `3+1` vagy `2+2` pontozás van érvényben
+
+### Requirement: Nemzetközi változatok ismertetése
+A rendszer SHALL legalább az angol–amerikai Casino, Royal Casino, Nordic Casino és Krypkasino változatokról strukturált ismertetőt biztosítani. Az összehasonlítás SHALL kitérni a játékosszámra, osztásra, lapértékekre, ütésre, építésre, táblára, pontozásra és győzelmi feltételre, amennyiben az adott változatban értelmezhetők.
+
+#### Scenario: Magyar és Royal Casino összehasonlítása
+- **WHEN** a játékos a magyar Kaszinót a Royal Casino változattal hasonlítja össze
+- **THEN** a rendszer egymás mellett megmutatja legalább a kézméret, ászérték, több kézlapos ütés, építés és célpontszám eltéréseit
+
+### Requirement: Játszhatóság egyértelmű jelölése
+A rendszer MUST világosan megkülönböztetni a játszható magyar profilokat a csak tájékoztató jelleggel bemutatott nemzetközi változatoktól.
+
+#### Scenario: Ismertetőből indított játék
+- **WHEN** a játékos egy még nem játszható nemzetközi változat ismertetőjét nézi
+- **THEN** a rendszer „csak ismertető” állapotot mutat, és nem indít magyar szabályokkal félrecímkézett játszmát
+
+### Requirement: Források feltüntetése
+A rendszer SHALL a szabályismertetők mellett megjeleníteni a felhasznált szabályforrások címét és elérhetőségét.
+
+#### Scenario: Szabályforrás megtekintése
+- **WHEN** a játékos megnyitja egy változat részletes ismertetőjét
+- **THEN** a rendszer elérhetővé teszi az ismertető alapjául szolgáló forráshivatkozásokat
+

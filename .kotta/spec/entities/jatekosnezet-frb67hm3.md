@@ -1,0 +1,41 @@
+---
+id: E-01m37bp1204qysd9mffrb67hm3
+form: entity
+title: Játékosnézet
+used_by:
+  - BR-01m37bp6m0s7c9vngc863gs9rx
+  - UC-01m37bntkdk9kwxhacq25gf97m
+interfaces:
+  - IF-01m37bp954fwkjmtnk6vq1tca0
+---
+# Játékosnézet
+
+## Meaning
+
+A teljes játékállapot megszűrt, tisztességes vetülete, amelyet a gépi ellenfél döntési logikája kap. Nem tartalmazza az emberi kéz lapjait és a talon sorrendjét.
+
+## Identity
+
+A játékállapot és a nézőpont szerinti fél párosa azonosítja.
+
+## Attributes
+
+- A nézőpont szerinti fél saját kézlapjai.
+- A nyilvános asztal.
+- A korábban nyilvánossá vált lapok.
+- A pontállás.
+- A szabályprofil.
+
+## Invariants
+
+- Nem tartalmazhatja az ellenfél rejtett lapjait.
+- Nem tartalmazhatja a még ki nem osztott lapok sorrendjét.
+- Ugyanabból az állapotból előállítva mindig ugyanazt a nézetet adja.
+
+## Derivation
+
+Level: stated
+Source: change/specs/computer-opponent/spec.md · Rejtett információk tiszteletben tartása
+Source: change/design.md · 6. A bot csak szűrt, tisztességes nézetet kap
+Decided-by: agent-decided
+Quote: "A bot bemenete nem a teljes GameState, hanem egy PlayerView" (change/design.md, 6. A bot csak szűrt, tisztességes nézetet kap)
