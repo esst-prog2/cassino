@@ -7,7 +7,7 @@ title: A gépi ellenfél döntési bemenete
 
 ## Purpose
 
-A gépi ellenfél döntési bemenetének határa: a teljes játékállapotból tisztességes, megszűrt nézetet állít elő, és garantálja, hogy rejtett információ nem jut át rajta.
+A gépi ellenfél döntési bemenetének határa: a teljes játékállapotból tisztességes, megszűrt nézetet állít elő, és garantálja, hogy sem rejtett információ, sem lapmemória nem jut át rajta.
 
 ## Preconditions
 
@@ -15,9 +15,10 @@ A gépi ellenfél döntési bemenetének határa: a teljes játékállapotból t
 
 ## Postconditions
 
-- A visszaadott nézet a saját kézlapokat, a nyilvános asztalt, a korábban nyilvánossá vált lapokat, a pontállást és a szabályprofilt tartalmazza.
+- A visszaadott nézet a saját kézlapokat, a nyilvános asztal aktuális állapotát, a pontállást és a szabályprofilt tartalmazza.
 - A visszaadott nézet nem tartalmazza az ellenfél rejtett lapjait.
 - A visszaadott nézet nem tartalmazza a még ki nem osztott lapok sorrendjét.
+- A visszaadott nézet nem tartalmaz lapmemóriát: sem a már elvitt, sem a korábban látott lapok nyilvántartását.
 
 ## Invariants
 
@@ -27,13 +28,13 @@ A gépi ellenfél döntési bemenetének határa: a teljes játékállapotból t
 ## Failures
 
 - Ha a nézet előállítása nem tudja garantálni a szűrést, a gép nem kaphat bemenetet és nem léphet.
-- Nyitott: azt egyik forrás sem mondja meg, mit jelent pontosan a „korábban nyilvánossá vált lapok" halmaza — az elvitt lapok memóriája beleszámít-e.
+- Ha a nézet lapmemóriát tartalmazna, a szűrés hibás: a gép nem számol lapot.
 
 ## Derivation
 
-Level: partly-inferred
+Level: stated
 Source: change/specs/computer-opponent/spec.md · Rejtett információk tiszteletben tartása
 Source: change/design.md · 6. A bot csak szűrt, tisztességes nézetet kap
-Decided-by: agent-decided
-Quote: "a döntéshez átadott információ nem tartalmazza az ellenfél rejtett lapjait vagy a még ki nem osztott lapok sorrendjét" (change/specs/computer-opponent/spec.md, Döntés előállítása)
-Inferred: A „korábban nyilvánossá vált lapok" pontos halmaza nincs definiálva; ezt hibaágként nyitva hagytam.
+Source: operátori döntés (2026-09-24) · 9. döntés
+Decided-by: human
+Quote: 9. döntés — „A gépi ellenfél nem számol lapot: csak az asztalt és a saját kezét látja (oktató és normál szinten is).”

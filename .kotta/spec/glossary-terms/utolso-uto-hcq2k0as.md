@@ -11,7 +11,7 @@ Az a fél, aki a leosztásban legutóbb szabályos ütést hajtott végre.
 
 ## Usage
 
-Két helyen kitüntetett: az újraosztás utáni új kört ő kezdi, és a leosztás végén az asztali maradékot ő kapja meg.
+Három helyen kitüntetett: az újraosztás utáni új kört ő kezdi, a leosztás végén az asztali maradékot ő kapja meg, és a következő leosztást is ő kezdi.
 
 ## Non-examples
 
@@ -23,5 +23,6 @@ Két helyen kitüntetett: az újraosztás utáni új kört ő kezdi, és a leosz
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Kéz újratöltése és várakozás
 Source: change/specs/hungarian-casino-gameplay/spec.md · Utolsó kör és maradék lapok
-Decided-by: agent-decided
-Quote: "Az új körben az utolsó ütést végrehajtó fél SHALL kezdeni." (change/specs/hungarian-casino-gameplay/spec.md, Kéz újratöltése és várakozás)
+Source: operátori döntés (2026-09-24) · 5. döntés
+Decided-by: human
+Quote: 5. döntés — „A következő leosztást az előző leosztás UTOLSÓ ÜTÉSÉT végrehajtó fél kezdi (ugyanaz az elv, mint az újraosztásnál és a maradéknál). Az első leosztás kezdőjét sorsolás dönti el. Osztóváltás nincs.”

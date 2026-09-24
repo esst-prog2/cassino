@@ -10,7 +10,7 @@ subjects:
 
 ## Given
 
-Az emberi játékos biztosan megszerezte a 11. összpontját.
+Az emberi játékos a lejátszott leosztások során összegyűjtötte a 11. biztos pontját.
 
 ## When
 
@@ -24,5 +24,8 @@ A rendszer győztesként lezárja a játszmát, és megmutatja a pontok eredeté
 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Győzelmi bemondás / Szabályos bemondás
-Decided-by: agent-proposed-human-approved
-Quote: "Győzelem 11 pontnál, „Ausz/Kint vagyok" szabállyal." (ÁGENS, 2026-09-23T13:12), jóváhagyva: "igen" (EMBER, 2026-09-23T13:12)
+Source: operátori döntés (2026-09-24) · 1. döntés
+Source: operátori döntés (2026-09-24) · 2. döntés
+Decided-by: human
+Quote: 1. döntés — „A játszma több leosztásból áll: a pontok leosztásonként összeadódnak, és a játszma akkor ér véget, amikor valaki eléri a 11 pontot.”
+Quote: 2. döntés — „A 11 pontos küszöb BIZTOS pontot jelent (ami a leosztás közben már nem vehető el); a többségi pontok a leosztás végén dőlnek el. A követelmény törzsét és a forgatókönyvét össze kell hangolni erre.”

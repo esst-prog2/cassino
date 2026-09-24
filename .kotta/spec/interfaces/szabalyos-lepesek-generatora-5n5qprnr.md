@@ -17,10 +17,10 @@ Egyetlen központi szolgáltatás, amely az adott kör összes szabályos lépé
 
 ## Postconditions
 
-- Visszaadja az összes szabályos ütést: kézlap-részhalmaz és a vele azonos összértékű asztali lapkészlet párjaiként.
+- Visszaadja az összes szabályos ütést: kézlap-részhalmaz és a vele azonos összértékű asztali lapkészlet párjaiként. Egy lépés pontosan egy asztali készletet visz el; ugyanaz az asztali készlet más kézlap-részhalmazzal külön lépés.
 - Ha legalább egy szabályos ütés van, nem ad vissza lerakást.
 - Ha egyetlen szabályos ütés sincs, visszaadja az összes megengedett egylapos lerakást.
-- Minden visszaadott ütésben a kézlapok összege legfeljebb 13, és pontosan egyezik az asztali lapok összegével.
+- Minden visszaadott ütésben a kézlapok összege kivétel nélkül legfeljebb 13, és pontosan egyezik az asztali lapok összegével.
 
 ## Invariants
 
@@ -32,14 +32,16 @@ Egyetlen központi szolgáltatás, amely az adott kör összes szabályos lépé
 
 - Nem a soron lévő aktor: a hívás elutasítva.
 - Inkonzisztens állapot — például a 52 lapos invariáns sérülése: a szolgáltatás nem ad vissza lépéseket, a hívó nem futtathat részleges állapotot.
-- Nyitott: azt egyik forrás sem mondja meg, hogy ha ugyanaz az asztali lapkészlet több különböző kézlap-részhalmazzal is elvihető, ezek külön lépésnek számítanak-e.
 
 ## Derivation
 
-Level: partly-inferred
+Level: stated
 Source: change/design.md · 3. A szabályos lépések generálása egyetlen központi szolgáltatás
 Source: change/specs/hungarian-casino-gameplay/spec.md · Szabályos ütés
 Source: change/specs/hungarian-casino-gameplay/spec.md · Kötelező ütés és laplerakás
-Decided-by: agent-decided
-Quote: "A `legalMoves(publicState, actor)` állítja elő az adott kör összes szabályos ütését" (change/design.md, 3. A szabályos lépések generálása egyetlen központi szolgáltatás)
-Inferred: A hibaágakat a designból és a szabálykövetelményekből állítottam össze; interfészhibákat egyik forrás sem sorol fel. A lépésazonosság kérdését nyitva hagytam.
+Source: operátori döntés (2026-09-24) · 6. döntés
+Source: operátori döntés (2026-09-24) · 11. döntés
+Decided-by: human
+Quote: 6. döntés — „Egy akció pontosan egy asztali készletet visz el; ugyanaz a készlet más kézlappal külön lépésnek számít.”
+Quote: 11. döntés — „A kijátszott kézlapok összegére a 13-as korlát kivétel nélkül érvényes.”
+Inferred: A hibaágakat a designból és a szabálykövetelményekből állítottam össze; interfészhibákat egyik forrás sem sorol fel.

@@ -17,11 +17,12 @@ A gépi ellenfél értékeli a lehetséges lépéseket.
 
 ## Then
 
-A döntéshez átadott információ nem tartalmazza az ellenfél rejtett lapjait vagy a még ki nem osztott lapok sorrendjét.
+A döntéshez átadott információ nem tartalmazza az ellenfél rejtett lapjait, a még ki nem osztott lapok sorrendjét, sem a korábban látott lapok nyilvántartását.
 
 ## Derivation
 
 Level: stated
 Source: change/specs/computer-opponent/spec.md · Rejtett információk tiszteletben tartása / Döntés előállítása
-Decided-by: agent-decided
-Quote: "a döntéshez átadott információ nem tartalmazza az ellenfél rejtett lapjait" (change/specs/computer-opponent/spec.md, Döntés előállítása)
+Source: operátori döntés (2026-09-24) · 9. döntés
+Decided-by: human
+Quote: 9. döntés — „A gépi ellenfél nem számol lapot: csak az asztalt és a saját kezét látja (oktató és normál szinten is).”

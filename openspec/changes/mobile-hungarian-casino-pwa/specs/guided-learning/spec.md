@@ -40,7 +40,7 @@ A rendszer SHALL minden elutasított játékosi művelethez rövid, a konkrét �
 - **THEN** a rendszer jelzi a kötelező ütés szabályát és lehetőséget ad a szabályos kombinációk megtekintésére
 
 ### Requirement: Segítségi szintek
-A rendszer SHALL külön gyakorló és normál módot biztosítani. A gyakorlómód SHALL proaktív szabályjelzéseket és opcionális lépésjavaslatot adni, míg a normál mód SHALL csak kérésre mutatni segítséget, és alaphelyzetben nem fedheti fel a lehetséges lépéseket.
+A rendszer SHALL külön gyakorló és normál módot biztosítani. A gyakorlómód SHALL proaktív szabályjelzéseket és opcionális lépésjavaslatot adni, míg a normál mód SHALL csak kérésre mutatni segítséget, és alaphelyzetben nem fedheti fel a lehetséges lépéseket. A magyarázó, oktató szintű gépi ellenfél csak gyakorlómódban SHALL választható lenni; normál módban a normál szintű gépi ellenfél játszik, hogy a bot magyarázata ne szivárogtasson szabálytippet.
 
 #### Scenario: Gyakorlómód
 - **WHEN** a játékos gyakorlómódban kerül új döntési helyzetbe
@@ -49,6 +49,10 @@ A rendszer SHALL külön gyakorló és normál módot biztosítani. A gyakorlóm
 #### Scenario: Normál mód
 - **WHEN** a játékos normál módban kerül új döntési helyzetbe és nem kér segítséget
 - **THEN** a rendszer nem emeli ki automatikusan a szabályos lépéseket
+
+#### Scenario: Oktató bot csak gyakorlómódban
+- **WHEN** a játékos normál módban indít játszmát
+- **THEN** a rendszer a normál szintű gépi ellenfelet állítja be, és az oktató szintet nem kínálja fel
 
 ### Requirement: Tanulási előrehaladás
 A rendszer SHALL helyben megőrizni a leckék teljesítését, az igénybe vett segítségeket és a befejezett gyakorlójátékok számát. A játékos SHALL képes lenni ezt az előrehaladást törölni.

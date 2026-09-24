@@ -19,11 +19,12 @@ A játékos a 3-as és 5-ös kézlappal elviszi a 8-ast.
 
 ## Then
 
-A rendszer engedélyezi az ütést, de egyidejűleg második, külön cserét nem hajt végre.
+A rendszer engedélyezi az ütést, de egyidejűleg második, külön asztali készletet nem visz el.
 
 ## Derivation
 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Szabályos ütés / Több kézlapos ütés
-Decided-by: agent-decided
-Quote: "engedélyezi a 3+5 kézlapokkal a 8-as elvitelét, de egyidejűleg második, külön cserét nem hajt végre" (change/specs/hungarian-casino-gameplay/spec.md, Több kézlapos ütés)
+Source: operátori döntés (2026-09-24) · 6. döntés
+Decided-by: human
+Quote: 6. döntés — „Egy akció pontosan egy asztali készletet visz el; ugyanaz a készlet más kézlappal külön lépésnek számít.”

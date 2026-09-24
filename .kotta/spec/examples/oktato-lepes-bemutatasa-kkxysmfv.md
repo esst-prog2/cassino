@@ -9,7 +9,7 @@ subjects:
 
 ## Given
 
-Az oktató szintű gépi ellenfél van soron.
+A játékos gyakorlómódban játszik, és az oktató szintű gépi ellenfél van soron.
 
 ## When
 
@@ -23,5 +23,8 @@ A rendszer megmutatja a kijátszott és elvitt lapok értékegyezését, valamin
 
 Level: stated
 Source: change/specs/computer-opponent/spec.md · Oktató ellenfél / Oktató lépés bemutatása
-Decided-by: agent-decided
-Quote: "a rendszer megmutatja a kijátszott és elvitt lapok értékegyezését" (change/specs/computer-opponent/spec.md, Oktató lépés bemutatása)
+Source: operátori döntés (2026-09-24) · 10. döntés
+Source: operátori döntés (2026-09-24) · 12. döntés
+Decided-by: agent-proposed-human-approved
+Quote: 10. döntés — „Három botszint van: oktató, könnyű, normál. (A change ma csak kettőt ismer — a „könnyű” visszakerül.)”
+Quote: 12. döntés — „Az oktató bot csak gyakorló módban választható; normál módban a normál bot játszik.”

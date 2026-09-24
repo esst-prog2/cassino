@@ -17,11 +17,12 @@ Az ellenfél első következő akciója csak egy lap lerakása.
 
 ## Then
 
-Az ellenfél közvetlenül még egy akciót kap, mielőtt a kör visszatérne a táblát készítő játékoshoz.
+Az ellenfél közvetlenül még egy akciót kap — amely lerakás és ütés is lehet —, mielőtt a kör visszatérne a táblát készítő játékoshoz.
 
 ## Derivation
 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Ütés eredménye és tábla / Tábla utáni kettős lehetőség
-Decided-by: agent-decided
-Quote: "az ellenfél, ha maradt kézlapja, közvetlenül még egy akciót kap" (change/specs/hungarian-casino-gameplay/spec.md, Tábla utáni kettős lehetőség)
+Source: operátori döntés (2026-09-24) · 8. döntés
+Decided-by: human
+Quote: 8. döntés — „A tábla utáni második akció lehet ütés is (nem csak lerakás), és ha ezzel ismét kiürül az asztal, az újabb tábla.”

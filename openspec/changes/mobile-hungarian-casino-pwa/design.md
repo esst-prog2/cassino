@@ -63,7 +63,7 @@ A játékmenet nem egyszerű váltott körként készül. Az állapotgép külö
 - a mindkét kéz kiürülése utáni újraosztást;
 - a talon elfogyása utáni nyílt utolsó kört;
 - az asztali maradék utolsó ütőhöz rendelését;
-- az osztás pontozását és a teljes játszma végét.
+- az osztás pontozását, a következő leosztás indítását az előző leosztás utolsó ütőjével, és a teljes játszma végét a 11. biztos pontnál.
 
 Ez megakadályozza, hogy a ritka körsorrendi szabályok UI-feltételekben szétszórva jelenjenek meg.
 
@@ -71,11 +71,15 @@ Ez megakadályozza, hogy a ritka körsorrendi szabályok UI-feltételekben szét
 
 Az ászok, a káró 10, a pikk 2 és a táblák a megszerzéskor biztos pontként követhetők. A kártyatöbbség 27 lapnál, a pikktöbbség 7 pikk lapnál válik visszavonhatatlanul biztossá; egyébként az osztás végén dől el. A motor külön ad vissza biztos, várható és osztásvégi pontbontást, így a „Kint vagyok” művelet és annak tanító magyarázata ugyanarra a számításra épül.
 
-A pontozási profil csak a kártya- és pikktöbbség súlyát cseréli `3+1` és `2+2` között. Aktív játszma profilja nem módosítható.
+A győzelmi küszöb biztos pontot jelent: az a pont számít, amelyet a leosztás hátralévő részében már nem lehet elvenni. A játszma több leosztásra terjed ki; a leosztások pontjai összeadódnak, és a játszma akkor ér véget, amikor valamelyik fél eléri a 11 biztos pontot. A következő leosztást az előző leosztás utolsó ütését végrehajtó fél kezdi, az első leosztásét sorsolás dönti el; osztóváltás nincs.
+
+A pontozási profil csak a kártya- és pikktöbbség súlyát cseréli `3+1` és `2+2` között; a 11 pontos küszöb mindkettőben ugyanaz, noha a `2+2` alappontösszege 12. A klasszikus profil tudatosan marad `3+1`, eltérve a magyar Wikipédia `3+2` leírásától. Aktív játszma profilja nem módosítható. Kártyatöbbségi holtverseny 26–26 lapnál lehetséges; pikktöbbségi holtverseny a 13 pikk páratlan száma miatt nem állhat elő, ezért nincs rá rendelkezés.
 
 ### 6. A bot csak szűrt, tisztességes nézetet kap
 
-A bot bemenete nem a teljes `GameState`, hanem egy `PlayerView`, amelyből hiányzik az emberi kéz és a talon sorrendje. Az oktató szint stabil prioritásokat használ, hogy lépései jól magyarázhatók legyenek. A normál szint heurisztikus pontszámot számít a közvetlen pontlapokra, táblára, megszerzett lapokra és pikkekre, valamint egy sekély következőhelyzet-kockázatra.
+A bot bemenete nem a teljes `GameState`, hanem egy `PlayerView`, amelyből hiányzik az emberi kéz és a talon sorrendje. A bot lapot sem számol: a `PlayerView` csak az aktuális asztalt, a bot saját kezét, a pontállást és a szabályprofilt tartalmazza, a korábban látott vagy elvitt lapok nyilvántartását nem — egyik szinten sem.
+
+Három szint van. Az oktató szint stabil prioritásokat használ, hogy lépései jól magyarázhatók legyenek; magyarázata szabálytippet ad, ezért csak gyakorlómódban választható. A könnyű szint a közvetlen pontszerzést és a táblát értékeli, a következőhelyzet-kockázatot nem, és nem magyaráz. A normál szint heurisztikus pontszámot számít a közvetlen pontlapokra, táblára, megszerzett lapokra és pikkekre, valamint egy sekély következőhelyzet-kockázatra; normál játékmódban ez a szint játszik.
 
 Az azonos pontszámú lépések közti választás injektálható véletlenforrást használ. Tesztben seedelt, normál játékban böngészős kriptográfiai véletlen szolgáltatja az értéket. A kis keresési tér miatt Web Worker nem szükséges; a bot lépése ütemezetten indul, hogy a felület előbb kirajzolhassa a gondolkodási állapotot.
 
@@ -95,7 +99,7 @@ Betöltéskor sémaellenőrzés történik. Ismeretlen vagy sérült verziónál
 
 A build kimenete alkalmazáshéjként előre gyorsítótárazza a futtatókódot, a magyar leckéket, a szabályismertetőket, a manifestet, ikonokat és minden használt kártya-SVG-t. Navigációs fallback biztosítja, hogy közvetlen újranyitás offline is az alkalmazást adja.
 
-A Byron Knoll-féle, Google Code archívumból származó `vector-playing-cards` pakli használható helyi másolatként, amennyiben az implementáció során a forrás és a public-domain licenc eredete reprodukálhatóan dokumentálható. Ha ez nem igazolható a letöltött csomagban, a csomagot az explicit CC0 licencű tartalék paklira kell cserélni. A végleges assetek mellé forrás- és licencfájl kerül; futásidőben nem történik hotlinkelés.
+A kártyacsomag feltétel nélkül CC0 licencű SVG-pakli; a csak public domainként hivatkozott, Byron Knoll-féle `vector-playing-cards` csomag nem kerül a buildbe. A választott CC0 pakli helyi másolatként, forrás- és licencfájllal együtt kerül az assetek mellé; futásidőben nem történik hotlinkelés.
 
 ### 10. Hozzáférhető, állapotvezérelt mobilos interakció
 
@@ -123,7 +127,7 @@ Komponenstesztek ellenőrzik a kijelölést, magyarázatokat és helyi visszaál
 - **[A bot túl gyengének vagy kiszámíthatónak tűnhet]** → A heurisztikákat külön modulba kell zárni, seedelt szimulációkkal mérni, azonos értékű lépések közt pedig változatosan választani.
 - **[A service worker régi alkalmazásverziót tarthat cache-ben]** → Verziózott cache, aktiválás utáni régi-cache takarítás és frissítés-elérhető visszajelzés szükséges.
 - **[A helyi mentési séma később változik]** → Verziómező, explicit migrációs lánc és biztonságos újrakezdési út szükséges.
-- **[A kártyacsomag licencadata félreérthető lehet]** → Csak dokumentált eredetű asset kerülhet a buildbe; bizonytalanság esetén explicit CC0 paklira kell váltani.
+- **[A kártyacsomag licencadata félreérthető lehet]** → A döntés lezárta: csak a feltétel nélkül CC0 licencű pakli kerül a buildbe, forrás- és licencfájllal együtt.
 - **[A sok asztali lap zsúfolttá teheti a kis kijelzőt]** → Adaptív rács, kontrollált átlapolás, fókuszált kijelölési nézet és 320 pixeles vizuális regresszióteszt szükséges.
 
 ## Migration Plan
@@ -132,7 +136,7 @@ Komponenstesztek ellenőrzik a kijelölést, magyarázatokat és helyi visszaál
 2. A tiszta magyar szabálymotor és annak egységtesztjei elkészítése UI nélkül.
 3. A szabálymotorra épülő bot és tutorial-adapter hozzáadása.
 4. A mobilos játékfelület, helyi mentés és szabályismertetők integrálása.
-5. A jogtisztán dokumentált SVG-pakli, manifest és offline cache bekötése.
+5. A CC0 licencű SVG-pakli, manifest és offline cache bekötése.
 6. Production build, mobilos end-to-end és offline ellenőrzés után statikus tárhelyre telepítés.
 
 Mivel nincs korábbi alkalmazás vagy felhasználói adat, adat- vagy API-migráció nem szükséges. Hibás kiadás esetén az előző statikus build visszaállítható; az új mentési formátum csak verzióemeléssel aktiválható.

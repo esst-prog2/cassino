@@ -19,18 +19,18 @@
 - [ ] 3.1 Implementáld a legfeljebb három kézlap és a legfeljebb 13 összegű asztali kombinációk előállítását; táblázatos tesztekkel ellenőrizd az egylapos, többlapos, figurás és 13 feletti eseteket.
 - [ ] 3.2 Implementáld a központi `legalMoves` generátort a kötelező ütés és az ütés hiányában engedett egylapos lerakás szabályával; egységteszttel ellenőrizd, hogy ütés mellett nem ad vissza lerakást.
 - [ ] 3.3 Implementáld a parancsvalidációt és a változtathatatlan reducer-folyamot; teszttel ellenőrizd, hogy érvénytelen parancs reason code-ot ad és nem módosítja az állapotot.
-- [ ] 3.4 Implementáld az osztást, a normál körváltást, az egyik üres kéz várakozását és a mindkét kéz kiürülése utáni újraosztást; állapotgép-tesztekkel ellenőrizd az utolsó ütő kezdési jogát.
-- [ ] 3.5 Implementáld a táblát és az ellenfél tábla utáni legfeljebb két közvetlen akcióját; tesztekkel fedd le a lerakás–lerakás, lerakás–ütés és kézhiány miatti megszakítás eseteit.
+- [ ] 3.4 Implementáld az osztást, a normál körváltást, az egyik üres kéz várakozását és a mindkét kéz kiürülése utáni újraosztást; állapotgép-tesztekkel ellenőrizd az utolsó ütő kezdési jogát és az első leosztás sorsolt kezdőjét.
+- [ ] 3.5 Implementáld a táblát és az ellenfél tábla utáni legfeljebb két közvetlen akcióját; tesztekkel fedd le a lerakás–lerakás, lerakás–ütés, a második akcióval keletkező újabb tábla és a kézhiány miatti megszakítás eseteit.
 - [ ] 3.6 Implementáld a nyílt utolsó kört és az asztali maradék utolsó ütőhöz rendelését; teszttel ellenőrizd, hogy a maradékelvitel nem hoz létre táblát.
-- [ ] 3.7 Implementáld a teljes tételes pontszámítást mindkét profillal, beleértve a holtversenyeket; fixture-tesztekkel ellenőrizd minden pontkategória és a `3+1`/`2+2` eredményét.
-- [ ] 3.8 Implementáld a biztos pontok követését és a 11 pontos „Kint vagyok” validációját; tesztekkel ellenőrizd a 27. kártya, 7. pikk, különleges lapok, táblák, szabályos és korai bemondás eseteit.
-- [ ] 3.9 Adj invariáns- és szimulációs teszteket több teljes, seedelt játszmára; ellenőrizd, hogy egyetlen lap sem vész el vagy duplikálódik, minden állapotból van szabályos folytatás, és a játék véget ér.
+- [ ] 3.7 Implementáld a teljes tételes pontszámítást mindkét profillal, beleértve a 26–26 kártyatöbbségi holtversenyt; fixture-tesztekkel ellenőrizd minden pontkategória és a `3+1`/`2+2` eredményét, és hogy pikktöbbségi holtversenyre nincs ág.
+- [ ] 3.8 Implementáld a biztos pontok követését és a 11 biztos pontos „Kint vagyok” validációját mindkét profilban; tesztekkel ellenőrizd a 27. kártya, 7. pikk, különleges lapok, táblák, szabályos, korai és elmulasztott bemondás eseteit, és hogy sem a mulasztásnak, sem a hamis bemondásnak nincs következménye.
+- [ ] 3.9 Implementáld a több leosztásból álló játszmát: leosztásonként összeadódó pontok, új leosztás az előző utolsó ütőjével. Adj invariáns- és szimulációs teszteket több teljes, seedelt játszmára; ellenőrizd, hogy egyetlen lap sem vész el vagy duplikálódik, minden állapotból van szabályos folytatás, és a játszma a 11. biztos pontnál véget ér.
 
 ## 4. Gépi ellenfél
 
-- [ ] 4.1 Készíts rejtett információktól megtisztított `PlayerView` nézetet a bot számára; teszttel igazold, hogy nem tartalmazza az emberi kéz lapjait vagy a talon sorrendjét.
-- [ ] 4.2 Implementáld az oktató bot stabil prioritásait és a választott lépés magyarázati adatait; seedelt tesztekkel ellenőrizd a reprodukálható, mindig szabályos döntéseket.
-- [ ] 4.3 Implementáld a normál bot heurisztikáját a pontlapok, tábla, kártya- és pikknyereség, valamint következőhelyzet-kockázat alapján; célzott tesztekkel ellenőrizd a pontszerző lépés előnyben részesítését.
+- [ ] 4.1 Készíts rejtett információktól megtisztított `PlayerView` nézetet a bot számára; teszttel igazold, hogy nem tartalmazza az emberi kéz lapjait, a talon sorrendjét és a korábban látott lapok nyilvántartását sem.
+- [ ] 4.2 Implementáld az oktató bot stabil prioritásait és a választott lépés magyarázati adatait, és korlátozd a választhatóságát gyakorlómódra; seedelt tesztekkel ellenőrizd a reprodukálható, mindig szabályos döntéseket és azt, hogy normál módban a normál szint játszik.
+- [ ] 4.3 Implementáld a könnyű bot értékelését a közvetlen pontszerzés és a tábla alapján, valamint a normál bot heurisztikáját a pontlapok, tábla, kártya- és pikknyereség és következőhelyzet-kockázat alapján; célzott tesztekkel ellenőrizd a pontszerző lépés előnyben részesítését és a három szint elkülönülését.
 - [ ] 4.4 Futtass sokállapotos bot-szimulációt és teljesítménymérést; ellenőrizd, hogy minden választás szerepel a `legalMoves` eredményében és a döntés a célmobilra szánt egy másodperces kereten belül marad.
 
 ## 5. Oktatási tartalom és szabályismertetők
@@ -49,14 +49,14 @@
 - [ ] 6.4 Implementáld a kéz- és asztali lapok kijelölését, ütés megerősítését, lerakást, segítségkérést és „Kint vagyok” műveletet; komponens- és integrációs tesztekkel ellenőrizd a szabályos és elutasított folyamatokat.
 - [ ] 6.5 Kösd be a botkört gondolkodási állapottal és az oktató magyarázattal; fake-timer teszttel ellenőrizd, hogy a felület nem blokkol és a játékos nem léphet a bot köre alatt.
 - [ ] 6.6 Készíts leosztás- és játszmaösszegző nézetet tételes pontbontással, új játék és visszanézés lehetőségével; integrációs teszttel ellenőrizd mindkét pontozási profilt.
-- [ ] 6.7 Készíts beállítási és szabályprofil-választó felületet; teszttel ellenőrizd, hogy a profilváltás csak új játszmára hat és az aktív profil játék közben látható.
+- [ ] 6.7 Készíts beállítási, szabályprofil- és bot-szintválasztó felületet; teszttel ellenőrizd, hogy a profilváltás csak új játszmára hat, az aktív profil játék közben látható, és az oktató szint csak gyakorlómódban kínálódik fel.
 - [ ] 6.8 Kösd be a vezetett leckéket és a tanulási áttekintőt; end-to-end teszttel ellenőrizd egy lecke teljesítését, a következő feloldását és a visszatérés utáni állapotot.
 
 ## 7. Helyi mentés, assetek és PWA
 
 - [ ] 7.1 Implementáld a verziózott helyi adattárat az aktív játszma, beállítások, tanulási előrehaladás és statisztika külön rekordjaival; egységteszttel ellenőrizd a round-trip mentést és a sérült vagy ismeretlen verzió biztonságos kezelését.
 - [ ] 7.2 Kösd be az automatikus játékmentést, a folytatást, valamint a részleges és teljes adattörlést; böngészőteszttel ellenőrizd az oldal-újratöltés utáni konzisztens folytatást és a megerősített törlést.
-- [ ] 7.3 Szerezd be a kiválasztott SVG-kártyakészletet reprodukálható forrásból, helyezd el helyileg, és mellékeld a forrás- és licencdokumentumot; ellenőrizd, hogy mind az 52 lap és a hátlap buildelhető külső URL nélkül.
+- [ ] 7.3 Szerezd be a feltétel nélkül CC0 licencű SVG-kártyakészletet, helyezd el helyileg, és mellékeld a forrás- és licencdokumentumot; ellenőrizd, hogy mind az 52 lap és a hátlap buildelhető külső URL nélkül.
 - [ ] 7.4 Készíts PWA-manifesztet, maszkolható és szabványos ikonokat, theme/safe-area beállításokat és standalone módot; PWA-audittal ellenőrizd a telepíthetőségi feltételeket HTTPS production builden.
 - [ ] 7.5 Állítsd be a verziózott service worker cache-t az alkalmazáshéjhoz, leckékhez, szabályokhoz és kártyákhoz, régi-cache takarítással és frissítési jelzéssel; production Playwright-teszttel ellenőrizd az első betöltés utáni teljes offline újranyitást.
 

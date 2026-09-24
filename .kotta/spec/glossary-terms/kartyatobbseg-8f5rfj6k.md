@@ -11,7 +11,7 @@ Az a pontkategória, amely annak jár, aki a leosztásban több lapot gyűjtött
 
 ## Usage
 
-A kártyatöbbség 27 megszerzett lapnál válik visszavonhatatlanul biztossá; egyébként az osztás végén dől el. Holtverseny esetén — 26–26 — egyik fél sem kap pontot.
+A kártyatöbbség 27 megszerzett lapnál válik visszavonhatatlanul biztossá; egyébként az osztás végén dől el. Holtverseny esetén — 26–26 — egyik fél sem kap pontot; a holtverseny-szabály kizárólag erre a kategóriára vonatkozik.
 
 ## Non-examples
 
@@ -23,5 +23,6 @@ A kártyatöbbség 27 megszerzett lapnál válik visszavonhatatlanul biztossá; 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Klasszikus pontozás
 Source: change/design.md · 5. Azonnali és osztásvégi pontok külön számítása
-Decided-by: agent-proposed-human-approved
-Quote: "kártyatöbbség: 2 vagy 3 pont" (ÁGENS, 2026-09-23T13:14), jóváhagyva: "redben" (EMBER, 2026-09-23T13:17)
+Source: operátori döntés (2026-09-24) · 4. döntés
+Decided-by: human
+Quote: 4. döntés — „A többségi holtverseny szabálya CSAK a kártyatöbbségre vonatkozik (26–26). A pikktöbbségi holtverseny lehetetlen (13 pikk, páratlan), ezért az arra vonatkozó rendelkezést törölni kell a követelményből és a forgatókönyvből is; a modellben is.”

@@ -7,14 +7,14 @@ A magyar Kaszinó kártyajátékhoz nincs könnyen elérhető, telefonra optimal
 ## What Changes
 
 - Létrejön egy mobilra optimalizált, telepíthető és offline használható progresszív webalkalmazás.
-- Játszhatóvá válik a magyar, kétjátékos Kaszinó egy gépi ellenféllel, a háromlapos osztással, több kézlapos ütésekkel, legfeljebb 13-as kombinációkkal, táblával és 11 pontos győzelmi feltétellel.
+- Játszhatóvá válik a magyar, kétjátékos Kaszinó egy gépi ellenféllel, a háromlapos osztással, több kézlapos ütésekkel, kivétel nélkül legfeljebb 13-as kombinációkkal, táblával, több leosztásból álló játszmával és 11 biztos pontos győzelmi feltétellel.
 - A klasszikus pontozás lesz az alapértelmezett: kártyatöbbség 3 pont, pikktöbbség 1 pont, káró 10 két pont, pikk 2 egy pont, minden ász egy pont, minden tábla egy pont.
-- Választható magyar pontozási profilként elérhető lesz a kártyatöbbség 2 pont / pikktöbbség 2 pont változat.
+- Választható magyar pontozási profilként elérhető lesz a kártyatöbbség 2 pont / pikktöbbség 2 pont változat, változatlan 11 pontos győzelmi küszöbbel; a klasszikus profil tudatosan marad `3+1`.
 - Vezetett kezdőlecke, segítséggel játszható gyakorlómód és segítség nélküli normál játékmód készül.
 - A felület megmutatja a szabályos kombinációkat, elmagyarázza a lépések szabályosságát, és érthető visszajelzést ad a nem megengedett műveletekről.
-- A gépi ellenfél legalább oktató és normál viselkedési szintet biztosít, a szabálymotor által előállított szabályos lépésekből választva.
+- A gépi ellenfél három viselkedési szintet biztosít — oktató, könnyű és normál —, a szabálymotor által előállított szabályos lépésekből választva; lapot nem számol, és az oktató szint csak gyakorlómódban választható.
 - Az alkalmazás bemutatja és összehasonlítja a magyar Kaszinót a főbb nemzetközi Casino-változatokkal, egyértelműen jelezve, mely profilok játszhatók és melyek csak ismertetők.
-- A kártyagrafikák szabadon felhasználható SVG-forrásból, helyileg csomagolva kerülnek az alkalmazásba, hogy offline is rendelkezésre álljanak.
+- A kártyagrafikák feltétel nélkül CC0 licencű SVG-forrásból, helyileg csomagolva kerülnek az alkalmazásba, hogy offline is rendelkezésre álljanak.
 - A beállítások, az oktatási előrehaladás és a helyi eredmények a készüléken maradnak; az első kiadás nem használ fiókot, szervert vagy többjátékos módot.
 
 ## Capabilities

@@ -18,12 +18,13 @@ A gyűjtött lapokból és a rögzített táblákból tételes pontbontást áll
 
 - Kategóriánkénti bontást ad: kártyatöbbség, pikktöbbség, káró 10, pikk 2, ászok, táblák.
 - A tételek összege megegyezik a profil szerinti eredménnyel.
-- Holtverseny esetén az adott többségi kategóriában egyik fél sem kap pontot.
-- Megadja, mely pontok biztosak már, és melyek dőlnek el az osztás végén.
+- Kártyatöbbségi holtverseny — 26–26 lap — esetén a kártyatöbbségi pont nem kerül kiosztásra; pikktöbbségi holtverseny nem áll elő, ezért arra nincs ág.
+- Megadja, mely pontok biztosak már — a leosztás hátralévő részében már nem vehetők el —, és melyek dőlnek el az osztás végén.
+- A leosztás lezárt pontjait a játszmapontokhoz adja, és jelzi, ha a halmozott biztos pont elérte a 11-es küszöböt.
 
 ## Invariants
 
-- A profil csak a kártya- és pikktöbbség súlyát változtatja; a többi kategória értéke fix.
+- A profil csak a kártya- és pikktöbbség súlyát változtatja; a többi kategória értéke fix, és a 11 pontos küszöb is mindkét profilban ugyanaz.
 - A kártyatöbbség 27 lapnál, a pikktöbbség 7 pikk lapnál válik visszavonhatatlanul biztossá.
 - Osztás közben hívva nem módosít játékállapotot.
 
@@ -31,14 +32,20 @@ A gyűjtött lapokból és a rögzített táblákból tételes pontbontást áll
 
 - Nem teljes gyűjtött lapkészlet osztás végi számításnál: a számítás nem ad végleges eredményt.
 - Ismeretlen profil: a számítás elutasítja a hívást.
-- Nyitott: a klasszikus profil alappontjainak összege pontosan 11, a `2+2` profilé 12 — hogy ez érinti-e a 11 pontos győzelmi küszöböt, egyik forrás sem mondja meg.
+- A klasszikus profil alappontjainak összege 11, a `2+2` profilé 12; a küszöb ettől függetlenül mindkettőben 11, ezért az alappontösszeg nem validációs feltétel.
 
 ## Derivation
 
-Level: partly-inferred
+Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Klasszikus pontozás
 Source: change/specs/casino-rule-variants/spec.md · Alternatív magyar pontozás
 Source: change/design.md · 5. Azonnali és osztásvégi pontok külön számítása
-Decided-by: agent-proposed-human-approved
-Quote: "Így az alappontok összege 11, plusz a táblák." (ÁGENS, 2026-09-23T13:14), jóváhagyva: "redben" (EMBER, 2026-09-23T13:17)
-Inferred: A hibaágakat nekem kellett megfogalmaznom. A `2+2` profil és a 11 pontos küszöb viszonya egyik forrásban sincs kimondva, ezért nyitott kérdésként rögzítettem.
+Source: operátori döntés (2026-09-24) · 1. döntés
+Source: operátori döntés (2026-09-24) · 2. döntés
+Source: operátori döntés (2026-09-24) · 4. döntés
+Source: operátori döntés (2026-09-24) · 7. döntés
+Decided-by: human
+Quote: 1. döntés — „A játszma több leosztásból áll: a pontok leosztásonként összeadódnak, és a játszma akkor ér véget, amikor valaki eléri a 11 pontot.”
+Quote: 2. döntés — „A 11 pontos küszöb BIZTOS pontot jelent (ami a leosztás közben már nem vehető el); a többségi pontok a leosztás végén dőlnek el. A követelmény törzsét és a forgatókönyvét össze kell hangolni erre.”
+Quote: 4. döntés — „A többségi holtverseny szabálya CSAK a kártyatöbbségre vonatkozik (26–26). A pikktöbbségi holtverseny lehetetlen (13 pikk, páratlan), ezért az arra vonatkozó rendelkezést törölni kell a követelményből és a forgatókönyvből is; a modellben is.”
+Quote: 7. döntés — „A 2+2 profilban is 11 pont a küszöb.”

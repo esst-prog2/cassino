@@ -11,7 +11,7 @@ Az a jóváírás, amelyet az a fél kap, akinek az ütése után az asztal üre
 
 ## Usage
 
-A tábla megváltoztatja a körsorrendet: az ellenfél, ha csak lerakni tud, közvetlenül még egy akciót kap.
+A tábla megváltoztatja a körsorrendet: az ellenfél, ha csak lerakni tud, közvetlenül még egy akciót kap. Ez a második akció ütés is lehet, és ha ismét kiüríti az asztalt, újabb táblát ad.
 
 ## Non-examples
 
@@ -23,5 +23,6 @@ A tábla megváltoztatja a körsorrendet: az ellenfél, ha csak lerakni tud, kö
 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Ütés eredménye és tábla
-Decided-by: agent-proposed-human-approved
-Quote: "Tábla és magyar pontozás." (ÁGENS, 2026-09-23T13:12), jóváhagyva: "igen" (EMBER, 2026-09-23T13:12)
+Source: operátori döntés (2026-09-24) · 8. döntés
+Decided-by: human
+Quote: 8. döntés — „A tábla utáni második akció lehet ütés is (nem csak lerakás), és ha ezzel ismét kiürül az asztal, az újabb tábla.”

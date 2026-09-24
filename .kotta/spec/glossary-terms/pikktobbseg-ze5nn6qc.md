@@ -11,18 +11,18 @@ Az a pontkategória, amely annak jár, aki a leosztásban több pikk lapot gyűj
 
 ## Usage
 
-A pikktöbbség 7 megszerzett pikk lapnál válik visszavonhatatlanul biztossá; egyébként az osztás végén dől el.
+A pikktöbbség 7 megszerzett pikk lapnál válik visszavonhatatlanul biztossá; egyébként az osztás végén dől el. Holtverseny-rendelkezés nem tartozik hozzá.
 
 ## Non-examples
 
 - A pikk 2: az önálló, egypontos lap, nem a többségi kategória.
-- Holtverseny: a pakliban 13 pikk van, ezért pikktöbbségi holtverseny nem állhat elő.
+- Holtverseny: a pakliban 13 pikk van — páratlan szám —, ezért pikktöbbségi holtverseny nem állhat elő; a modell nem tart fenn rá szabályt.
 
 ## Derivation
 
-Level: partly-inferred
+Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Klasszikus pontozás
 Source: change/design.md · 5. Azonnali és osztásvégi pontok külön számítása
-Decided-by: agent-proposed-human-approved
-Quote: "pikktöbbség: 1 vagy 2 pont" (ÁGENS, 2026-09-23T13:14), jóváhagyva: "redben" (EMBER, 2026-09-23T13:17)
-Inferred: A holtverseny lehetetlenségét a 13 pikkből vezettem le; egyik forrás sem mondja ki, holott a specifikáció a pikkre is előírja a holtversenykezelést.
+Source: operátori döntés (2026-09-24) · 4. döntés
+Decided-by: human
+Quote: 4. döntés — „A többségi holtverseny szabálya CSAK a kártyatöbbségre vonatkozik (26–26). A pikktöbbségi holtverseny lehetetlen (13 pikk, páratlan), ezért az arra vonatkozó rendelkezést törölni kell a követelményből és a forgatókönyvből is; a modellben is.”

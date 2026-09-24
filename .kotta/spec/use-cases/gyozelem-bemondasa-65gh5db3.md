@@ -13,7 +13,7 @@ interfaces:
 
 ## Intent
 
-A 11 pontot elérő játékos bemondja a győzelmet, és ezzel lezárja a játszmát.
+A 11 biztos pontot elérő játékos bemondja a győzelmet, és ezzel lezárja a több leosztáson át tartó játszmát.
 
 ## Preconditions
 
@@ -23,22 +23,29 @@ A 11 pontot elérő játékos bemondja a győzelmet, és ezzel lezárja a játsz
 ## Main success scenario
 
 1. A játékos a „Kint vagyok" műveletet választja.
-2. A rendszer ellenőrzi, hogy a 11. pont megvan.
+2. A rendszer ellenőrzi, hogy a 11. biztos pont megvan: a leosztásokon át halmozott, már el nem vehető pont.
 3. A rendszer győztesként lezárja a játszmát.
 4. A rendszer megmutatja a pontok eredetét.
 
 ## Alternatives
 
-- 2a. A 11 pont még nincs meg: a rendszer nem zárja le a játszmát, és elmagyarázza, mely pontok nem tekinthetők még megszerzettnek.
+- 2a. A 11 biztos pont még nincs meg: a rendszer nem zárja le a játszmát, elmagyarázza, mely pontok nem tekinthetők még megszerzettnek, és semmilyen büntetést nem alkalmaz.
 - 1a. Segített módban a rendszer jelzi, amikor a bemondás szabályosan megtehető.
 - 1b. A gépi ellenfél éri el a feltételt: automatikusan bemond és lezár.
-- 2b. A követelmény „11 összpontot" ír, a hozzá tartozó forgatókönyv „11 biztos pontot": a kettő nem ugyanaz. Nyitott kérdés.
+- 1c. A játékos nem mond be, noha megvan a 11 biztos pontja: a játszma következmény nélkül folytatódik, a bemondás elérhető marad.
+- 2c. A feltétel a `2+2` profilban is 11 biztos pont.
 
 ## Derivation
 
-Level: partly-inferred
+Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Győzelmi bemondás
 Source: change/design.md · 5. Azonnali és osztásvégi pontok külön számítása
-Decided-by: agent-proposed-human-approved
-Quote: "Győzelem 11 pontnál, „Ausz/Kint vagyok" szabállyal." (ÁGENS, 2026-09-23T13:12), jóváhagyva: "igen" (EMBER, 2026-09-23T13:12)
-Inferred: A 2b alternatívát a forrásokban talált ellentmondás miatt vettem fel; egyik forrás sem dönti el, hogy az összpont vagy a biztos pont a feltétel. Azt sem mondja ki egyik forrás sem, mi történik, ha egy fél eléri a 11 pontot, de nem mond be.
+Source: operátori döntés (2026-09-24) · 1. döntés
+Source: operátori döntés (2026-09-24) · 2. döntés
+Source: operátori döntés (2026-09-24) · 3. döntés
+Source: operátori döntés (2026-09-24) · 7. döntés
+Decided-by: human
+Quote: 1. döntés — „A játszma több leosztásból áll: a pontok leosztásonként összeadódnak, és a játszma akkor ér véget, amikor valaki eléri a 11 pontot.”
+Quote: 2. döntés — „A 11 pontos küszöb BIZTOS pontot jelent (ami a leosztás közben már nem vehető el); a többségi pontok a leosztás végén dőlnek el. A követelmény törzsét és a forgatókönyvét össze kell hangolni erre.”
+Quote: 3. döntés — „A bemondás elmulasztásáért és a hamis bemondásért nincs következmény; a rendszer csak elmagyarázza, miért nem szabályos.”
+Quote: 7. döntés — „A 2+2 profilban is 11 pont a küszöb.”

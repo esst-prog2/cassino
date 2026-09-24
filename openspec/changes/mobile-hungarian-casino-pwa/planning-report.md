@@ -1,7 +1,8 @@
 # Tervezési jelentés — a cassino műszaki modellje
 
 A `change/` OpenSpec-csomagból és a `narrative.md` beszélgetésből 171 specifikációs node készült
-a `.kotta/spec/` alá, 11 formában. A `kotta validate` hibátlanul lefut.
+a `.kotta/spec/` alá, 11 formában. Az operátor 2026-09-24-i 14 döntésének átvezetése után 185 node
+van: 42 meglévő node módosult (egy át is lett nevezve), 14 pedig új. A `kotta validate` hibátlanul lefut.
 
 | Forma | Darab |
 | --- | --- |
@@ -11,23 +12,47 @@ a `.kotta/spec/` alá, 11 formában. A `kotta validate` hibátlanul lefut.
 | user-story | 9 |
 | entity | 17 |
 | state-machine | 5 |
-| business-rule | 31 |
-| example | 54 |
+| business-rule | 35 |
+| example | 64 |
 | interface | 7 |
 | quality-attribute | 8 |
 | glossary-term | 19 |
 
-Levezetettség: 130 `stated`, 41 `partly-inferred`, 0 `inferred`.
-Döntés eredete: 10 `human`, 62 `agent-proposed-human-approved`, 99 `agent-decided`.
+Levezetettség: 164 `stated`, 21 `partly-inferred`, 0 `inferred`.
+Döntés eredete: 56 `human`, 55 `agent-proposed-human-approved`, 74 `agent-decided`.
 
 Az `inferred` szint azért üres, mert amit egyik forrás sem mondott ki, azt nem írtam node-ba:
 vagy a node egy szakaszán belül rögzítettem a hiányt, vagy ide, a nyitott kérdések közé került.
 
 ---
 
-## Nyitott kérdések
+## Az operátor döntései (2026-09-24)
 
-Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás sem válaszol rá.
+Az alábbi 14 döntés a change-deltákba és a modellbe is át van vezetve. A modellben minden érintett
+node `Derivation` szakasza `Level: stated`, a forrás az adott döntés, a `Decided-by` az 1–9. és 14.
+döntésnél `human`, a 10–13.-nál `agent-proposed-human-approved`.
+
+1. A játszma több leosztásból áll; a pontok leosztásonként összeadódnak, a játszma 11 pontnál ér véget.
+2. A 11 pontos küszöb biztos pontot jelent; a többségi pontok a leosztás végén dőlnek el.
+3. A bemondás elmulasztásáért és a hamis bemondásért nincs következmény.
+4. A többségi holtverseny szabálya csak a kártyatöbbségre vonatkozik; a pikkes ág törölve.
+5. A következő leosztást az előző leosztás utolsó ütője kezdi; az elsőt sorsolás dönti el, osztóváltás nincs.
+6. Egy akció pontosan egy asztali készletet visz el; ugyanaz a készlet más kézlappal külön lépés.
+7. A `2+2` profilban is 11 pont a küszöb.
+8. A tábla utáni második akció ütés is lehet, és újabb táblát adhat.
+9. A gépi ellenfél nem számol lapot.
+10. Három botszint van: oktató, könnyű, normál.
+11. A 13-as korlát kivétel nélkül érvényes.
+12. Az oktató bot csak gyakorlómódban választható.
+13. A kártyacsomag feltétel nélkül CC0 licencű.
+14. A klasszikus profil marad `3+1`; a `2+2` a választható profil.
+
+---
+
+## Nyitott kérdések (10 nyitott, 12 eldöntve)
+
+Minden tétel egy olyan pont, ahol a forma kérdezett valamit. Az eldöntött tételeket az őket lezáró
+operátori döntés jelöli; a többi továbbra is nyitva áll.
 
 1. **Mérhető alap- és célérték a célokhoz.** A goal forma kérdése: *„Honnan tudjuk meg, hogy a cél
    teljesült?"* Mind a négy cél node — `A kezdő játékos játék közben megtanulja a magyar Kaszinót`,
@@ -42,45 +67,65 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
    `Játszma` és a `Leosztás` entitás invariánsai ezt nyitva hagyják. A `design.md` külön említ
    „osztás- és játszmapontot", a spec-delta viszont csak egy leosztás életútját írja le.
 
+   **Eldöntve — 1. döntés:** a játszma több leosztásból áll, a pontok leosztásonként összeadódnak, és a játszma akkor ér véget, amikor valaki eléri a 11 pontot.
+
 3. **Ki kezd, és ki oszt a leosztás elején?** Az `Az új kört az utolsó ütést végrehajtó fél kezdi`
    szabály csak az újraosztás utáni körre vonatkozik. A követelmény annyit ír, hogy a rendszer
    „kijelöli a kezdő játékost" — hogy milyen szabály szerint, azt semmi nem mondja meg. Az osztó
    szerepe csak a `design.md` `GameState`-felsorolásában bukkan fel.
+
+   **Eldöntve — 5. döntés:** minden további leosztást az előző leosztás utolsó ütője kezd, az első leosztás kezdőjét sorsolás dönti el, osztóváltás pedig nincs.
 
 4. **Összpont vagy biztos pont a győzelmi küszöb?** A `Győzelem 11 pontnál, bemondással` szabály és
    a `Győzelem bemondása` használati eset 2b alternatívája ugyanazt a feszültséget hordozza: a
    követelmény „11 összpontot" ír, a hozzá tartozó forgatókönyv „11 biztos pontot". Lásd még az
    Ütközések 2. pontját.
 
+   **Eldöntve — 2. döntés:** a küszöb biztos pontot jelent; a követelmény törzse és a forgatókönyve erre lett összehangolva.
+
 5. **Mi történik, ha valaki eléri a 11 pontot, de nem mond be?** A `Győzelem 11 pontnál, bemondással`
    szabály `Scope` szakasza ezt kifejezetten nyitva hagyja. A bemondás játékosi művelet, de a
    mulasztás következménye sehol nincs leírva.
 
+   **Eldöntve — 3. döntés:** a bemondás elmulasztásának nincs következménye, a játszma folytatódik.
+
 6. **Jár-e következmény a hamis bemondásért?** A `A korai bemondás nem zárja le a játszmát` szabály
    szerint a rendszer csak magyaráz. Hogy ennek van-e bármi ára a játszmában — a legtöbb hasonló
    játékban van —, egyik forrás sem mondja meg.
+
+   **Eldöntve — 3. döntés:** a hamis bemondásért sem jár következmény; a rendszer csak elmagyarázza, miért nem szabályos.
 
 7. **A `2+2` profilban is 11 pont a cél?** A `Alternatív magyar 2+2 pontozás` szabály `Inferred`
    sora és a `Pontszámító` interfész `Failures` szakasza rögzíti: a klasszikus profil alappontjainak
    összege pontosan 11, a `2+2` profilé 12. A követelmény csak annyit ír, hogy „minden más
    változatlan marad"; hogy a küszöb is változatlan-e, nincs kimondva.
 
+   **Eldöntve — 7. döntés:** a `2+2` profilban is 11 pont a küszöb.
+
 8. **A tábla utáni közvetlen akciók pontos határa.** A `A tábla utáni körsorrend` szabály és a
    `A leosztás körmenete` állapotgép `Tábla utáni akció` → `Tábla utáni akció` átmenete ott áll meg,
    ameddig a forrás elér. Nyitva maradt: a második akció lehet-e maga is lerakás, és ha a közvetlen
    akciók során ismét kiürül az asztal, keletkezik-e tábla.
 
+   **Eldöntve — 8. döntés:** a második akció lehet ütés is, és ha ezzel ismét kiürül az asztal, az újabb tábla.
+
 9. **Egy kézlap elvihet-e két külön asztali készletet?** Az `Egy akció pontosan egy cserét hajt
    végre` szabály ezt kizárja, de indoklás nélkül: a forgatókönyv szövege az egyetlen forrás.
    A nemzetközi Casino-változatokban ez megengedett, tehát nem magától értetődő.
+
+   **Eldöntve — 6. döntés:** egy akció pontosan egy asztali készletet visz el.
 
 10. **Számít-e külön lépésnek ugyanaz az asztali készlet két különböző kézlap-részhalmazzal?**
     A `Szabályos lépések generátora` interfész `Failures` szakaszában rögzítve. A lépések
     azonosságának definíciója nélkül a bot értékelése és a segítség kiemelése is kétértelmű.
 
+    **Eldöntve — 6. döntés:** ugyanaz az asztali készlet más kézlap-részhalmazzal külön lépésnek számít.
+
 11. **Mit jelent a „korábban nyilvánossá vált lapok" halmaza?** A `A gépi ellenfél döntési bemenete`
     interfész `Failures` szakasza. A már elvitt lapok memóriája beletartozik-e, azaz lapszámláló
     lehet-e a bot — ez a nehézségi szintet érdemben befolyásolja.
+
+    **Eldöntve — 9. döntés:** a gépi ellenfél nem számol lapot: csak az asztalt és a saját kezét látja, oktató és normál szinten is.
 
 12. **Mi történik, ha a helyi tár nem elérhető vagy betelt?** A `Verziózott helyi adattár` interfész
     `Failures` szakasza. Privát böngészési módban a `localStorage` írása dobhat; a specifikáció csak
@@ -103,6 +148,8 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
     segítségi különbsége` szabály `Scope` szakasza. Két független tengely — gyakorló/normál mód és
     oktató/normál bot — kapcsolata nincs kimondva. Lásd az Ütközések 6. pontját is.
 
+    **Eldöntve — 12. döntés:** az oktató bot csak gyakorlómódban választható; normál módban a normál bot játszik.
+
 17. **Mit mér a „befejezett gyakorlójátékok" számláló, és mik a „helyi eredmények"?**
     A `Tanulási előrehaladás megőrzése` user story `Notes` szakasza. A statisztika tartalmát egyik
     forrás sem definiálja.
@@ -116,6 +163,8 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
     feltételes döntést ad (Byron Knoll-féle pakli, ha a public domain eredet reprodukálhatóan
     dokumentálható, egyébként CC0 tartalék). Ez nyitott, és a `Kártya` entitás csak annyit rögzít,
     hogy a grafika helyben csomagolt.
+
+    **Eldöntve — 13. döntés:** a kártyacsomag feltétel nélkül CC0 licencű, nem feltételes Byron Knoll-döntés.
 
 20. **Mi a termék szava a bemondásra: „Kint vagyok" vagy „Ausz"?** A `Kint vagyok` glosszárium-node
     `Non-examples` szakasza. A narratíva mindkettőt adja, a change csak az egyiket használja,
@@ -132,7 +181,7 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
 
 ---
 
-## Ütközések
+## Ütközések (1 nyitott, 8 feloldva)
 
 1. **A bot nehézségi szintjei — narratíva kontra change.** A narratíva három szintet nevez meg:
    „ugyanaz a bot működjön oktató, könnyű és normál nehézségen" (ÁGENS, 13:12), és ez a mondat része
@@ -140,11 +189,15 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
    `computer-opponent` spec viszont csak kettőt ismer: oktató és normál. A „könnyű" szint eltűnt,
    nyom nélkül. A modellben a két, specifikációban rögzített szint szerepel.
 
+   **Feloldva — 10. döntés:** három botszint van — oktató, könnyű, normál —, a „könnyű” visszakerült a change-be és a modellbe.
+
 2. **„11 összpont" kontra „11 biztos pont".** A `Győzelmi bemondás` követelmény törzse: „A rendszer
    SHALL 11 összpont elérésekor lehetővé tenni a bemondást." A hozzá tartozó `Korai bemondás`
    forgatókönyv: „11 biztos pont elérése előtt", és „mely pontok nem tekinthetők még megszerzettnek".
    A `design.md` 5. pontja épp ezt a különbséget teszi számítási kérdéssé. A követelmény és a saját
    forgatókönyve nem ugyanazt a küszöböt írja le.
+
+   **Feloldva — 2. döntés:** a küszöb biztos pontot jelent; a követelmény törzse és a forgatókönyve azonos küszöböt ír.
 
 3. **Pikktöbbségi holtverseny nem létezhet.** A `Klasszikus pontozás` követelmény: „Pontos
    holtverseny esetén a kártya- vagy pikktöbbségi pont nem SHALL kiosztásra kerülni", és a
@@ -154,11 +207,15 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
    kártyatöbbségre van értelme, ahol a 26–26 lehetséges. A modell ezt a `Többségi holtversenyért nem
    jár pont` szabály `Scope` szakaszában és a `Pikktöbbség` glosszárium-node-ban rögzíti.
 
+   **Feloldva — 4. döntés:** a pikktöbbségi holtverseny rendelkezése törölve a követelményből, a forgatókönyvből és a modellből is.
+
 4. **A `2+2` profil és a 11 pontos győzelem.** A klasszikus pontozás alappontjai pontosan 11-et
    adnak — ezért lett 11 a cél, ahogy a narratíva is mondja: „Így az alappontok összege 11, plusz a
    táblák" (ÁGENS, 13:14). A `2+2` profilban ez 12. A `casino-rule-variants` spec ennek ellenére azt
    állítja, hogy a profilban „minden más magyar játékszabály és pontkategória változatlan marad" —
    miközben a küszöb és az alappontösszeg viszonya éppen megváltozik.
+
+   **Feloldva — 7. és 14. döntés:** a küszöb a `2+2` profilban is 11 pont, a klasszikus profil pedig tudatosan marad `3+1`.
 
 5. **A 13-as korlát puhítása elveszett.** A narratívában: „A leírás szerint az összeg **általában**
    legfeljebb 13 lehet" (ÁGENS, 13:06). A `hungarian-casino-gameplay` spec ebből feltétel nélküli
@@ -166,22 +223,30 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
    sehol nincs megindokolva. A modell a specifikációt követi, de a `A kijátszott kézlapok összege
    legfeljebb 13` szabály `Inferred` sora jelzi az eltérést.
 
+   **Feloldva — 11. döntés:** a 13-as korlát kivétel nélkül érvényes; a hedge nem tér vissza.
+
 6. **Az oktató bot magyarázata normál módban szabálytippet szivárogtat.** A `Segítségi szintek`
    követelmény szerint a normál mód „alaphelyzetben nem fedheti fel a lehetséges lépéseket". Az
    `Oktató ellenfél` követelmény szerint viszont az oktató szint minden végrehajtott lépését
    „közérthető szabálymagyarázattal" kíséri. Ha az oktató bot normál módban is játszhat, a két
    követelmény ellentmond egymásnak; a kapcsolatuk sehol nincs szabályozva.
 
+   **Feloldva — 12. döntés:** az oktató bot csak gyakorlómódban választható, ezért normál módban nem szivárogtat szabálytippet.
+
 7. **Tábla utáni akciók: követelmény kontra feladatlista.** A `Tábla utáni kettős lehetőség`
    forgatókönyv egyetlen további akciót ír. A `tasks.md` 3.5 viszont kifejezetten „lerakás–lerakás,
    lerakás–ütés és kézhiány miatti megszakítás" eseteit kéri tesztelni, ami legalább két egymás
    utáni lerakást feltételez. A követelmény szövege ezt nem engedi meg egyértelműen.
+
+   **Feloldva — 8. döntés:** a tábla utáni második akció lerakás és ütés is lehet, így a követelmény és a feladatlista egybeesik.
 
 8. **A kártyacsomag licence: eldöntöttként előadva, feltételesen leírva.** A `proposal.md` kijelenti:
    „A kártyagrafikák szabadon felhasználható SVG-forrásból … kerülnek az alkalmazásba". A
    `design.md` 9. pontja ugyanezt feltételhez köti, és a narratíva a CC0 paklit nevezi „tisztább
    licencelési alternatívának" (ÁGENS, 13:06). A proposal állítása erősebb, mint amit a design
    igazolni tud.
+
+   **Feloldva — 13. döntés:** a licenc feltétel nélküli CC0; a proposal és a design ezen a ponton összehangolva.
 
 9. **A „szabályprofil" fogalom szűkülése.** A narratívában a profil tág fogalom: „osztott lapok
    száma; figurák és ász értéke; … maximális összeg; … célpontszám" (ÁGENS, 13:06). A change-ben a
@@ -192,8 +257,8 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
 
 ## Amit a gép döntött el
 
-99 node `Decided-by: agent-decided`, azaz sem az EMBER mondatai, sem az általa jóváhagyott
-ágens-javaslatok nem indokolják a bennük rögzített döntést. A lényegesek:
+Az operátori döntések átvezetése után 74 node maradt `Decided-by: agent-decided` — a korábbi 99-ből
+25 kapott emberi forrást. A megmaradt lényegesek:
 
 - **Az egész hozzáférhetőségi réteg.** `Képernyőolvasót használó játékos` szereplő, `Kártyák szöveges
   azonosítása`, `Csökkentett mozgás tiszteletben tartása` user storyk, `Képernyőolvasós
@@ -202,8 +267,8 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
 - **A gépi lépés 1 másodperces válaszideje** (`A gépi lépés válaszideje`) — küszöbérték emberi
   forrás nélkül, ráadásul meghatározatlan referenciakészülékkel.
 - **A tisztességes bot információs határa** (`A gép nem használ rejtett információt`,
-  `A gépi ellenfél döntési bemenete`, `Játékosnézet`). Fontos és helyes döntés, de egyetlen emberi
-  mondat sem kéri.
+  `A gépi ellenfél döntési bemenete`, `Játékosnézet`) — a 9. döntés óta emberi forrása van: a gép nem
+  számol lapot, csak az asztalt és a saját kezét látja.
 - **A normál bot értékelési szempontjai** (`A normál szint értékelési szempontjai`) — a heurisztika
   tartalma, azaz a bot játékerejének tényleges meghatározása.
 - **A verziózott helyi mentés egész sémakezelése** (`Helyi mentés`, `A helyi mentés állapotai`,
@@ -217,8 +282,8 @@ Minden tétel egy olyan pont, ahol a forma kérdezett valamit, és egyik forrás
 - **A négy nemzetközi változat konkrét listája** (`Szabályváltozat-ismertető`,
   `Szabályváltozatok összehasonlítása`). A narratíva megemlíti őket, de nem mint kötelező
   termékterjedelmet.
-- **Az egy akció = egy csere korlát** (`Egy akció pontosan egy cserét hajt végre`) — játékszabályi
-  döntés, amely a nemzetközi változatoktól eltér, és emberi forrása nincs.
+- **Az egy akció = egy csere korlát** (`Egy akció pontosan egy cserét hajt végre`) — a 6. döntés
+  megerősítette: egy akció pontosan egy asztali készletet visz el, így ez már emberi döntés.
 - **A determinisztikus tesztelhetőség mint minőségi cél** (`A játékmag determinisztikus
   tesztelhetősége`) — a `design.md` saját célja.
 
@@ -245,8 +310,8 @@ Amit a forma-regiszter nem tudott befogadni, és milyen forma kellett volna hozz
    szabályban szétszórva megjelennek, de önálló, hivatkozható hatókör-határként nem. Kellett volna:
    `constraint` vagy `scope-boundary` forma.
 
-4. **Asset-eredet és licenc.** `design.md` 9. pont: a kártyacsomag forrása, a public domain eredet
-   reprodukálható dokumentálása, a CC0 tartalék. Ez build-idejű ellátásilánc-kötelezettség, nem
+4. **Asset-eredet és licenc.** A 13. döntés lezárta a választást — feltétel nélkül CC0 pakli —, de a
+   forma továbbra is hiányzik. `design.md` 9. pont: a kártyacsomag forrása és licence. Ez build-idejű ellátásilánc-kötelezettség, nem
    futásidejű viselkedés; a `business-rule` formába erőltetni félrevezető lett volna. Kellett volna:
    `policy` vagy `asset-provenance` forma. Ezért maradt ki, és ezért került a nyitott kérdések közé.
 

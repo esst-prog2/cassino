@@ -7,7 +7,7 @@ title: Alternatív magyar 2+2 pontozás
 
 ## Rule
 
-Választható magyar profilként elérhető a `2+2` pontozás: 2 pont a kártyatöbbségért és 2 pont a pikktöbbségért, miközben minden más magyar játékszabály és pontkategória változatlan marad.
+Választható magyar profilként elérhető a `2+2` pontozás: 2 pont a kártyatöbbségért és 2 pont a pikktöbbségért, miközben minden más magyar játékszabály és pontkategória változatlan marad. A győzelmi küszöb ebben a profilban is 11 pont, noha az alappontok összege itt 12.
 
 ## Rationale
 
@@ -15,12 +15,14 @@ A történeti magyar források megállapodástól függően 2 vagy 3 pontot adna
 
 ## Scope
 
-Csak a két többségi pont súlya. Nem érinti a káró 10, a pikk 2, az ászok és a táblák értékét, sem a játékmenetet.
+Csak a két többségi pont súlya. Nem érinti a káró 10, a pikk 2, az ászok és a táblák értékét, a játékmenetet, sem a 11 pontos győzelmi küszöböt. A klasszikus, alapértelmezett profil a `3+1` marad; a `2+2` a választható profil.
 
 ## Derivation
 
-Level: partly-inferred
+Level: stated
 Source: change/specs/casino-rule-variants/spec.md · Alternatív magyar pontozás
-Decided-by: agent-proposed-human-approved
-Quote: "kártyatöbbség: 2 vagy 3 pont; pikktöbbség: 1 vagy 2 pont" (ÁGENS, 2026-09-23T13:14), jóváhagyva: "redben" (EMBER, 2026-09-23T13:17)
-Inferred: A `2+2` profilban az alappontok összege 12, nem 11, így a 11 pontos küszöb más jelentést kap. Hogy a győzelmi feltétel ebben a profilban is 11 marad-e, egyik forrás sem mondja meg; a követelmény csak annyit ír, hogy minden más változatlan.
+Source: operátori döntés (2026-09-24) · 7. döntés
+Source: operátori döntés (2026-09-24) · 14. döntés
+Decided-by: human
+Quote: 7. döntés — „A 2+2 profilban is 11 pont a küszöb.”
+Quote: 14. döntés — „A klasszikus profil marad 3+1 (11 alappont), tudatosan eltérve a magyar Wikipédia 3+2 leírásától; a 2+2 a választható profil.”

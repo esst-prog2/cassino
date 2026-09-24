@@ -7,7 +7,7 @@ title: Tábla az asztal kiürítéséért
 
 ## Rule
 
-Ha egy ütés után az asztal üresen marad, a rendszer táblát rögzít az ütő félnek. Minden tábla egy pontot ér.
+Ha egy ütés után az asztal üresen marad, a rendszer táblát rögzít az ütő félnek. Minden tábla egy pontot ér. Ez a tábla utáni közvetlen második akcióra is áll: ha az ott végrehajtott ütés ismét kiüríti az asztalt, az újabb tábla.
 
 ## Rationale
 
@@ -15,12 +15,13 @@ A tábla jutalmazza az asztal teljes kiürítését, és egyben hátrányba hozz
 
 ## Scope
 
-Csak ütésből keletkezhet. Lerakásból és a leosztás végi maradék begyűjtéséből soha.
+Csak ütésből keletkezhet, akár normál körben, akár a tábla utáni közvetlen második akcióban. Lerakásból és a leosztás végi maradék begyűjtéséből soha.
 
 ## Derivation
 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Ütés eredménye és tábla
 Source: change/specs/hungarian-casino-gameplay/spec.md · Klasszikus pontozás
-Decided-by: agent-proposed-human-approved
-Quote: "Tábla és magyar pontozás." (ÁGENS, 2026-09-23T13:12), jóváhagyva: "igen" (EMBER, 2026-09-23T13:12)
+Source: operátori döntés (2026-09-24) · 8. döntés
+Decided-by: human
+Quote: 8. döntés — „A tábla utáni második akció lehet ütés is (nem csak lerakás), és ha ezzel ismét kiürül az asztal, az újabb tábla.”

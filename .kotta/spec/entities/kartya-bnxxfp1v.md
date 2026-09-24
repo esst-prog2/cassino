@@ -22,13 +22,14 @@ Stabil, egyedi azonosító, amely a leosztás teljes ideje alatt változatlan, �
 - Lapérték: ász, 2–10, bubi, dáma, király.
 - Számérték az ütésvizsgálathoz: ász = 1, számozott lapok névértékük, bubi = 11, dáma = 12, király = 13.
 - Pontértéke a pontozásban, ha van: káró 10, pikk 2, bármely ász.
-- Helyben csomagolt SVG-grafika és magyar szöveges megnevezés.
+- Helyben csomagolt, feltétel nélkül CC0 licencű SVG-grafika és magyar szöveges megnevezés.
 
 ## Invariants
 
 - Egy kártya egyszerre pontosan egy helyen van.
 - A számérték minden ütésvizsgálatban ugyanaz, és nem függ a pontozási profiltól.
 - A kártya szövegesen azonosítható; az azonosítás nem támaszkodhat kizárólag a színre.
+- A grafika forrása feltétel nélkül CC0 licencű pakli, forrás- és licencfájllal a build mellett; futásidőben nincs hotlinkelés.
 
 ## Derivation
 
@@ -36,5 +37,6 @@ Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Kártyaértékek
 Source: change/specs/offline-mobile-pwa/spec.md · Akadálymentes kártyaazonosítás
 Source: change/design.md · 2. Tiszta tartományi mag parancs–esemény–reducer folyamattal
+Source: operátori döntés (2026-09-24) · 13. döntés
 Decided-by: agent-proposed-human-approved
-Quote: "Bubi=11, dáma=12, király=13, ász=1." (ÁGENS, 2026-09-23T13:12), jóváhagyva: "igen" (EMBER, 2026-09-23T13:12)
+Quote: 13. döntés — „A kártyacsomag CC0 licencű, feltétel nélkül (nem feltételes Byron Knoll-döntés).”

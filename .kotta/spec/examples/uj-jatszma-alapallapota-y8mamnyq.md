@@ -17,11 +17,12 @@ A játékos új magyar Kaszinó játszmát indít.
 
 ## Then
 
-A rendszer megkeveri az 52 lapos paklit, három-három kézlapot oszt, négy nyílt lapot helyez az asztalra, és kijelöli a kezdő játékost.
+A rendszer megkeveri az 52 lapos paklit, három-három kézlapot oszt, négy nyílt lapot helyez az asztalra, és sorsolással kijelöli az első leosztás kezdő játékosát; osztói szerepet nem rendel egyik félhez sem.
 
 ## Derivation
 
 Level: stated
 Source: change/specs/hungarian-casino-gameplay/spec.md · Magyar Kaszinó játszma indítása / Új játszma alapállapota
-Decided-by: agent-proposed-human-approved
-Quote: "3–3 kézlap, 4 nyitott asztali lap." (ÁGENS, 2026-09-23T13:12), jóváhagyva: "igen" (EMBER, 2026-09-23T13:12)
+Source: operátori döntés (2026-09-24) · 5. döntés
+Decided-by: human
+Quote: 5. döntés — „A következő leosztást az előző leosztás UTOLSÓ ÜTÉSÉT végrehajtó fél kezdi (ugyanaz az elv, mint az újraosztásnál és a maradéknál). Az első leosztás kezdőjét sorsolás dönti el. Osztóváltás nincs.”
