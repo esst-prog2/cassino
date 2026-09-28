@@ -90,6 +90,56 @@ main {
   letter-spacing: 0.02em;
 }
 
+@media (max-width: 29.99rem) {
+  .fejlec--jatek .fejlec__cim {
+    display: none;
+  }
+}
+
+.kapcsolo--fejlec {
+  margin-left: auto;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kapcsolo--fejlec input {
+  position: relative;
+  flex: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--keret);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.18);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.kapcsolo--fejlec input::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--szoveg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.kapcsolo--fejlec input:checked {
+  background: var(--kiemeles);
+}
+
+.kapcsolo--fejlec input:checked::after {
+  background: var(--szoveg-sotet);
+  transform: translateX(1.1rem);
+}
+
 a {
   color: var(--kiemeles);
 }
@@ -173,32 +223,126 @@ label {
 /* --- Játéktér --- */
 
 .jatekter {
+  --lapkoz: 0.4rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
+/* Pontsáv: két oldalt a nagy játszmapont, középen a leosztás adatai. */
 .pontsav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  justify-content: space-between;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
   background: var(--asztal);
   border: 1px solid var(--keret);
-  border-radius: 0.5rem;
-  padding: 0.4rem 0.5rem;
-  font-size: 0.85rem;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.pontsav__oldal {
+  display: grid;
+  justify-items: start;
+  line-height: 1.1;
+}
+
+.pontsav__oldal--te {
+  justify-items: end;
 }
 
 .pontsav__nev {
+  font-size: 0.75rem;
   font-weight: 700;
-  margin-right: 0.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.pontsav__pont {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pontsav__oldal--te .pontsav__pont {
+  color: var(--kiemeles);
+}
+
+.pontsav__biztos {
+  font-size: 0.72rem;
+  opacity: 0.8;
 }
 
 .pontsav__kozep {
   display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.pontbontas > summary {
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pontbontas > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pontbontas > summary > span:not(.rejtett) + span::before {
+  content: '·';
+  margin-right: 0.35rem;
+  opacity: 0.6;
+}
+
+.pontbontas > summary::after {
+  content: '';
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-left: 0.2rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+  opacity: 0.8;
+}
+
+.pontbontas > summary:hover,
+.pontbontas[open] > summary {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pontbontas__panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  z-index: 15;
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem;
+  background: var(--asztal-sotet);
+  border: 1px solid var(--keret);
+  border-radius: 0.6rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.pontbontas__panel ul {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
 }
 
 .cimke {
@@ -217,58 +361,127 @@ label {
 }
 
 .sor__cim {
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin: 0 0 0.2rem;
-  opacity: 0.9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.3rem;
+  opacity: 0.85;
+}
+
+/* Gépi kéz: egyetlen sor — cím, átlapolt hátlapok, talon. */
+.sor--gep {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sor--gep .sor__cim {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .lapsor {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  min-height: 3.5rem;
+  gap: var(--lapkoz);
 }
 
-.lapsor--racs {
-  align-content: flex-start;
+.lapsor--atlapolt {
+  flex-wrap: nowrap;
 }
 
 .lapsor--atlapolt > * + * {
-  margin-left: -1.1rem;
+  margin-left: -0.9rem;
 }
 
 .talon {
-  font-size: 0.8rem;
-  margin: 0.2rem 0 0;
+  margin: 0 0 0 auto;
+  font-size: 0.75rem;
   opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* Az asztal filcfelülete. */
+.sor--asztal {
+  padding: 0.5rem;
+  border-radius: 0.9rem;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #1b5e3f, #123f2b 75%);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Asztal és kéz: a lapok a sor szélességéből kapják a méretüket. */
+.lapsor--racs,
+.lapsor--kez {
+  justify-content: center;
+  align-content: center;
+  align-items: flex-start;
+  container-type: inline-size;
+}
+
+.lapsor--racs {
+  --lap-max: 8rem;
+  min-height: 4rem;
+}
+
+.lapsor--kez {
+  --lap-max: 8rem;
+  padding-top: 0.6rem;
+}
+
+/*
+ * A lap magasságát kiszámoljuk, nem az aspect-ratio-ra bízzuk: az iOS Safari flex-sorban
+ * összenyomja az aspect-ratio-s elemet.
+ */
+.lapsor--racs > .kartya,
+.lapsor--kez > .kartya {
+  --szel: min(
+    calc((100cqw - (var(--oszlop, 4) - 1) * var(--lapkoz)) / var(--oszlop, 4)),
+    var(--lap-max)
+  );
+  flex: none;
+  width: var(--szel);
+  height: calc(var(--szel) * 7 / 5);
 }
 
 .ures {
+  margin: auto;
   font-size: 0.85rem;
-  opacity: 0.8;
+  opacity: 0.75;
 }
+
+/* --- Kártya --- */
 
 .kartya {
   position: relative;
   display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
   width: 3.25rem;
-  height: 4.6rem;
+  height: 4.55rem;
   min-width: 0;
   min-height: 0;
   padding: 0;
   margin: 0;
   border: 2px solid transparent;
-  border-radius: 0.35rem;
+  border-radius: 7%/5%;
   background: var(--lap);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
   overflow: hidden;
+  container-type: inline-size;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.kartya:disabled {
+  opacity: 1;
+  cursor: default;
 }
 
 .kartya--kicsi {
-  width: 2.4rem;
-  height: 3.4rem;
+  width: 1.9rem;
+  height: 2.66rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .kartya img {
@@ -279,32 +492,83 @@ label {
   object-fit: cover;
 }
 
-.kartya__felirat {
-  position: relative;
+/* Magyar sarokindex: lefedi a képi lap angol indexét (J → B, Q → D, A → Á). */
+.kartya__index {
+  position: absolute;
   z-index: 1;
-  font-size: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 19%;
+  padding: 3cqw 1cqw 4cqw;
+  background: #fff;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   font-weight: 700;
-  color: var(--szoveg-sotet);
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 0.2rem;
-  padding: 0 0.15rem;
-  margin-bottom: 0.1rem;
+  line-height: 0.95;
+}
+
+.kartya__index--fent {
+  top: 2%;
+  left: 2%;
+}
+
+.kartya__index--lent {
+  bottom: 2%;
+  right: 2%;
+  transform: rotate(180deg);
+}
+
+.kartya__index--piros {
+  color: #c4122f;
+}
+.kartya__index--fekete {
+  color: #111;
+}
+
+.kartya__ertek {
+  font-size: 17cqw;
+  letter-spacing: -0.06em;
+}
+
+.kartya__szin {
+  font-size: 15cqw;
 }
 
 .kartya__jel {
   position: absolute;
-  top: 0.1rem;
-  right: 0.15rem;
+  top: 3%;
+  right: 3%;
   z-index: 2;
-  font-size: 0.9rem;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: max(0.7rem, 16cqw);
+  font-weight: 800;
+  line-height: 1;
   color: var(--szoveg-sotet);
+}
+
+.kartya__jel:empty {
+  display: none;
 }
 
 .kartya--kivalasztva {
   border-color: var(--kiemeles);
-  transform: translateY(-0.35rem);
-  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.5);
+  transform: translateY(-0.5rem);
+  box-shadow:
+    0 0 0 2px var(--kiemeles),
+    0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.kartya--kivalasztva .kartya__jel {
+  width: max(1.1rem, 24cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--kiemeles);
 }
 
 .kartya--szabalyos {
@@ -316,10 +580,19 @@ label {
   border-color: #7fd1a3;
 }
 
+/* --- Üzenetzóna: állapot, hibák, magyarázatok, segítség --- */
+
+.hirek {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
 .allapotsor {
   margin: 0;
   font-size: 0.9rem;
-  min-height: 1.4rem;
+  font-weight: 600;
+  min-height: 1.3rem;
 }
 
 .uzenet {
@@ -327,6 +600,14 @@ label {
   padding: 0.5rem 0.6rem;
   border-radius: 0.4rem;
   font-size: 0.9rem;
+}
+
+.hirek .uzenet,
+.hirek .segitseg {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
 }
 
 .uzenet--hiba {
@@ -349,29 +630,213 @@ label {
   font-size: 0.9rem;
 }
 
+.segitseg p {
+  margin: 0 0 0.25rem;
+}
+
 .segitseg ul {
   margin: 0.25rem 0 0;
   padding-left: 1.1rem;
 }
 
+/* --- Műveletsáv: egyetlen sor, hüvelykujjnyi gombokkal --- */
+
 .muveletsav {
   position: sticky;
   bottom: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.35rem 0 calc(0.35rem + env(safe-area-inset-bottom));
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+  padding: 0.4rem 0 calc(0.4rem + env(safe-area-inset-bottom));
   background: var(--asztal-sotet);
   border-top: 1px solid var(--keret);
 }
 
 .muveletsav button {
-  flex: 1 1 auto;
-  font-size: 0.9rem;
-  padding: 0.5rem 0.4rem;
+  margin: 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.3rem 0.15rem;
+  font-size: clamp(0.76rem, 3.5vw, 0.95rem);
+  line-height: 1.15;
+  font-weight: 600;
 }
 
-.pontbontas,
+.muveletsav .muveletsav__fo:not(:disabled) {
+  background: #2c8a5c;
+  border-color: #7fd1a3;
+}
+
+/* --- Játék képernyő: a játéktér pontosan kitölti a kijelzőt, oldalgörgetés nélkül --- */
+
+#app:has(.lap--jatek) {
+  height: 100dvh;
+  min-height: 0;
+}
+
+#app:has(.lap--jatek) main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.lap--jatek {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lap--jatek .jatekter {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Az asztal és a kéz rögzített arányban osztozik a maradék magasságon. */
+.lap--jatek .sor--asztal {
+  display: flex;
+  flex: 1.25 1 0;
+  flex-direction: column;
+  min-height: 5rem;
+}
+
+.lap--jatek .sor--kez {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 4rem;
+}
+
+.lap--jatek .lapsor--kez {
+  flex: 1;
+  min-height: 0;
+  align-content: flex-end;
+  container-type: size;
+}
+
+.lap--jatek .lapsor--racs {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+
+/* Az asztal lapjait a filc magassága is korlátozza, hogy sok lapnál se kelljen görgetni. */
+.lap--jatek .lapsor--racs > .kartya {
+  --szel: min(
+    calc((100cqw - (var(--oszlop) - 1) * var(--lapkoz)) / var(--oszlop)),
+    calc((100cqh - (var(--sor) - 1) * var(--lapkoz)) / var(--sor) * 5 / 7),
+    var(--lap-max)
+  );
+}
+
+/* A kéz lapjai alacsony (fekvő) kijelzőn se nyomják ki az asztalt. */
+.lap--jatek .lapsor--kez > .kartya {
+  --szel: min(
+    calc((100cqw - (var(--oszlop) - 1) * var(--lapkoz)) / var(--oszlop)),
+    calc(100cqh * 5 / 7),
+    var(--lap-max)
+  );
+}
+
+.lap--jatek .hirek {
+  flex: none;
+  max-height: min(20dvh, 6.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lap--jatek .muveletsav {
+  position: static;
+}
+
+/* Fekvő telefon: az asztal balra, a kéz és az üzenetek jobbra, a műveletsáv alul. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .fejlec {
+    padding-top: calc(0.2rem + env(safe-area-inset-top));
+    padding-bottom: 0.2rem;
+  }
+
+  #app:has(.lap--jatek) main {
+    max-width: 64rem;
+    padding-left: max(var(--racs), env(safe-area-inset-left));
+    padding-right: max(var(--racs), env(safe-area-inset-right));
+  }
+
+  .lap--jatek .jatekter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'pont gep'
+      'asztal hirek'
+      'asztal kez'
+      'muvelet muvelet';
+    column-gap: 0.75rem;
+    row-gap: 0.4rem;
+  }
+
+  .lap--jatek .pontsav {
+    grid-area: pont;
+    padding-block: 0;
+  }
+  .lap--jatek .sor--gep {
+    grid-area: gep;
+  }
+  .lap--jatek .sor--asztal {
+    grid-area: asztal;
+    min-height: 0;
+  }
+  .lap--jatek .hirek {
+    grid-area: hirek;
+    max-height: 22dvh;
+  }
+  .lap--jatek .sor--kez {
+    grid-area: kez;
+    min-height: 0;
+  }
+  .lap--jatek .muveletsav {
+    grid-area: muvelet;
+    padding-block: 0.3rem calc(0.3rem + env(safe-area-inset-bottom));
+  }
+
+  .lap--jatek .muveletsav button {
+    min-height: 44px;
+  }
+}
+
+/* Leosztás- és játszmazáró: alsó lap a játéktér fölött. */
+.lap--jatek > .osszegzo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  max-width: 48rem;
+  max-height: 80dvh;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--asztal);
+  border: 1px solid var(--keret);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.55);
+  animation: lap-be 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lap--jatek > .osszegzo h2 {
+  margin-top: 0;
+}
+
+@keyframes lap-be {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
 .osszegzo {
   border: 1px solid var(--keret);
   border-radius: 0.4rem;
@@ -379,7 +844,6 @@ label {
   font-size: 0.9rem;
 }
 
-.pontbontas ul,
 .osszegzo ul {
   margin: 0.2rem 0;
   padding-left: 1.1rem;
@@ -453,10 +917,6 @@ td {
 }
 
 @media (min-width: 30rem) {
-  .kartya {
-    width: 3.75rem;
-    height: 5.3rem;
-  }
   .menu {
     flex-direction: row;
     flex-wrap: wrap;

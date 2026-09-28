@@ -57,55 +57,57 @@ const PAGAT: Forras = {
 export const VALTOZATOK: readonly Valtozat[] = [
   {
     id: 'magyar',
-    nev: 'Magyar Kaszinó',
+    nev: 'Hungarian Casino',
     jatszhatosag: 'jatszhato',
     profilok: ['3+1', '2+2'],
     osszefoglalo:
-      'Kétjátékos, összegegyezésen alapuló játék 52 lapos francia paklival, háromlapos kézzel, építés nélkül, legfeljebb 13-as kombinációval és 11 pontos győzelmi feltétellel.',
+      'A two-player game where you capture by matching sums. It uses a 52-card French deck and a three-card hand. There is no building, sums go up to 13, and you win with 11 points.',
     mezok: {
-      jatekosszam: '2 játékos (ebben a kiadásban ember a gépi ellenfél ellen).',
-      osztas: '3–3 kézlap és 4 nyílt asztali lap; újraosztás csak mindkét kéz kiürülése után.',
-      lapertekek: 'Ász 1, számozott lapok névértékük, bubi 11, dáma 12, király 13.',
-      utes: 'Egy, kettő vagy három kézlap együtt, legfeljebb 13 összegben, az asztali lapok összegével pontosan egyezve. Egy akció egy asztali készletet visz el.',
-      epites: 'Nincs építés.',
+      jatekosszam: '2 players (in this version, you against the computer opponent).',
+      osztas:
+        '3 cards in each hand and 4 face-up cards on the table. New cards are dealt only when both hands are empty.',
+      lapertekek: 'Ace 1, number cards their face value, jack 11, queen 12, king 13.',
+      utes: 'Play one, two or three hand cards together, up to a sum of 13. Their sum must exactly match the table cards you take. One move takes one set of table cards.',
+      epites: 'No building.',
       tabla:
-        'Ha az ütés után az asztal üres, az tábla: 1 pont. A tábla után az ellenfél közvetlen második akciót kaphat.',
+        'If the table is empty after a capture, that is a sweep: 1 point. After a sweep, the opponent may get a second move right away.',
       pontozas:
-        'Kártyatöbbség 3 (vagy 2), pikktöbbség 1 (vagy 2), káró 10 = 2, pikk 2 = 1, minden ász = 1, minden tábla = 1.',
+        'Most cards 3 (or 2), most spades 1 (or 2), ten of diamonds = 2, two of spades = 1, each ace = 1, each sweep = 1.',
       gyozelmiFeltetel:
-        '11 biztos pont, „Kint vagyok” bemondásával; a pontok leosztásonként összeadódnak.',
+        '11 secured points, then call out "I\'m out". Points add up round by round.',
     },
     forrasok: [
       {
-        cim: 'Kaszinó (kártyajáték) — magyar Wikipédia',
+        cim: 'Kaszinó (card game) — Hungarian Wikipedia',
         hely: 'https://hu.wikipedia.org/wiki/Kaszin%C3%B3_(k%C3%A1rtyaj%C3%A1t%C3%A9k)',
       },
       {
-        cim: 'Magyar Elektronikus Könyvtár — kártyajáték-gyűjtemények',
+        cim: 'Hungarian Electronic Library — card game collections',
         hely: 'https://mek.oszk.hu/',
       },
       PAGAT,
     ],
     megjegyzes:
-      'A termék klasszikus profilja tudatosan `3+1`, eltérve a magyar Wikipédia `3+2` leírásától: így az alappontok összege pontosan 11, ahogy a győzelmi küszöb is.',
+      'The classic scoring profile here is `3+1` on purpose. The Hungarian Wikipedia describes `3+2`. With `3+1`, the base points add up to exactly 11, the same as the winning target.',
   },
   {
     id: 'angol-amerikai',
-    nev: 'Angol–amerikai Casino',
+    nev: 'English–American Casino',
     jatszhatosag: 'csak-ismerteto',
     osszefoglalo:
-      'A legelterjedtebb nemzetközi változat: négylapos kéz, építés, és körönként egyetlen kézlap kijátszása.',
+      'The most common international version: a four-card hand, building, and one hand card played per turn.',
     mezok: {
-      jatekosszam: '2–4 játékos.',
-      osztas: '4–4 kézlap és 4 nyílt asztali lap.',
-      lapertekek: 'Ász 1, számozott lapok névértékük; a figurák csak azonos figurával vihetők el.',
-      utes: 'Körönként egyetlen kézlap játszható ki, de több, azonos értékű asztali készlet is elvihető vele.',
+      jatekosszam: '2–4 players.',
+      osztas: '4 cards in each hand and 4 face-up cards on the table.',
+      lapertekek:
+        'Ace 1, number cards their face value. Face cards can only be captured by the same face card.',
+      utes: 'You play one hand card per turn, but it can capture several table sets of the same value.',
       epites:
-        'Van építés: a kézlappal az asztali lapokból későbbi elvitelre szánt „épület” rakható.',
-      tabla: 'A „sweep” (az asztal kiürítése) jellemzően 1 pont.',
+        'Building is allowed: you can use a hand card to combine table cards into a "build" to capture later.',
+      tabla: 'A sweep (clearing the table) is usually 1 point.',
       pontozas:
-        'Legtöbb lap 3, legtöbb pikk 1, káró 10 („Big Casino”) 2, pikk 2 („Little Casino”) 1, minden ász 1.',
-      gyozelmiFeltetel: 'Jellemzően 21 pont, több leosztáson át.',
+        'Most cards 3, most spades 1, ten of diamonds ("Big Casino") 2, two of spades ("Little Casino") 1, each ace 1.',
+      gyozelmiFeltetel: 'Usually 21 points, over several rounds.',
     },
     forrasok: [PAGAT],
   },
@@ -114,17 +116,16 @@ export const VALTOZATOK: readonly Valtozat[] = [
     nev: 'Royal Casino',
     jatszhatosag: 'csak-ismerteto',
     osszefoglalo:
-      'Az angol–amerikai Casino változata, amelyben a figurás lapoknak is számértékük van, és az ász értéke választható.',
+      "A version of English–American Casino where face cards also have number values and the ace's value is your choice.",
     mezok: {
-      jatekosszam: '2–4 játékos.',
-      osztas: '4–4 kézlap és 4 nyílt asztali lap.',
-      lapertekek:
-        'Bubi 11, dáma 12, király 13; az ász 1 vagy 14 lehet a játékos választása szerint.',
-      utes: 'Körönként egy kézlap; a figurák értékük szerint vesznek részt az összegzésben.',
-      epites: 'Van építés, a figurák értékével is.',
-      tabla: 'A sweep 1 pont.',
-      pontozas: 'Mint az angol–amerikai Casinóban.',
-      gyozelmiFeltetel: 'Jellemzően 21 pont.',
+      jatekosszam: '2–4 players.',
+      osztas: '4 cards in each hand and 4 face-up cards on the table.',
+      lapertekek: 'Jack 11, queen 12, king 13. The ace is 1 or 14, as the player chooses.',
+      utes: 'One hand card per turn. Face cards count by their value in sums.',
+      epites: 'Building is allowed, using face card values too.',
+      tabla: 'A sweep is 1 point.',
+      pontozas: 'Same as English–American Casino.',
+      gyozelmiFeltetel: 'Usually 21 points.',
     },
     forrasok: [PAGAT],
   },
@@ -133,16 +134,16 @@ export const VALTOZATOK: readonly Valtozat[] = [
     nev: 'Nordic Casino',
     jatszhatosag: 'csak-ismerteto',
     osszefoglalo:
-      'Skandináv változat, amelyben a lapok elvitele és a pontkategóriák részben eltérnek, és az utolsó ütő viszi az asztali maradékot.',
+      'A Scandinavian version. Capturing and scoring differ in some ways, and the last player to capture takes the cards left on the table.',
     mezok: {
-      jatekosszam: '2–4 játékos.',
-      osztas: '4–4 kézlap és 4 nyílt asztali lap.',
-      lapertekek: 'Ász 1 vagy 14; a figuráknak saját értékük van.',
-      utes: 'Körönként egy kézlap, több asztali készlet elvitelével.',
-      epites: 'Van építés, de a szabályai szigorúbbak.',
-      tabla: 'A sweep pontot ér, változattól függő súllyal.',
-      pontozas: 'Lap- és pikktöbbség, különleges lapok; a részletek régiónként eltérnek.',
-      gyozelmiFeltetel: 'Megállapodás szerinti pontszám, jellemzően 16 vagy 21.',
+      jatekosszam: '2–4 players.',
+      osztas: '4 cards in each hand and 4 face-up cards on the table.',
+      lapertekek: 'Ace 1 or 14. Face cards have their own values.',
+      utes: 'One hand card per turn, which can capture several table sets.',
+      epites: 'Building is allowed, but with stricter rules.',
+      tabla: 'A sweep scores points; how many depends on the version.',
+      pontozas: 'Most cards, most spades and special cards. Details vary by region.',
+      gyozelmiFeltetel: 'An agreed score, usually 16 or 21.',
     },
     forrasok: [PAGAT],
   },
@@ -151,16 +152,16 @@ export const VALTOZATOK: readonly Valtozat[] = [
     nev: 'Krypkasino',
     jatszhatosag: 'csak-ismerteto',
     osszefoglalo:
-      'Fordított logikájú svéd változat: a cél a lapok elkerülése, nem a gyűjtésük — aki kevesebbet visz, jobban jár.',
+      'A Swedish version turned upside down: you try to avoid cards, not collect them. The fewer you take, the better.',
     mezok: {
-      jatekosszam: '2–4 játékos.',
-      osztas: '4–4 kézlap és 4 nyílt asztali lap.',
-      lapertekek: 'Ász 1; a figurák párosítással vihetők el.',
-      utes: 'Ütni lehet, de nem előnyös: a megszerzett lapok rontják az eredményt.',
-      epites: 'Nincs klasszikus építés.',
-      tabla: 'Nincs sweep-jutalom; az asztal kiürítése büntetést von maga után.',
-      pontozas: 'Fordított: a gyűjtött pontlapok és lapok mínuszt érnek.',
-      gyozelmiFeltetel: 'A legkevesebb büntetőpontot gyűjtő fél nyer.',
+      jatekosszam: '2–4 players.',
+      osztas: '4 cards in each hand and 4 face-up cards on the table.',
+      lapertekek: 'Ace 1. Face cards are captured by pairing.',
+      utes: 'You can capture, but it hurts you: captured cards lower your score.',
+      epites: 'No classic building.',
+      tabla: 'No sweep bonus. Clearing the table costs you a penalty.',
+      pontozas: 'Reversed: captured cards and scoring cards count against you.',
+      gyozelmiFeltetel: 'The player with the fewest penalty points wins.',
     },
     forrasok: [PAGAT],
   },
@@ -171,6 +172,6 @@ export function valtozatById(id: string): Valtozat | undefined {
 }
 
 export const JATSZHATOSAG_CIMKE: Record<Jatszhatosag, string> = {
-  jatszhato: 'Játszható',
-  'csak-ismerteto': 'Csak ismertető',
+  jatszhato: 'Playable',
+  'csak-ismerteto': 'Reference only',
 };

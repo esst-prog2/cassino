@@ -19,68 +19,67 @@ const szam = (ertek: unknown): string => (typeof ertek === 'number' ? String(ert
 
 export const ELUTASITAS_SZOVEGEK: Record<ReasonCode, ElutasitasSzoveg> = {
   NEM_A_JATEKOS_KOVETKEZIK: {
-    cim: 'Most nem te következel',
-    reszletek: () => 'Várd meg, amíg az ellenfél befejezi a lépését.',
+    cim: "It's not your turn",
+    reszletek: () => 'Wait for the computer to finish its move.',
   },
   A_JATSZMA_LEZARULT: {
-    cim: 'A játszma már lezárult',
-    reszletek: () => 'Indíts új játszmát a folytatáshoz.',
+    cim: 'The game is already over',
+    reszletek: () => 'Start a new game to keep playing.',
   },
   A_LEOSZTAS_LEZARULT: {
-    cim: 'A leosztás lezárult',
-    reszletek: () => 'Nézd meg a pontbontást, majd indítsd a következő leosztást.',
+    cim: 'The round is over',
+    reszletek: () => 'Check the score breakdown, then start the next round.',
   },
   URES_KIVALASZTAS: {
-    cim: 'Nincs kiválasztott lap',
-    reszletek: () => 'Ütéshez legalább egy kézlapot és legalább egy asztali lapot ki kell jelölni.',
+    cim: 'No card selected',
+    reszletek: () =>
+      'To capture, select at least one card from your hand and at least one card from the table.',
   },
   TUL_SOK_KEZLAP: {
-    cim: 'Legfeljebb három kézlap játszható ki együtt',
-    reszletek: (adat) => `Most ${szam(adat?.darab)} lapot jelöltél ki.`,
+    cim: 'You can play at most three cards from your hand at once',
+    reszletek: (adat) => `You selected ${szam(adat?.darab)} cards.`,
   },
   ISMERETLEN_KEZLAP: {
-    cim: 'Ez a lap nincs a kezedben',
-    reszletek: () => 'Csak a saját kézlapjaidat játszhatod ki.',
+    cim: 'This card is not in your hand',
+    reszletek: () => 'You can only play cards from your own hand.',
   },
   ISMERETLEN_ASZTALI_LAP: {
-    cim: 'Ez a lap nincs az asztalon',
-    reszletek: () => 'Csak az asztalon fekvő lapokat lehet elvinni.',
+    cim: 'This card is not on the table',
+    reszletek: () => 'You can only take cards that are on the table.',
   },
   ISMETELT_LAP_A_KIVALASZTASBAN: {
-    cim: 'Ugyanaz a lap kétszer szerepel',
-    reszletek: () => 'Minden lapot csak egyszer lehet kijelölni.',
+    cim: 'The same card is selected twice',
+    reszletek: () => 'Each card can be selected only once.',
   },
   KEZLAPOK_OSSZEGE_TOBB_MINT_13: {
-    cim: 'A kijátszott kézlapok összege legfeljebb 13 lehet',
+    cim: 'The cards you play from your hand can add up to 13 at most',
     reszletek: (adat) =>
-      `A kijelölt kézlapok összege ${szam(adat?.kezOsszeg)}. A 13-as korlát kivétel nélkül érvényes, akkor is, ha az asztali lapok összege ugyanannyi.`,
+      `Your selected hand cards add up to ${szam(adat?.kezOsszeg)}. The limit of 13 always applies, even if the table cards add up to the same.`,
   },
   OSSZEGEK_NEM_EGYEZNEK: {
-    cim: 'A két összegnek egyeznie kell',
+    cim: 'The two sums must match',
     reszletek: (adat) =>
-      `A kézlapjaid összege ${szam(adat?.kezOsszeg)}, a kijelölt asztali lapoké ${szam(adat?.asztalOsszeg)}. Ütéshez a kettőnek pontosan egyeznie kell.`,
+      `Your hand cards add up to ${szam(adat?.kezOsszeg)}, the selected table cards to ${szam(adat?.asztalOsszeg)}. To capture, the two must be exactly equal.`,
   },
   UTES_KOTELEZO: {
-    cim: 'Ütés kötelező',
+    cim: 'You must capture',
     reszletek: () =>
-      'Van szabályos ütésed, ezért nem rakhatsz le lapot. Kérj segítséget a szabályos kombinációk megtekintéséhez.',
+      'You have a legal capture, so you cannot lay down a card. Turn on help to see the legal combinations.',
   },
   A_LECKE_MAS_LEPEST_KER: {
-    cim: 'Ez szabályos lépés, de most nem ezt gyakoroljuk',
+    cim: "This move is legal, but it's not what we're practicing now",
     reszletek: () =>
-      'A lecke egy konkrét lépést tanít. Nézd meg újra az utasítást, és próbáld azt a lépést.',
+      'This lesson teaches one specific move. Read the instruction again and try that move.',
   },
   KORAI_BEMONDAS: {
-    cim: 'Még nincs meg a 11 biztos pont',
+    cim: "You don't have 11 secured points yet",
     reszletek: (adat) => {
       const halmozott = szam(adat?.halmozott);
       const bizonytalan = Array.isArray(adat?.bizonytalanTetelek)
         ? (adat?.bizonytalanTetelek as string[])
         : [];
-      const vege = bizonytalan.length
-        ? ` Még nem tekinthető megszerzettnek: ${bizonytalan.join(', ')}.`
-        : '';
-      return `Jelenleg ${halmozott} biztos pontod van a 11-ből.${vege} A bemondás nem jár következménnyel, a játszma folytatódik.`;
+      const vege = bizonytalan.length ? ` Not decided yet: ${bizonytalan.join(', ')}.` : '';
+      return `You have ${halmozott} of 11 secured points.${vege} Calling out early has no penalty. The game goes on.`;
     },
   },
 };
@@ -101,15 +100,15 @@ export function elutasitasSzovege(
 export const LEFEDETT_OKKODOK: readonly ReasonCode[] = REASON_CODE_LISTA;
 
 export const JATEKOS_NEV: Record<'ember' | 'gep', string> = {
-  ember: 'Te',
-  gep: 'Gép',
+  ember: 'You',
+  gep: 'Computer',
 };
 
 export const SZAKASZ_SZOVEG: Record<string, string> = {
-  'normal-akcio': 'Normál kör',
-  'tabla-utani-akcio': 'Tábla utáni kör',
-  varakozas: 'Várakozás a másik kéz kiürülésére',
-  'nyilt-utolso-kor': 'Nyílt utolsó kör',
-  pontozva: 'A leosztás pontozva',
-  'jatszma-vege': 'A játszma véget ért',
+  'normal-akcio': 'Normal round',
+  'tabla-utani-akcio': 'Round after a sweep',
+  varakozas: 'Waiting for the other hand to empty',
+  'nyilt-utolso-kor': 'Open last round',
+  pontozva: 'Round scored',
+  'jatszma-vege': 'Game over',
 };

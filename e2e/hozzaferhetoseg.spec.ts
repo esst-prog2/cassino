@@ -24,8 +24,8 @@ test.describe('Automatizált akadálymentességi audit (tasks 8.1)', () => {
 
   test('a játéktér hibátlan', async ({ page }) => {
     await page.goto('/#/uj-jatek');
-    await page.getByRole('button', { name: 'Indítás' }).click();
-    await expect(page.getByLabel('Játéktér')).toBeVisible();
+    await page.getByRole('button', { name: 'Start' }).click();
+    await expect(page.getByLabel('Game table')).toBeVisible();
     const eredmeny = await audit(page);
     expect(eredmeny.violations, JSON.stringify(eredmeny.violations, null, 2)).toEqual([]);
   });
@@ -39,8 +39,8 @@ test.describe('Automatizált akadálymentességi audit (tasks 8.1)', () => {
 
   test('a teljes billentyűzetes körbejárás minden vezérlőt elér a játéktéren', async ({ page }) => {
     await page.goto('/#/uj-jatek');
-    await page.getByRole('button', { name: 'Indítás' }).click();
-    await expect(page.getByLabel('Játéktér')).toBeVisible();
+    await page.getByRole('button', { name: 'Start' }).click();
+    await expect(page.getByLabel('Game table')).toBeVisible();
 
     const fokuszalhatok = await page
       .locator('a[href], button:not([disabled]), input:not([disabled]), summary')

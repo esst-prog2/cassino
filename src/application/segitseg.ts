@@ -77,7 +77,7 @@ export function segitsegNezet(
           .map((m) => ({
             asztaliLapok: m.asztaliLapok,
             osszeg: sumValues(m.asztaliLapok.map(cardById)),
-            magyarazat: `${osszegSzoveg(m.asztaliLapok)} — pontosan annyi, mint a kézlapjaid összege.`,
+            magyarazat: `${osszegSzoveg(m.asztaliLapok)} — exactly the sum of your hand cards.`,
           }));
 
   return {
@@ -87,7 +87,7 @@ export function segitsegNezet(
     csakLerakas,
     osszegMagyarazat: kivalasztottKezlapok.length > 0 ? osszegSzoveg(kivalasztottKezlapok) : null,
     szabalySzoveg: csakLerakas
-      ? 'Nincs szabályos ütésed, ezért pontosan egy lapot kell leraknod az asztalra.'
-      : 'Van szabályos ütésed, ezért ütnöd kell: a lerakás most nem megengedett.',
+      ? 'You have no legal capture, so you must lay down exactly one card on the table.'
+      : 'You have a legal capture, so you must capture. You cannot lay down a card now.',
   };
 }

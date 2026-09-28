@@ -27,26 +27,26 @@ export const RANKS: readonly Rank[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 const SUIT_CODE: Record<Suit, string> = { pikk: 'P', kor: 'K', karo: 'R', treff: 'T' };
 
 const SUIT_NAME: Record<Suit, string> = {
-  pikk: 'pikk',
-  kor: 'kőr',
-  karo: 'káró',
-  treff: 'treff',
+  pikk: 'spades',
+  kor: 'hearts',
+  karo: 'diamonds',
+  treff: 'clubs',
 };
 
 const RANK_NAME: Record<Rank, string> = {
-  1: 'ász',
-  2: 'kettes',
-  3: 'hármas',
-  4: 'négyes',
-  5: 'ötös',
-  6: 'hatos',
-  7: 'hetes',
-  8: 'nyolcas',
-  9: 'kilences',
-  10: 'tízes',
-  11: 'bubi',
-  12: 'dáma',
-  13: 'király',
+  1: 'ace',
+  2: 'two',
+  3: 'three',
+  4: 'four',
+  5: 'five',
+  6: 'six',
+  7: 'seven',
+  8: 'eight',
+  9: 'nine',
+  10: 'ten',
+  11: 'jack',
+  12: 'queen',
+  13: 'king',
 };
 
 const RANK_SHORT: Record<Rank, string> = {
@@ -60,8 +60,8 @@ const RANK_SHORT: Record<Rank, string> = {
   8: '8',
   9: '9',
   10: '10',
-  11: 'B',
-  12: 'D',
+  11: 'J',
+  12: 'Q',
   13: 'K',
 };
 
@@ -75,7 +75,7 @@ export function makeCard(suit: Suit, rank: Rank): Card {
 
 /** Magyar képernyőolvasó-név, pl. „pikk ász”. */
 export function cardName(card: Card): string {
-  return `${SUIT_NAME[card.suit]} ${RANK_NAME[card.rank]}`;
+  return `${RANK_NAME[card.rank]} of ${SUIT_NAME[card.suit]}`;
 }
 
 /** Rövid, vizuális felirat, pl. „A♠”. */
@@ -103,7 +103,7 @@ const BY_ID: ReadonlyMap<CardId, Card> = new Map(fullDeck().map((c) => [c.id, c]
 
 export function cardById(id: CardId): Card {
   const card = BY_ID.get(id);
-  if (!card) throw new Error(`Ismeretlen kártyaazonosító: ${id}`);
+  if (!card) throw new Error(`Unknown card id: ${id}`);
   return card;
 }
 

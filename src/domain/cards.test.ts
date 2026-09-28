@@ -34,13 +34,13 @@ describe('Kártyamodell (tasks 2.1)', () => {
   });
 
   it('magyar megnevezést ad minden lapnak', () => {
-    expect(cardName(cardById('P1'))).toBe('pikk ász');
-    expect(cardName(cardById('K11'))).toBe('kőr bubi');
-    expect(cardName(cardById('R12'))).toBe('káró dáma');
-    expect(cardName(cardById('T13'))).toBe('treff király');
+    expect(cardName(cardById('P1'))).toBe('ace of spades');
+    expect(cardName(cardById('K11'))).toBe('jack of hearts');
+    expect(cardName(cardById('R12'))).toBe('queen of diamonds');
+    expect(cardName(cardById('T13'))).toBe('king of clubs');
     expect(cardShortLabel(cardById('P1'))).toBe('A♠');
     for (const lap of fullDeck()) {
-      expect(cardName(lap)).toMatch(/^(pikk|kőr|káró|treff) \S+$/);
+      expect(cardName(lap)).toMatch(/^\S+ of (spades|hearts|diamonds|clubs)$/);
     }
   });
 

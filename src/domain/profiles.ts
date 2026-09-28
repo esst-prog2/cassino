@@ -25,7 +25,7 @@ export interface ScoringProfile {
 
 export const PROFIL_3_1: ScoringProfile = {
   id: '3+1',
-  nev: 'Klasszikus magyar (3+1)',
+  nev: 'Classic Hungarian (3+1)',
   kartyatobbseg: 3,
   pikktobbseg: 1,
   karo10: 2,
@@ -37,7 +37,7 @@ export const PROFIL_3_1: ScoringProfile = {
 
 export const PROFIL_2_2: ScoringProfile = {
   id: '2+2',
-  nev: 'Alternatív magyar (2+2)',
+  nev: 'Alternative Hungarian (2+2)',
   kartyatobbseg: 2,
   pikktobbseg: 2,
   karo10: 2,
@@ -59,7 +59,7 @@ export const GYOZELMI_KUSZOB = 11;
 
 export function getProfile(id: ProfileId): ScoringProfile {
   const p = PROFILOK[id];
-  if (!p) throw new Error(`Ismeretlen pontozási profil: ${id}`);
+  if (!p) throw new Error(`Unknown scoring profile: ${id}`);
   return p;
 }
 

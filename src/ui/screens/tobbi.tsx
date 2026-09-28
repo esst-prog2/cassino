@@ -27,57 +27,56 @@ export function Kezdolap() {
   } = useAlkalmazas();
   return (
     <section className="lap">
-      <h1>Magyar Kaszinó</h1>
+      <h1>Hungarian Casino</h1>
       <p>
-        Kétjátékos magyar Kaszinó gépi ellenféllel: tanulj játék közben, offline is, fiók és szerver
-        nélkül.
+        Two-player Hungarian Casino against the computer. Learn as you play, even offline, with no
+        account and no server.
       </p>
 
       {mentesFigyelmeztetes && (
         <div className="uzenet uzenet--hiba" role="alert">
           <p>{mentesFigyelmeztetes}</p>
           <button type="button" onClick={zardLeAFigyelmeztetest}>
-            Rendben
+            OK
           </button>
         </div>
       )}
       {!taroloElerheto && (
         <p className="uzenet uzenet--info">
-          A böngésző helyi tára nem érhető el, ezért a haladás csak eddig a munkamenetig őrződik
-          meg.
+          Your browser's local storage is unavailable, so progress is kept only for this session.
         </p>
       )}
 
       <nav className="menu">
         <Link className="gomb kiemelt" to="/tanulas">
-          Tanulás
+          Learn
         </Link>
         <Link className="gomb" to="/uj-jatek">
-          Új játék
+          New game
         </Link>
         {jatszma && (
           <Link className="gomb" to="/jatek" data-teszt="folytatas">
-            Játszma folytatása
+            Continue game
           </Link>
         )}
         <Link className="gomb" to="/szabalyok">
-          Szabályok
+          Rules
         </Link>
         <Link className="gomb" to="/beallitasok">
-          Beállítások
+          Settings
         </Link>
       </nav>
 
       <dl className="statisztika">
-        <dt>Teljesített leckék</dt>
+        <dt>Lessons completed</dt>
         <dd>
           {elorehaladas.teljesitettLeckek.length} / {LECKEK.length}
         </dd>
-        <dt>Lejátszott játszmák</dt>
+        <dt>Games played</dt>
         <dd>{statisztika.jatszottJatszmak}</dd>
-        <dt>Megnyert játszmák</dt>
+        <dt>Games won</dt>
         <dd>{statisztika.nyertJatszmak}</dd>
-        <dt>Segítség nélkül befejezett játszmák</dt>
+        <dt>Games finished without help</dt>
         <dd>{elorehaladas.segitsegNelkulBefejezettJatszmak}</dd>
       </dl>
     </section>
@@ -93,10 +92,10 @@ export function UjJatek() {
 
   return (
     <section className="lap">
-      <h1>Új játszma</h1>
+      <h1>New game</h1>
 
       <fieldset>
-        <legend>Pontozási profil</legend>
+        <legend>Scoring profile</legend>
         {(Object.keys(PROFILOK) as ProfileId[]).map((id) => (
           <label key={id}>
             <input
@@ -106,20 +105,20 @@ export function UjJatek() {
               checked={beallitasok.profil === id}
               onChange={() => allitsdProfilt(id)}
             />
-            {PROFILOK[id].nev} — kártyatöbbség {PROFILOK[id].kartyatobbseg}, pikktöbbség{' '}
+            {PROFILOK[id].nev} — most cards {PROFILOK[id].kartyatobbseg}, most spades{' '}
             {PROFILOK[id].pikktobbseg}
           </label>
         ))}
         {jatszma && jatszma.fazis !== 'jatszma-vege' && (
           <p className="uzenet uzenet--info" data-teszt="profil-figyelmeztetes">
-            Fut egy játszma a(z) {jatszma.profil} profillal. A profilváltás csak az új játszmára
-            érvényes; a futó játszma szabályai változatlanok.
+            A game with the {jatszma.profil} profile is in progress. A new profile applies only to
+            the next game; the current game keeps its rules.
           </p>
         )}
       </fieldset>
 
       <fieldset>
-        <legend>Gépi ellenfél szintje</legend>
+        <legend>Computer opponent level</legend>
         {(['oktato', 'normal'] as BotSzint[]).map((szint) => (
           <label key={szint}>
             <input
@@ -129,11 +128,11 @@ export function UjJatek() {
               checked={beallitasok.botSzint === szint}
               onChange={() => allitsdBotSzintet(szint)}
             />
-            {szint === 'oktato' ? 'Oktató' : 'Normál'}
+            {szint === 'oktato' ? 'Tutor' : 'Normal'}
           </label>
         ))}
         <p className="sugo">
-          A szint független a segítség kapcsolójától: bármelyik szint bármelyik állással játszható.
+          The level is independent of the help switch: any level works with help on or off.
         </p>
       </fieldset>
 
@@ -145,7 +144,7 @@ export function UjJatek() {
           navigate('/jatek');
         }}
       >
-        Indítás
+        Start
       </button>
     </section>
   );
@@ -159,8 +158,8 @@ export function Tanulas() {
 
   return (
     <section className="lap">
-      <h1>Tanulás</h1>
-      <p>A leckék egymásra épülnek: a teljesített lecke oldja fel a következő tanulási lépést.</p>
+      <h1>Learn</h1>
+      <p>Lessons build on each other: finishing a lesson unlocks the next one.</p>
       <ol className="leckelista">
         {[...LECKEK]
           .sort((a, b) => a.sorrend - b.sorrend)
@@ -169,10 +168,10 @@ export function Tanulas() {
             return (
               <li key={lecke.id} data-allapot={allapot}>
                 {allapot === 'zarolt' ? (
-                  <span>{lecke.cim} — zárolt (előbb teljesítsd az előzőt)</span>
+                  <span>{lecke.cim} — locked (finish the previous lesson first)</span>
                 ) : (
                   <Link to={`/tanulas/${lecke.id}`}>
-                    {lecke.cim} — {allapot === 'teljesitve' ? 'teljesítve' : 'elérhető'}
+                    {lecke.cim} — {allapot === 'teljesitve' ? 'completed' : 'available'}
                   </Link>
                 )}
               </li>
@@ -180,11 +179,11 @@ export function Tanulas() {
           })}
       </ol>
 
-      <h2>Előrehaladás törlése</h2>
-      <p>Ez csak a tanulási előrehaladást törli; a beállítások és a mentett játszma megmaradnak.</p>
+      <h2>Reset progress</h2>
+      <p>This clears only your lesson progress; your settings and saved game are kept.</p>
       {megerosites ? (
         <>
-          <p role="alert">Biztosan törlöd a tanulási előrehaladást?</p>
+          <p role="alert">Are you sure you want to clear your lesson progress?</p>
           <button
             type="button"
             onClick={() => {
@@ -192,15 +191,15 @@ export function Tanulas() {
               setMegerosites(false);
             }}
           >
-            Igen, törlöm
+            Yes, clear it
           </button>
           <button type="button" onClick={() => setMegerosites(false)}>
-            Mégse
+            Cancel
           </button>
         </>
       ) : (
         <button type="button" onClick={() => setMegerosites(true)}>
-          Tanulási előrehaladás törlése
+          Clear lesson progress
         </button>
       )}
     </section>
@@ -237,9 +236,9 @@ export function LeckeKepernyo() {
   if (!lecke || !helyzet || !kezdo) {
     return (
       <section className="lap">
-        <h1>Nincs ilyen lecke</h1>
+        <h1>Lesson not found</h1>
         <Link className="gomb" to="/tanulas">
-          Vissza a tanuláshoz
+          Back to lessons
         </Link>
       </section>
     );
@@ -290,7 +289,7 @@ export function LeckeKepernyo() {
         botGondolkodik={false}
         botMagyarazat={null}
         onParancs={onParancs}
-        korlatozas={kesz ? null : `Tipp: ${helyzet.tipp}`}
+        korlatozas={kesz ? null : `Tip: ${helyzet.tipp}`}
       />
 
       {kesz && (
@@ -298,14 +297,14 @@ export function LeckeKepernyo() {
           <p>{helyzet.magyarazat}</p>
           {teljesitve ? (
             <>
-              <p data-teszt="lecke-teljesitve">Teljesítetted a leckét.</p>
+              <p data-teszt="lecke-teljesitve">You completed the lesson.</p>
               <Link className="gomb kiemelt" to="/tanulas">
-                Vissza a tanuláshoz
+                Back to lessons
               </Link>
             </>
           ) : (
             <button type="button" className="kiemelt" onClick={tovabb}>
-              {index + 1 < lecke.helyzetek.length ? 'Következő helyzet' : 'Lecke befejezése'}
+              {index + 1 < lecke.helyzetek.length ? 'Next situation' : 'Finish lesson'}
             </button>
           )}
         </div>
@@ -319,8 +318,10 @@ export function LeckeKepernyo() {
 export function Szabalyok() {
   return (
     <section className="lap">
-      <h1>Szabályváltozatok</h1>
-      <p>A magyar Kaszinó játszható; a nemzetközi változatok ebben a kiadásban csak ismertetők.</p>
+      <h1>Rule variants</h1>
+      <p>
+        Hungarian Casino is playable; the international variants are reference only in this version.
+      </p>
       <ul className="valtozatlista">
         {VALTOZATOK.map((v) => (
           <li key={v.id}>
@@ -331,23 +332,18 @@ export function Szabalyok() {
           </li>
         ))}
       </ul>
-      <h2>Összehasonlítás</h2>
-      <div
-        className="tablazatdoboz"
-        tabIndex={0}
-        role="region"
-        aria-label="Összehasonlító táblázat"
-      >
+      <h2>Comparison</h2>
+      <div className="tablazatdoboz" tabIndex={0} role="region" aria-label="Comparison table">
         <table>
-          <caption>A változatok legfontosabb eltérései</caption>
+          <caption>Key differences between the variants</caption>
           <thead>
             <tr>
-              <th scope="col">Változat</th>
-              <th scope="col">Kézméret</th>
-              <th scope="col">Lapértékek</th>
-              <th scope="col">Ütés</th>
-              <th scope="col">Építés</th>
-              <th scope="col">Célpontszám</th>
+              <th scope="col">Variant</th>
+              <th scope="col">Hand size</th>
+              <th scope="col">Card values</th>
+              <th scope="col">Capturing</th>
+              <th scope="col">Building</th>
+              <th scope="col">Target score</th>
             </tr>
           </thead>
           <tbody>
@@ -374,9 +370,9 @@ export function ValtozatReszletek() {
   if (!valtozat) {
     return (
       <section className="lap">
-        <h1>Nincs ilyen ismertető</h1>
+        <h1>Variant not found</h1>
         <Link className="gomb" to="/szabalyok">
-          Vissza
+          Back
         </Link>
       </section>
     );
@@ -390,24 +386,24 @@ export function ValtozatReszletek() {
       <p>{valtozat.osszefoglalo}</p>
       {valtozat.megjegyzes && <p className="uzenet uzenet--info">{valtozat.megjegyzes}</p>}
       <dl>
-        <dt>Játékosszám</dt>
+        <dt>Players</dt>
         <dd>{valtozat.mezok.jatekosszam}</dd>
-        <dt>Osztás</dt>
+        <dt>Deal</dt>
         <dd>{valtozat.mezok.osztas}</dd>
-        <dt>Lapértékek</dt>
+        <dt>Card values</dt>
         <dd>{valtozat.mezok.lapertekek}</dd>
-        <dt>Ütés</dt>
+        <dt>Capturing</dt>
         <dd>{valtozat.mezok.utes}</dd>
-        <dt>Építés</dt>
+        <dt>Building</dt>
         <dd>{valtozat.mezok.epites}</dd>
-        <dt>Tábla</dt>
+        <dt>Sweep</dt>
         <dd>{valtozat.mezok.tabla}</dd>
-        <dt>Pontozás</dt>
+        <dt>Scoring</dt>
         <dd>{valtozat.mezok.pontozas}</dd>
-        <dt>Győzelmi feltétel</dt>
+        <dt>Winning condition</dt>
         <dd>{valtozat.mezok.gyozelmiFeltetel}</dd>
       </dl>
-      <h2>Források</h2>
+      <h2>Sources</h2>
       <ul>
         {valtozat.forrasok.map((f) => (
           <li key={f.hely}>
@@ -419,11 +415,11 @@ export function ValtozatReszletek() {
       </ul>
       {valtozat.jatszhatosag === 'jatszhato' ? (
         <Link className="gomb kiemelt" to="/uj-jatek">
-          Új magyar játszma
+          New Hungarian game
         </Link>
       ) : (
         <p data-teszt="nem-jatszhato">
-          Ez a változat ebben a kiadásban nem játszható, csak ismertető.
+          This variant is not playable in this version; it is reference only.
         </p>
       )}
     </section>
@@ -445,26 +441,26 @@ export function BeallitasokKepernyo() {
 
   return (
     <section className="lap">
-      <h1>Beállítások</h1>
+      <h1>Settings</h1>
 
       <fieldset>
-        <legend>Segítség</legend>
+        <legend>Help</legend>
         <label className="kapcsolo">
           <input
             type="checkbox"
             checked={beallitasok.segitseg}
             onChange={(e) => allitsdSegitseget(e.target.checked)}
           />
-          Segítség bekapcsolva
+          Help on
         </label>
         <p className="sugo">
-          Alapértelmezésben bekapcsolva; játék közben bármikor átállítható, és nem függ a gépi
-          nehézségi szinttől.
+          On by default. You can switch it any time during a game, and it does not depend on the
+          computer's level.
         </p>
       </fieldset>
 
       <fieldset>
-        <legend>Pontozási profil</legend>
+        <legend>Scoring profile</legend>
         {(Object.keys(PROFILOK) as ProfileId[]).map((id) => (
           <label key={id}>
             <input
@@ -479,14 +475,14 @@ export function BeallitasokKepernyo() {
         ))}
         {jatszma && jatszma.fazis !== 'jatszma-vege' && (
           <p className="sugo">
-            A futó játszma profilja ({jatszma.profil}) nem módosul; a választás az új játszmára
-            érvényes.
+            The current game's profile ({jatszma.profil}) does not change; your choice applies to
+            the next game.
           </p>
         )}
       </fieldset>
 
       <fieldset>
-        <legend>Gépi ellenfél szintje</legend>
+        <legend>Computer opponent level</legend>
         {(['oktato', 'normal'] as BotSzint[]).map((szint) => (
           <label key={szint}>
             <input
@@ -496,21 +492,21 @@ export function BeallitasokKepernyo() {
               checked={beallitasok.botSzint === szint}
               onChange={() => allitsdBotSzintet(szint)}
             />
-            {szint === 'oktato' ? 'Oktató' : 'Normál'}
+            {szint === 'oktato' ? 'Tutor' : 'Normal'}
           </label>
         ))}
       </fieldset>
 
-      <h2>Helyi adatok</h2>
+      <h2>Local data</h2>
       <p>
-        Minden adat a készülékeden marad: nincs fiók, szerver és analitika. Itt minden helyi adat
-        törölhető.
+        All data stays on your device: no account, no server, no analytics. You can delete all local
+        data here.
       </p>
       {megerosites ? (
         <>
           <p role="alert">
-            Biztosan törölsz minden helyi adatot: az aktív mentést, a beállításokat, a tanulási
-            előrehaladást és a helyi eredményeket?
+            Delete all local data: the saved game, settings, lesson progress and local results. Are
+            you sure?
           </p>
           <button
             type="button"
@@ -519,15 +515,15 @@ export function BeallitasokKepernyo() {
               setMegerosites(false);
             }}
           >
-            Igen, törlöm
+            Yes, clear it
           </button>
           <button type="button" onClick={() => setMegerosites(false)}>
-            Mégse
+            Cancel
           </button>
         </>
       ) : (
         <button type="button" onClick={() => setMegerosites(true)}>
-          Minden helyi adat törlése
+          Delete all local data
         </button>
       )}
     </section>

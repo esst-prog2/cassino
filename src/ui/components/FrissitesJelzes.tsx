@@ -21,17 +21,17 @@ export function FrissitesJelzes() {
     <div className="sw-jelzes" role="status" aria-live="polite">
       {frissitesKell ? (
         <>
-          <span>Új verzió érhető el.</span>
+          <span>A new version is available.</span>
           <button type="button" onClick={() => void updateServiceWorker(true)}>
-            Frissítés most
+            Update now
           </button>
           <button type="button" onClick={() => setFrissitesKell(false)}>
-            Később
+            Later
           </button>
         </>
       ) : (
         <>
-          <span>Az alkalmazás offline is használható.</span>
+          <span>The app now works offline.</span>
           <button type="button" onClick={() => setOfflineKesz(false)}>
             Rendben
           </button>

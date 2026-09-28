@@ -100,12 +100,11 @@ export function AlkalmazasProvider({ children, tarolok, random }: AlkalmazasProv
 
     const b = tar.beallitasok.olvas();
     if (b.status === 'ok') setBeallitasok(b.adat);
-    else if (b.status === 'nem-kompatibilis') figyelmeztetesek.push(`Beállítások: ${b.ok}`);
+    else if (b.status === 'nem-kompatibilis') figyelmeztetesek.push(`Settings: ${b.ok}`);
 
     const t = tar.tanulas.olvas();
     if (t.status === 'ok') setElorehaladas(t.adat);
-    else if (t.status === 'nem-kompatibilis')
-      figyelmeztetesek.push(`Tanulási előrehaladás: ${t.ok}`);
+    else if (t.status === 'nem-kompatibilis') figyelmeztetesek.push(`Lesson progress: ${t.ok}`);
 
     const s = tar.statisztika.olvas();
     if (s.status === 'ok') setStatisztika(s.adat);
@@ -113,7 +112,7 @@ export function AlkalmazasProvider({ children, tarolok, random }: AlkalmazasProv
     const j = tar.jatszma.olvas();
     if (j.status === 'ok') setJatszma(j.adat);
     else if (j.status === 'nem-kompatibilis') {
-      figyelmeztetesek.push(`Mentett játszma: ${j.ok} Indíts új játszmát.`);
+      figyelmeztetesek.push(`Saved game: ${j.ok} Start a new game.`);
       tar.jatszma.torol();
     }
 

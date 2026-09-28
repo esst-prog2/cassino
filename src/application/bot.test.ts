@@ -76,8 +76,11 @@ describe('Oktató szint (tasks 4.2)', () => {
     const d = dontes(s, 'oktato', true);
     expect(d.magyarazat).not.toBeNull();
     expect(d.magyarazat?.osszeg).toBe(11);
-    expect(d.magyarazat?.kezlapok).toEqual(['kőr bubi']);
-    expect([...(d.magyarazat?.asztaliLapok ?? [])].sort()).toEqual(['káró ötös', 'treff hatos']);
+    expect(d.magyarazat?.kezlapok).toEqual(['jack of hearts']);
+    expect([...(d.magyarazat?.asztaliLapok ?? [])].sort()).toEqual([
+      'five of diamonds',
+      'six of clubs',
+    ]);
   });
 
   it('kikapcsolt segítségnél az oktató szint sem magyaráz', () => {

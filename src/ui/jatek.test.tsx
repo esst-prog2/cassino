@@ -27,57 +27,57 @@ describe('Játékfolyam a felületen (tasks 6.4, 6.5)', () => {
     const u = felhasznalo();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
 
-    await u.click(lapGomb(/^kőr kilences/));
-    await u.click(lapGomb(/^káró kilences/));
-    await u.click(screen.getByRole('button', { name: 'Ütés' }));
+    await u.click(lapGomb(/^nine of hearts/));
+    await u.click(lapGomb(/^nine of diamonds/));
+    await u.click(screen.getByRole('button', { name: 'Capture' }));
 
-    expect(screen.queryByRole('button', { name: /^kőr kilences/ })).toBeNull();
-    expect(screen.getByText(/A gép gondolkodik/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^nine of hearts/ })).toBeNull();
+    expect(screen.getByText(/The computer is thinking/)).toBeInTheDocument();
   });
 
   it('elutasított lépésnél magyar magyarázatot ad, és az állapot változatlan marad', async () => {
     const u = felhasznalo();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
 
-    await u.click(lapGomb(/^treff hetes/));
-    await u.click(lapGomb(/^treff ötös/));
-    await u.click(screen.getByRole('button', { name: 'Ütés' }));
+    await u.click(lapGomb(/^seven of clubs/));
+    await u.click(lapGomb(/^five of clubs/));
+    await u.click(screen.getByRole('button', { name: 'Capture' }));
 
     const hiba = await screen.findByRole('alert');
-    expect(hiba).toHaveTextContent(/A két összegnek egyeznie kell/);
+    expect(hiba).toHaveTextContent(/The two sums must match/);
     expect(hiba).toHaveTextContent(/7/);
     // A lapok a helyükön maradtak.
-    expect(lapGomb(/^treff hetes/)).toBeInTheDocument();
-    expect(lapGomb(/^treff ötös/)).toBeInTheDocument();
+    expect(lapGomb(/^seven of clubs/)).toBeInTheDocument();
+    expect(lapGomb(/^five of clubs/)).toBeInTheDocument();
   });
 
   it('kötelező ütésnél a lerakást elutasítja és a szabályt magyarázza', async () => {
     const u = felhasznalo();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
 
-    await u.click(lapGomb(/^treff hetes/));
-    await u.click(screen.getByRole('button', { name: 'Lerakás' }));
+    await u.click(lapGomb(/^seven of clubs/));
+    await u.click(screen.getByRole('button', { name: 'Lay down' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Ütés kötelező/);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/You must capture/);
   });
 
   it('a bot köre ütemezetten fut, közben a játékos nem léphet', async () => {
     const u = felhasznalo();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
 
-    await u.click(lapGomb(/^kőr kilences/));
-    await u.click(lapGomb(/^káró kilences/));
-    await u.click(screen.getByRole('button', { name: 'Ütés' }));
+    await u.click(lapGomb(/^nine of hearts/));
+    await u.click(lapGomb(/^nine of diamonds/));
+    await u.click(screen.getByRole('button', { name: 'Capture' }));
 
     // A felület nem blokkol: a gondolkodás alatt is renderelt, de a lapok le vannak tiltva.
-    expect(screen.getByText(/A gép gondolkodik/)).toBeInTheDocument();
-    expect(lapGomb(/^pikk kettes/)).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Ütés' })).toBeDisabled();
+    expect(screen.getByText(/The computer is thinking/)).toBeInTheDocument();
+    expect(lapGomb(/^two of spades/)).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Capture' })).toBeDisabled();
 
-    await waitFor(() => expect(screen.getByText(/Te következel/)).toBeInTheDocument(), {
+    await waitFor(() => expect(screen.getByText(/Your turn/)).toBeInTheDocument(), {
       timeout: 3000,
     });
-    expect(lapGomb(/^pikk kettes/)).toBeEnabled();
+    expect(lapGomb(/^two of spades/)).toBeEnabled();
   });
 
   it('az oktató bot magyarázata csak bekapcsolt segítséggel jelenik meg', async () => {
@@ -91,10 +91,10 @@ describe('Játékfolyam a felületen (tasks 6.4, 6.5)', () => {
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok });
 
     const magyarazat = await screen.findByTestId('bot-magyarazat', {}, { timeout: 3000 });
-    expect(magyarazat).toHaveTextContent(/összege/);
+    expect(magyarazat).toHaveTextContent(/add up to/);
 
     // Kikapcsolt segítségnél eltűnik.
-    await u.click(screen.getByRole('checkbox', { name: /Segítség/ }));
+    await u.click(screen.getByRole('checkbox', { name: /Help/ }));
     await waitFor(() => expect(screen.queryByTestId('bot-magyarazat')).toBeNull());
   });
 });
@@ -104,9 +104,7 @@ describe('Segítség és bemondás (tasks 6.4, 6.7)', () => {
 
   it('bekapcsolt segítségnél a szabályos kézlapok meg vannak jelölve', async () => {
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
-    expect(
-      screen.getByRole('button', { name: /kőr kilences, szabályos lépés/ }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /nine of hearts, legal move/ })).toBeInTheDocument();
   });
 
   it('a segítség játék közben kikapcsolható és visszakapcsolható, a játszma állapota változatlan', async () => {
@@ -114,28 +112,26 @@ describe('Segítség és bemondás (tasks 6.4, 6.7)', () => {
     const tarolok = tarolokAllapottal(ALAP);
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok });
 
-    const kapcsolo = screen.getByRole('checkbox', { name: /Segítség/ });
+    const kapcsolo = screen.getByRole('checkbox', { name: /Help/ });
     await u.click(kapcsolo);
-    expect(screen.queryByRole('button', { name: /szabályos lépés/ })).toBeNull();
-    expect(screen.getByRole('button', { name: /^kőr kilences$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /legal move/ })).toBeNull();
+    expect(screen.getByRole('button', { name: /^nine of hearts$/ })).toBeInTheDocument();
     // A játszma megszakítás nélkül folytatódik.
-    expect(screen.getByText(/Te következel/)).toBeInTheDocument();
+    expect(screen.getByText(/Your turn/)).toBeInTheDocument();
 
     await u.click(kapcsolo);
-    expect(
-      screen.getByRole('button', { name: /kőr kilences, szabályos lépés/ }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /nine of hearts, legal move/ })).toBeInTheDocument();
   });
 
   it('a segítség panel összegmagyarázatot ad a kijelöléshez', async () => {
     const u = felhasznalo();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
 
-    await u.click(lapGomb(/^kőr kilences/));
-    await u.click(screen.getByRole('button', { name: 'Segítség' }));
+    await u.click(lapGomb(/^nine of hearts/));
+    await u.click(screen.getByRole('button', { name: 'Help' }));
     const panel = await screen.findByTestId('segitseg-panel');
-    expect(panel).toHaveTextContent(/kőr kilences \(9\) = 9/);
-    expect(panel).toHaveTextContent(/káró kilences \(9\) = 9/);
+    expect(panel).toHaveTextContent(/nine of hearts \(9\) = 9/);
+    expect(panel).toHaveTextContent(/nine of diamonds \(9\) = 9/);
   });
 
   it('11 biztos pontnál jelzi és engedi a bemondást', async () => {
@@ -150,20 +146,20 @@ describe('Segítség és bemondás (tasks 6.4, 6.7)', () => {
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok });
 
     expect(screen.getByTestId('bemondas-jelzes')).toBeInTheDocument();
-    await u.click(screen.getByRole('button', { name: 'Kint vagyok' }));
-    expect(await screen.findByTestId('jatszma-osszegzo')).toHaveTextContent(/Győztes: Te/);
+    await u.click(screen.getByRole('button', { name: "I'm out" }));
+    expect(await screen.findByTestId('jatszma-osszegzo')).toHaveTextContent(/Winner: You/);
   });
 
   it('korai bemondásra magyarázat jön, büntetés nélkül', async () => {
     const u = felhasznalo();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(ALAP) });
 
-    await u.click(screen.getByRole('button', { name: 'Kint vagyok' }));
+    await u.click(screen.getByRole('button', { name: "I'm out" }));
     const hiba = await screen.findByRole('alert');
-    expect(hiba).toHaveTextContent(/Még nincs meg a 11 biztos pont/);
-    expect(hiba).toHaveTextContent(/nem jár következménnyel/);
+    expect(hiba).toHaveTextContent(/You don't have 11 secured points yet/);
+    expect(hiba).toHaveTextContent(/has no penalty/);
     // A játszma folytatódik.
-    expect(screen.getByText(/Te következel/)).toBeInTheDocument();
+    expect(screen.getByText(/Your turn/)).toBeInTheDocument();
   });
 });
 
@@ -192,17 +188,17 @@ describe('Leosztás- és játszmaösszegző (tasks 6.6)', () => {
       const u = userEvent.setup();
       rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(vegallapot(profil)) });
 
-      await u.click(lapGomb(/^pikk hármas/));
-      await u.click(screen.getByRole('button', { name: 'Lerakás' }));
+      await u.click(lapGomb(/^three of spades/));
+      await u.click(screen.getByRole('button', { name: 'Lay down' }));
 
       const osszegzo = await screen.findByTestId('leosztas-osszegzo');
-      expect(osszegzo).toHaveTextContent('Kártyatöbbség');
-      expect(osszegzo).toHaveTextContent('Pikktöbbség');
-      expect(osszegzo).toHaveTextContent('Káró 10');
-      expect(osszegzo).toHaveTextContent('Pikk 2');
-      expect(osszegzo).toHaveTextContent('Ászok');
-      expect(osszegzo).toHaveTextContent('Táblák');
-      expect(within(osszegzo).getByRole('button', { name: 'Következő leosztás' })).toBeEnabled();
+      expect(osszegzo).toHaveTextContent('Most cards');
+      expect(osszegzo).toHaveTextContent('Most spades');
+      expect(osszegzo).toHaveTextContent('Ten of diamonds');
+      expect(osszegzo).toHaveTextContent('Two of spades');
+      expect(osszegzo).toHaveTextContent('Aces');
+      expect(osszegzo).toHaveTextContent('Sweeps');
+      expect(within(osszegzo).getByRole('button', { name: 'Next round' })).toBeEnabled();
     },
   );
 
@@ -210,11 +206,11 @@ describe('Leosztás- és játszmaösszegző (tasks 6.6)', () => {
     const u = userEvent.setup();
     rendereldAzAlkalmazast({ utvonal: '/jatek', tarolok: tarolokAllapottal(vegallapot('3+1')) });
 
-    await u.click(lapGomb(/^pikk hármas/));
-    await u.click(screen.getByRole('button', { name: 'Lerakás' }));
-    await u.click(await screen.findByRole('button', { name: 'Következő leosztás' }));
+    await u.click(lapGomb(/^three of spades/));
+    await u.click(screen.getByRole('button', { name: 'Lay down' }));
+    await u.click(await screen.findByRole('button', { name: 'Next round' }));
 
-    expect(await screen.findByText(/2\. leosztás/)).toBeInTheDocument();
+    expect(await screen.findByText(/Round 2/)).toBeInTheDocument();
     expect(screen.queryByTestId('leosztas-osszegzo')).toBeNull();
   });
 });

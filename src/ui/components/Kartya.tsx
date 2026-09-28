@@ -23,9 +23,9 @@ export interface KartyaProps {
 
 const ALLAPOT_SZOVEG: Record<KartyaAllapot, string> = {
   alap: '',
-  szabalyos: 'szabályos lépés',
-  kivalasztva: 'kiválasztva',
-  ajanlott: 'ajánlott',
+  szabalyos: 'legal move',
+  kivalasztva: 'selected',
+  ajanlott: 'recommended',
 };
 
 const ALLAPOT_JEL: Record<KartyaAllapot, string> = {
@@ -43,6 +43,25 @@ export function hatlapKep(): string {
   return `${import.meta.env.BASE_URL}kartyak/hatlap.svg`;
 }
 
+/**
+ * Magyar sarokindex (B, D, K, Á…) a képi lap angol indexe fölött: így a lap
+ * a magyar jelölésével olvasható.
+ */
+function KartyaIndex({ lap }: { readonly lap: Card }) {
+  const felirat = cardShortLabel(lap);
+  const szin = lap.suit === 'kor' || lap.suit === 'karo' ? 'piros' : 'fekete';
+  return (['fent', 'lent'] as const).map((hely) => (
+    <span
+      key={hely}
+      className={`kartya__index kartya__index--${hely} kartya__index--${szin}`}
+      aria-hidden="true"
+    >
+      <span className="kartya__ertek">{felirat.slice(0, -1)}</span>
+      <span className="kartya__szin">{felirat.slice(-1)}</span>
+    </span>
+  ));
+}
+
 export function Kartya({
   lap,
   allapot = 'alap',
@@ -52,7 +71,7 @@ export function Kartya({
   onValaszt,
   leirasToldalek,
 }: KartyaProps) {
-  const nev = hatlap ? 'lefordított lap' : cardName(lap);
+  const nev = hatlap ? 'face-down card' : cardName(lap);
   const allapotSzo = ALLAPOT_SZOVEG[allapot];
   const cimke = [nev, allapotSzo, leirasToldalek].filter(Boolean).join(', ');
   const osztalyok = [
@@ -71,9 +90,7 @@ export function Kartya({
         <span className="kartya__jel" aria-hidden="true">
           {ALLAPOT_JEL[allapot]}
         </span>
-        <span className="kartya__felirat" aria-hidden="true">
-          {hatlap ? '' : cardShortLabel(lap)}
-        </span>
+        {!hatlap && <KartyaIndex lap={lap} />}
       </span>
     );
   }
@@ -92,9 +109,7 @@ export function Kartya({
       <span className="kartya__jel" aria-hidden="true">
         {ALLAPOT_JEL[allapot]}
       </span>
-      <span className="kartya__felirat" aria-hidden="true">
-        {hatlap ? '' : cardShortLabel(lap)}
-      </span>
+      {!hatlap && <KartyaIndex lap={lap} />}
     </button>
   );
 }

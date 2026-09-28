@@ -58,6 +58,23 @@ export function Jatek() {
     return () => clearTimeout(idozito);
   }, [jatszma, gepKovetkezik, beallitasok.botSzint, beallitasok.segitseg, hajtsVegre, random]);
 
+  // A leosztás végén a küszöböt elérő gép magától bemond; enélkül a játszma megakadna.
+  useEffect(() => {
+    if (
+      !jatszma ||
+      jatszma.fazis !== 'pontozva' ||
+      !bemondhato(jatszma, 'gep') ||
+      bemondhato(jatszma, 'ember')
+    ) {
+      return;
+    }
+    const idozito = setTimeout(
+      () => hajtsVegre({ type: 'bemondas' }, 'gep'),
+      GEP_GONDOLKODASI_IDO_MS,
+    );
+    return () => clearTimeout(idozito);
+  }, [jatszma, hajtsVegre]);
+
   // Kikapcsolt segítségnél nem marad a képernyőn korábbi magyarázat.
   useEffect(() => {
     if (!beallitasok.segitseg) setBotMagyarazat(null);
@@ -75,10 +92,10 @@ export function Jatek() {
   if (!jatszma) {
     return (
       <section className="lap">
-        <h1>Nincs futó játszma</h1>
-        <p>Indíts újat, vagy térj vissza a kezdőoldalra.</p>
+        <h1>No game in progress</h1>
+        <p>Start a new one, or go back to the home page.</p>
         <Link className="gomb" to="/uj-jatek">
-          Új játék
+          New game
         </Link>
       </section>
     );
@@ -88,16 +105,7 @@ export function Jatek() {
 
   return (
     <section className="lap lap--jatek">
-      <h1 className="rejtett">Magyar Kaszinó játszma</h1>
-      <label className="kapcsolo">
-        <input
-          type="checkbox"
-          checked={beallitasok.segitseg}
-          onChange={(e) => alkalmazas.allitsdSegitseget(e.target.checked)}
-        />
-        Segítség {beallitasok.segitseg ? 'bekapcsolva' : 'kikapcsolva'}
-      </label>
-
+      <h1 className="rejtett">Hungarian Casino game</h1>
       <Jatekter
         state={jatszma}
         segitseg={beallitasok.segitseg}
@@ -109,30 +117,39 @@ export function Jatek() {
 
       {jatszma.fazis === 'pontozva' && (
         <div className="osszegzo" data-teszt="leosztas-osszegzo">
-          <h2>{jatszma.leosztasSorszam}. leosztás vége</h2>
+          <h2>End of round {jatszma.leosztasSorszam}</h2>
           {(['ember', 'gep'] as PlayerId[]).map((jatekos) => (
             <div key={jatekos}>
-              <h3>{jatekos === 'ember' ? 'Te' : 'Gép'}</h3>
+              <h3>{jatekos === 'ember' ? 'You' : 'Computer'}</h3>
               <ul>
                 {bontas[jatekos].tetelek.map((t) => (
                   <li key={t.kategoria}>
-                    {t.cimke}: {t.pont} pont — {t.reszletek}
+                    {t.cimke}: {t.pont} pt — {t.reszletek}
                   </li>
                 ))}
               </ul>
               <p>
-                Leosztás összesen: {bontas[jatekos].osszesen} · Játszmaállás:{' '}
+                Round total: {bontas[jatekos].osszesen} · Game score:{' '}
                 {jatszma.jatszmaPontok[jatekos]} / {GYOZELMI_KUSZOB}
               </p>
             </div>
           ))}
           {bemondhato(jatszma, 'ember') ? (
-            <p>Elérted a küszöböt: mondd be a „Kint vagyok”-ot a lezáráshoz.</p>
+            <>
+              <p>You reached the target: call out to win the game.</p>
+              <button
+                type="button"
+                className="kiemelt"
+                onClick={() => onParancs({ type: 'bemondas' })}
+              >
+                I'm out — win the game
+              </button>
+            </>
           ) : bemondhato(jatszma, masikJatekos('ember')) ? (
-            <p>A gép elérte a küszöböt.</p>
+            <p>The computer reached the target and calls out…</p>
           ) : (
             <button type="button" className="kiemelt" onClick={inditsKovetkezoLeosztast}>
-              Következő leosztás
+              Next round
             </button>
           )}
         </div>
@@ -140,16 +157,16 @@ export function Jatek() {
 
       {jatszma.fazis === 'jatszma-vege' && (
         <div className="osszegzo" data-teszt="jatszma-osszegzo">
-          <h2>Vége a játszmának</h2>
+          <h2>Game over</h2>
           <p>
-            Győztes: {jatszma.gyoztes === 'ember' ? 'Te' : 'a gép'} — végállás:{' '}
+            Winner: {jatszma.gyoztes === 'ember' ? 'You' : 'the computer'} — final score:{' '}
             {jatszma.jatszmaPontok.ember} : {jatszma.jatszmaPontok.gep}
           </p>
           <button type="button" className="kiemelt" onClick={alkalmazas.inditsUjJatszmat}>
-            Új játék
+            New game
           </button>
           <Link className="gomb" to="/">
-            Kezdőoldal
+            Home
           </Link>
         </div>
       )}

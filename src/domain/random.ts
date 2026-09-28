@@ -41,6 +41,6 @@ export function shuffle<T>(items: readonly T[], random: RandomSource): T[] {
 }
 
 export function pick<T>(items: readonly T[], random: RandomSource): T {
-  if (items.length === 0) throw new Error('Üres halmazból nem lehet választani.');
+  if (items.length === 0) throw new Error('Cannot pick from an empty list.');
   return items[Math.floor(random.next() * items.length)] as T;
 }

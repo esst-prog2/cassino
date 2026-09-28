@@ -39,12 +39,12 @@ export interface Pontbontas {
 }
 
 const KATEGORIA_CIMKE: Record<PontKategoria, string> = {
-  kartyatobbseg: 'Kártyatöbbség',
-  pikktobbseg: 'Pikktöbbség',
-  karo10: 'Káró 10',
-  pikk2: 'Pikk 2',
-  aszok: 'Ászok',
-  tablak: 'Táblák',
+  kartyatobbseg: 'Most cards',
+  pikktobbseg: 'Most spades',
+  karo10: 'Ten of diamonds',
+  pikk2: 'Two of spades',
+  aszok: 'Aces',
+  tablak: 'Sweeps',
 };
 
 export interface GyujtottOsszesito {
@@ -94,14 +94,14 @@ function tobbsegiTetel(
   let reszletek: string;
   if (lezarult) {
     reszletek = holtverseny
-      ? `${sajat}–${ellenfel} ${egyseg}: holtverseny, ezért nem jár pont`
+      ? `${sajat}–${ellenfel} ${egyseg}: a tie, so no points`
       : vezet
-        ? `${sajat}–${ellenfel} ${egyseg}: többség`
-        : `${sajat}–${ellenfel} ${egyseg}: nincs többség`;
+        ? `${sajat}–${ellenfel} ${egyseg}: more`
+        : `${sajat}–${ellenfel} ${egyseg}: fewer`;
   } else if (mar_eldolt) {
-    reszletek = `${sajat} ${egyseg}: a többség matematikailag eldőlt`;
+    reszletek = `${sajat} ${egyseg}: secured`;
   } else {
-    reszletek = `${sajat} ${egyseg}: a többség még nem dőlt el`;
+    reszletek = `${sajat} ${egyseg}: not decided yet`;
   }
   return { kategoria, cimke: KATEGORIA_CIMKE[kategoria], pont, biztos, reszletek };
 }
@@ -122,7 +122,7 @@ function bontasEgyFelnek(
       profil.kartyatobbseg,
       27,
       lezarult,
-      'lap',
+      'cards',
     ),
     tobbsegiTetel(
       'pikktobbseg',
@@ -131,35 +131,35 @@ function bontasEgyFelnek(
       profil.pikktobbseg,
       7,
       lezarult,
-      'pikk',
+      'spades',
     ),
     {
       kategoria: 'karo10',
       cimke: KATEGORIA_CIMKE.karo10,
       pont: sajat.karo10 ? profil.karo10 : 0,
       biztos: sajat.karo10,
-      reszletek: sajat.karo10 ? 'a káró 10 megszerezve' : 'nincs meg',
+      reszletek: sajat.karo10 ? 'captured' : 'not captured',
     },
     {
       kategoria: 'pikk2',
       cimke: KATEGORIA_CIMKE.pikk2,
       pont: sajat.pikk2 ? profil.pikk2 : 0,
       biztos: sajat.pikk2,
-      reszletek: sajat.pikk2 ? 'a pikk 2 megszerezve' : 'nincs meg',
+      reszletek: sajat.pikk2 ? 'captured' : 'not captured',
     },
     {
       kategoria: 'aszok',
       cimke: KATEGORIA_CIMKE.aszok,
       pont: sajat.aszok * profil.aszonkent,
       biztos: true,
-      reszletek: `${sajat.aszok} ász`,
+      reszletek: `${sajat.aszok} ${sajat.aszok === 1 ? 'ace' : 'aces'}`,
     },
     {
       kategoria: 'tablak',
       cimke: KATEGORIA_CIMKE.tablak,
       pont: tablaszam * profil.tablankent,
       biztos: true,
-      reszletek: `${tablaszam} tábla`,
+      reszletek: `${tablaszam} ${tablaszam === 1 ? 'sweep' : 'sweeps'}`,
     },
   ];
 

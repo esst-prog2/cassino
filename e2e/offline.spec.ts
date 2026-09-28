@@ -10,7 +10,7 @@ test.describe('PWA, offline működés és hálózati adatminimalizálás (tasks
     expect(valasz.ok()).toBe(true);
     const manifeszt = await valasz.json();
     expect(manifeszt.display).toBe('standalone');
-    expect(manifeszt.lang).toBe('hu');
+    expect(manifeszt.lang).toBe('en');
     const meretek = manifeszt.icons.map((i: { sizes: string }) => i.sizes);
     expect(meretek).toContain('192x192');
     expect(meretek).toContain('512x512');
@@ -24,11 +24,11 @@ test.describe('PWA, offline működés és hálózati adatminimalizálás (tasks
       if (!url.startsWith('http://localhost:4173') && !url.startsWith('data:')) idegen.push(url);
     });
     await page.goto('/#/uj-jatek');
-    await page.getByRole('button', { name: 'Indítás' }).click();
-    await expect(page.getByLabel('Játéktér')).toBeVisible();
+    await page.getByRole('button', { name: 'Start' }).click();
+    await expect(page.getByLabel('Game table')).toBeVisible();
     await page.waitForTimeout(1500);
     await page.goto('/#/tanulas');
-    await expect(page.getByRole('heading', { name: 'Tanulás' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Learn' })).toBeVisible();
     expect(idegen, `külső kérések: ${idegen.join(', ')}`).toEqual([]);
   });
 
@@ -43,14 +43,14 @@ test.describe('PWA, offline működés és hálózati adatminimalizálás (tasks
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1, name: 'Magyar Kaszinó' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Hungarian Casino' })).toBeVisible();
 
     await page.goto('/#/uj-jatek');
-    await page.getByRole('button', { name: 'Indítás' }).click();
-    await expect(page.getByLabel('Játéktér')).toBeVisible();
+    await page.getByRole('button', { name: 'Start' }).click();
+    await expect(page.getByLabel('Game table')).toBeVisible();
 
     await page.goto('/#/szabalyok');
-    await expect(page.getByRole('heading', { name: 'Szabályváltozatok' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rule variants' })).toBeVisible();
     await context.setOffline(false);
   });
 });

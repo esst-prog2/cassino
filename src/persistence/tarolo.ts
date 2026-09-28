@@ -82,7 +82,7 @@ export function verziozottTarolo<T>(
 ): VerziozottTarolo<T> {
   const olvas = (): OlvasasEredmeny<T> => {
     if (!tar) {
-      return { status: 'nem-elerheto', ok: 'A böngésző helyi tára nem érhető el.' };
+      return { status: 'nem-elerheto', ok: "The browser's local storage is not available." };
     }
     let nyers: string | null;
     try {
@@ -96,27 +96,30 @@ export function verziozottTarolo<T>(
     try {
       rekord = JSON.parse(nyers);
     } catch {
-      return { status: 'nem-kompatibilis', ok: 'A mentés tartalma sérült.' };
+      return { status: 'nem-kompatibilis', ok: 'The saved data is damaged.' };
     }
     if (typeof rekord !== 'object' || rekord === null) {
-      return { status: 'nem-kompatibilis', ok: 'A mentés szerkezete ismeretlen.' };
+      return { status: 'nem-kompatibilis', ok: 'The saved data has an unknown format.' };
     }
     const { verzio, adat } = rekord as Rekord<unknown>;
     if (verzio !== opciok.aktualisVerzio) {
       return {
         status: 'nem-kompatibilis',
-        ok: `A mentés verziója (${String(verzio)}) nem tölthető be biztonságosan.`,
+        ok: `The saved data (version ${String(verzio)}) cannot be loaded safely.`,
       };
     }
     const ellenorzott = opciok.ellenorzo(adat);
     if (ellenorzott === null) {
-      return { status: 'nem-kompatibilis', ok: 'A mentés nem felel meg a sémának.' };
+      return {
+        status: 'nem-kompatibilis',
+        ok: 'The saved data does not match the expected format.',
+      };
     }
     return { status: 'ok', adat: ellenorzott };
   };
 
   const ir = (adat: T): IrasEredmeny => {
-    if (!tar) return { status: 'nem-elerheto', ok: 'A helyi tár nem érhető el.' };
+    if (!tar) return { status: 'nem-elerheto', ok: 'Local storage is not available.' };
     try {
       const tarolando = opciok.szerializalo ? opciok.szerializalo(adat) : adat;
       const rekord: Rekord<unknown> = { verzio: opciok.aktualisVerzio, adat: tarolando };

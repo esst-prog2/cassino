@@ -8,6 +8,7 @@
  */
 
 import { useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { BotMagyarazat } from '../../application';
 import { segitsegNezet } from '../../application';
 import type { Card, CardId, Command, CommandResult, GameState, PlayerId } from '../../domain';
@@ -33,8 +34,10 @@ export interface JatekterProps {
   readonly korlatozas?: string | null;
 }
 
+const lapok = (n: number) => `${n} card${n === 1 ? '' : 's'}`;
+
 function pontSzoveg(state: GameState, jatekos: PlayerId): string {
-  return `${state.jatszmaPontok[jatekos]} játszmapont, ${halmozottBiztosPont(state, jatekos)} biztos`;
+  return `${state.jatszmaPontok[jatekos]} game points, ${halmozottBiztosPont(state, jatekos)} secured`;
 }
 
 export function Jatekter({
@@ -110,37 +113,78 @@ export function Jatekter({
     segitsegAdat.ajanlatok.flatMap((a) => [...a.asztaliLapok]),
   );
 
+  // Az asztal rácsa a lapszámhoz igazodik: kevés lapnál nagy lapok, sok lapnál több oszlop.
+  const asztalLapok = state.asztal.length;
+  const asztalOszlop = asztalLapok <= 3 ? 3 : asztalLapok <= 8 ? 4 : asztalLapok <= 10 ? 5 : 6;
+  const asztalSor = Math.max(1, Math.ceil(asztalLapok / asztalOszlop));
+  const kezOszlop = Math.max(3, kezLapok.length);
+
   return (
-    <section className="jatekter" aria-label="Játéktér">
+    <section className="jatekter" aria-label="Game table">
       <header className="pontsav">
         <div className="pontsav__oldal">
-          <span className="pontsav__nev">Gép</span>
-          <span className="pontsav__pont">{pontSzoveg(state, 'gep')}</span>
+          <span className="pontsav__nev">Computer</span>
+          <span className="pontsav__pont" aria-label={pontSzoveg(state, 'gep')}>
+            {state.jatszmaPontok.gep}
+          </span>
+          <span className="pontsav__biztos" aria-hidden="true">
+            {halmozottBiztosPont(state, 'gep')} secured
+          </span>
         </div>
         <div className="pontsav__kozep">
-          <span className="cimke">Profil: {state.profil}</span>
-          <span className="cimke">{state.leosztasSorszam}. leosztás</span>
-          <span className="cimke">{SZAKASZ_SZOVEG[szakasz] ?? szakasz}</span>
+          <details className="pontbontas">
+            <summary>
+              <span className="rejtett">Score breakdown: </span>
+              <span>Round {state.leosztasSorszam}</span>
+              <span>{SZAKASZ_SZOVEG[szakasz] ?? szakasz}</span>
+              <span>Profile: {state.profil}</span>
+            </summary>
+            <div className="pontbontas__panel">
+              {(['ember', 'gep'] as PlayerId[]).map((jatekos) => (
+                <div key={jatekos}>
+                  <h3>{jatekos === 'ember' ? 'You' : 'Computer'}</h3>
+                  <ul>
+                    {bontas[jatekos].tetelek.map((t) => (
+                      <li key={t.kategoria}>
+                        {t.cimke}: {t.pont} pt {t.biztos ? '(secured)' : '(not decided yet)'} —{' '}
+                        {t.reszletek}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
-        <div className="pontsav__oldal">
-          <span className="pontsav__nev">Te</span>
-          <span className="pontsav__pont">{pontSzoveg(state, 'ember')}</span>
+        <div className="pontsav__oldal pontsav__oldal--te">
+          <span className="pontsav__nev">You</span>
+          <span className="pontsav__pont" aria-label={pontSzoveg(state, 'ember')}>
+            {state.jatszmaPontok.ember}
+          </span>
+          <span className="pontsav__biztos" aria-hidden="true">
+            {halmozottBiztosPont(state, 'ember')} secured
+          </span>
         </div>
       </header>
 
-      <div className="sor sor--gep" aria-label="A gép keze">
-        <h2 className="sor__cim">Gép keze ({gepKez.length} lap)</h2>
+      <div className="sor sor--gep" aria-label="Computer's hand">
+        <h2 className="sor__cim">Computer ({lapok(gepKez.length)})</h2>
         <div className="lapsor lapsor--atlapolt">
           {gepKez.map((lap) => (
             <Kartya key={lap.id} lap={lap} hatlap={!state.kezekFelfedve} meret="kicsi" />
           ))}
         </div>
-        <p className="talon">Talon: {state.talon.length} lap</p>
+        <p className="talon">Stock: {lapok(state.talon.length)}</p>
       </div>
 
       <div className="sor sor--asztal">
-        <h2 className="sor__cim">Asztal ({state.asztal.length} lap)</h2>
-        <div className="lapsor lapsor--racs" role="group" aria-label="Asztali lapok">
+        <h2 className="sor__cim">Table ({lapok(state.asztal.length)})</h2>
+        <div
+          className="lapsor lapsor--racs"
+          role="group"
+          aria-label="Table cards"
+          style={{ '--oszlop': asztalOszlop, '--sor': asztalSor } as CSSProperties}
+        >
           {state.asztal.map((lap) => (
             <Kartya
               key={lap.id}
@@ -150,13 +194,79 @@ export function Jatekter({
               letiltva={!emberKovetkezik}
             />
           ))}
-          {state.asztal.length === 0 && <p className="ures">Az asztal üres.</p>}
+          {state.asztal.length === 0 && <p className="ures">The table is empty.</p>}
         </div>
       </div>
 
+      <div className="hirek">
+        <p className="allapotsor" role="status" aria-live="polite">
+          {botGondolkodik
+            ? 'The computer is thinking…'
+            : state.fazis === 'jatszma-vege'
+              ? `The game is over. Winner: ${state.gyoztes === 'ember' ? 'You' : 'the computer'}.`
+              : state.fazis === 'pontozva'
+                ? 'The round has been scored.'
+                : emberKovetkezik
+                  ? 'Your turn.'
+                  : "Computer's turn."}
+          {kivalasztottKez.length > 0 && ` Selected hand cards: ${kivalasztottKezOsszeg}.`}
+          {kivalasztottAsztal.length > 0 && ` Selected table cards: ${kivalasztottAsztalOsszeg}.`}
+        </p>
+
+        {uzenet && (
+          <p className="uzenet uzenet--hiba" role="alert">
+            {uzenet}
+          </p>
+        )}
+
+        {segitseg && bemondhato(state, 'ember') && state.fazis !== 'jatszma-vege' && (
+          <p className="uzenet uzenet--info" data-teszt="bemondas-jelzes">
+            You have 11 secured points: you can call out and win.
+          </p>
+        )}
+
+        {korlatozas && <p className="uzenet uzenet--info">{korlatozas}</p>}
+
+        {botMagyarazat && (
+          <p className="uzenet uzenet--oktato" data-teszt="bot-magyarazat">
+            {botMagyarazat.fajta === 'utes'
+              ? `The computer played the ${botMagyarazat.kezlapok.join(' and ')} and captured: ${botMagyarazat.asztaliLapok.join(', ')} — both sides add up to ${botMagyarazat.osszeg}.${botMagyarazat.tabla ? ' That cleared the table: a sweep!' : ''}${botMagyarazat.pontlapok.length ? ` Scoring card: ${botMagyarazat.pontlapok.join(', ')}.` : ''}`
+              : `The computer had no legal capture, so it laid down: ${botMagyarazat.kezlapok.join(', ')}.`}
+          </p>
+        )}
+
+        {segitsegNyitva && segitsegAdat.aktiv && (
+          <div className="segitseg" data-teszt="segitseg-panel">
+            <p>{segitsegAdat.szabalySzoveg}</p>
+            {segitsegAdat.szabalyosKezlapok.length > 0 && (
+              <p>
+                Hand cards that can capture:{' '}
+                {segitsegAdat.szabalyosKezlapok
+                  .map((id) => cardName(kezLapok.find((l) => l.id === id)!))
+                  .join(', ')}
+                .
+              </p>
+            )}
+            {segitsegAdat.osszegMagyarazat && (
+              <p>Your selection: {segitsegAdat.osszegMagyarazat}</p>
+            )}
+            <ul>
+              {segitsegAdat.ajanlatok.map((a) => (
+                <li key={a.asztaliLapok.join('-')}>{a.magyarazat}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
       <div className="sor sor--kez">
-        <h2 className="sor__cim">A te kezed ({kezLapok.length} lap)</h2>
-        <div className="lapsor" role="group" aria-label="Saját kézlapok">
+        <h2 className="sor__cim rejtett">Your hand ({lapok(kezLapok.length)})</h2>
+        <div
+          className="lapsor lapsor--kez"
+          role="group"
+          aria-label="Your hand cards"
+          style={{ '--oszlop': kezOszlop } as CSSProperties}
+        >
           {kezLapok.map((lap) => (
             <Kartya
               key={lap.id}
@@ -173,84 +283,34 @@ export function Jatekter({
         </div>
       </div>
 
-      <p className="allapotsor" role="status" aria-live="polite">
-        {botGondolkodik
-          ? 'A gép gondolkodik…'
-          : state.fazis === 'jatszma-vege'
-            ? `A játszma véget ért. Győztes: ${state.gyoztes === 'ember' ? 'Te' : 'a gép'}.`
-            : state.fazis === 'pontozva'
-              ? 'A leosztás pontozva.'
-              : emberKovetkezik
-                ? 'Te következel.'
-                : 'A gép következik.'}
-        {kivalasztottKez.length > 0 && ` Kijelölt kézlapok összege: ${kivalasztottKezOsszeg}.`}
-        {kivalasztottAsztal.length > 0 &&
-          ` Kijelölt asztali lapok összege: ${kivalasztottAsztalOsszeg}.`}
-      </p>
-
-      {korlatozas && <p className="uzenet uzenet--info">{korlatozas}</p>}
-
-      {uzenet && (
-        <p className="uzenet uzenet--hiba" role="alert">
-          {uzenet}
-        </p>
-      )}
-
-      {botMagyarazat && (
-        <p className="uzenet uzenet--oktato" data-teszt="bot-magyarazat">
-          {botMagyarazat.fajta === 'utes'
-            ? `A gép a(z) ${botMagyarazat.kezlapok.join(' és ')} lappal elvitte: ${botMagyarazat.asztaliLapok.join(', ')} — mindkét oldal összege ${botMagyarazat.osszeg}.${botMagyarazat.tabla ? ' Ezzel kiürült az asztal: tábla!' : ''}${botMagyarazat.pontlapok.length ? ` Pontszerző lap: ${botMagyarazat.pontlapok.join(', ')}.` : ''}`
-            : `A gépnek nem volt szabályos ütése, ezért lerakta: ${botMagyarazat.kezlapok.join(', ')}.`}
-        </p>
-      )}
-
-      {segitsegNyitva && segitsegAdat.aktiv && (
-        <div className="segitseg" data-teszt="segitseg-panel">
-          <p>{segitsegAdat.szabalySzoveg}</p>
-          {segitsegAdat.szabalyosKezlapok.length > 0 && (
-            <p>
-              Szabályos ütést adó kézlapok:{' '}
-              {segitsegAdat.szabalyosKezlapok
-                .map((id) => cardName(kezLapok.find((l) => l.id === id)!))
-                .join(', ')}
-              .
-            </p>
-          )}
-          {segitsegAdat.osszegMagyarazat && <p>Kijelölésed: {segitsegAdat.osszegMagyarazat}</p>}
-          <ul>
-            {segitsegAdat.ajanlatok.map((a) => (
-              <li key={a.asztaliLapok.join('-')}>{a.magyarazat}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="muveletsav" role="group" aria-label="Műveletek">
+      <div className="muveletsav" role="group" aria-label="Actions">
         <button
           type="button"
+          className="muveletsav__fo"
           onClick={() =>
             kuld({ type: 'utes', kezlapok: kivalasztottKez, asztaliLapok: kivalasztottAsztal })
           }
           disabled={!emberKovetkezik || kivalasztottKez.length === 0}
         >
-          Ütés
+          Capture
         </button>
         <button
           type="button"
+          className="muveletsav__fo"
           onClick={() => {
             const elso = kivalasztottKez[0];
             if (elso) kuld({ type: 'lerakas', kezlap: elso });
           }}
           disabled={!emberKovetkezik || kivalasztottKez.length !== 1}
         >
-          Lerakás
+          Lay down
         </button>
         <button
           type="button"
           onClick={tisztit}
           disabled={kivalasztottKez.length + kivalasztottAsztal.length === 0}
         >
-          Mégse
+          Cancel
         </button>
         <button
           type="button"
@@ -261,7 +321,7 @@ export function Jatekter({
           disabled={!segitseg}
           aria-pressed={segitsegNyitva}
         >
-          Segítség
+          Help
         </button>
         <button
           type="button"
@@ -269,32 +329,9 @@ export function Jatekter({
           onClick={() => kuld({ type: 'bemondas' })}
           disabled={state.fazis === 'jatszma-vege'}
         >
-          Kint vagyok
+          I'm out
         </button>
       </div>
-
-      {segitseg && bemondhato(state, 'ember') && state.fazis !== 'jatszma-vege' && (
-        <p className="uzenet uzenet--info" data-teszt="bemondas-jelzes">
-          Megvan a 11 biztos pontod: bemondhatod a győzelmet.
-        </p>
-      )}
-
-      <details className="pontbontas">
-        <summary>Pontbontás (folyó leosztás)</summary>
-        {(['ember', 'gep'] as PlayerId[]).map((jatekos) => (
-          <div key={jatekos}>
-            <h3>{jatekos === 'ember' ? 'Te' : 'Gép'}</h3>
-            <ul>
-              {bontas[jatekos].tetelek.map((t) => (
-                <li key={t.kategoria}>
-                  {t.cimke}: {t.pont} pont {t.biztos ? '(biztos)' : '(még nem dőlt el)'} —{' '}
-                  {t.reszletek}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </details>
     </section>
   );
 }

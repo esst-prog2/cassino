@@ -10,11 +10,11 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['kartyak/**/*.svg', 'ikonok/*.png', 'LICENC-kartyak.txt'],
       manifest: {
-        name: 'Magyar Kaszinó',
-        short_name: 'Kaszinó',
+        name: 'Hungarian Casino',
+        short_name: 'Casino',
         description:
-          'A magyar, kétjátékos Kaszinó kártyajáték telefonra: tanulás, gépi ellenfél, offline játék.',
-        lang: 'hu',
+          'Two-player Hungarian Casino card game for your phone: lessons, a computer opponent, offline play.',
+        lang: 'en',
         dir: 'ltr',
         start_url: './',
         scope: './',

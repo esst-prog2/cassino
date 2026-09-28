@@ -229,7 +229,7 @@ function magyarazatot(nezet: JatekosNezet, move: Move): BotMagyarazat {
 export function botLepes(nezet: JatekosNezet, opciok: BotOpciok): BotDontes {
   const lepesek = legalMoves(nezet.kez, nezet.asztal);
   if (lepesek.length === 0) {
-    throw new Error('A gépi ellenfélnek nincs szabályos lépése.');
+    throw new Error('The computer has no legal move.');
   }
   const move =
     opciok.szint === 'oktato'

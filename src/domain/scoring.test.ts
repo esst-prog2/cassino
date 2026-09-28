@@ -59,7 +59,7 @@ describe('Tételes pontszámítás (tasks 3.7)', () => {
     expect(b.ember.tetelek.find((t) => t.kategoria === 'kartyatobbseg')!.pont).toBe(0);
     expect(b.gep.tetelek.find((t) => t.kategoria === 'kartyatobbseg')!.pont).toBe(0);
     expect(b.ember.tetelek.find((t) => t.kategoria === 'kartyatobbseg')!.reszletek).toContain(
-      'holtverseny',
+      'tie',
     );
   });
 

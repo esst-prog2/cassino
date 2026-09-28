@@ -3,7 +3,7 @@
  */
 
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { AlkalmazasProvider } from './allapot';
+import { AlkalmazasProvider, useAlkalmazas } from './allapot';
 import type { AlkalmazasProviderProps } from './allapot';
 import { Jatek } from './screens/Jatek';
 import {
@@ -17,17 +17,35 @@ import {
 } from './screens/tobbi';
 import { FrissitesJelzes } from './components/FrissitesJelzes';
 
+/** Játék közben a segítségkapcsoló a fejlécben ül, hogy a játéktér egy képernyőre férjen. */
+function SegitsegKapcsolo() {
+  const { beallitasok, allitsdSegitseget } = useAlkalmazas();
+  return (
+    <label className="kapcsolo kapcsolo--fejlec">
+      <input
+        type="checkbox"
+        checked={beallitasok.segitseg}
+        onChange={(e) => allitsdSegitseget(e.target.checked)}
+      />
+      Help <span className="rejtett">{beallitasok.segitseg ? 'on' : 'off'}</span>
+    </label>
+  );
+}
+
 function Fejlec() {
   const hely = useLocation();
+  const { jatszma } = useAlkalmazas();
   const kezdolapon = hely.pathname === '/';
+  const jatekban = hely.pathname === '/jatek' && jatszma !== null;
   return (
-    <header className="fejlec">
+    <header className={jatekban ? 'fejlec fejlec--jatek' : 'fejlec'}>
       {!kezdolapon && (
         <Link className="vissza" to="/">
-          ← Kezdőoldal
+          ← Home
         </Link>
       )}
-      <span className="fejlec__cim">Magyar Kaszinó</span>
+      <span className="fejlec__cim">Hungarian Casino</span>
+      {jatekban && <SegitsegKapcsolo />}
     </header>
   );
 }
@@ -35,9 +53,9 @@ function Fejlec() {
 function NincsIlyenOldal() {
   return (
     <section className="lap">
-      <h1>Nincs ilyen oldal</h1>
+      <h1>Page not found</h1>
       <Link className="gomb" to="/">
-        Vissza a kezdőoldalra
+        Back to home
       </Link>
     </section>
   );
@@ -49,7 +67,7 @@ export function App(props: AppProps) {
   return (
     <AlkalmazasProvider {...props}>
       <a className="atugras" href="#fotartalom">
-        Ugrás a tartalomra
+        Skip to content
       </a>
       <Fejlec />
       <main id="fotartalom">

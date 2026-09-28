@@ -24,7 +24,7 @@ describe('Kapcsolható segítség (tasks 5.3)', () => {
     expect([...nezet.szabalyosKezlapok].sort()).toEqual(['K11', 'P4', 'T7']);
     // Kijelölés nélkül még nincs asztali ajánlat: fokozatos felfedés.
     expect(nezet.ajanlatok).toEqual([]);
-    expect(nezet.szabalySzoveg).toContain('ütnöd kell');
+    expect(nezet.szabalySzoveg).toContain('you must capture');
   });
 
   it('a kijelölt kézlapokhoz megmutatja a szabályos asztali kombinációkat és az összeget', () => {
@@ -32,7 +32,7 @@ describe('Kapcsolható segítség (tasks 5.3)', () => {
     const keszletek = nezet.ajanlatok.map((a) => [...a.asztaliLapok].sort().join(','));
     expect(keszletek).toContain('P5,T6');
     expect(keszletek).toContain('R11');
-    expect(nezet.osszegMagyarazat).toBe('kőr bubi (11) = 11');
+    expect(nezet.osszegMagyarazat).toBe('jack of hearts (11) = 11');
     expect(nezet.ajanlatok[0]?.magyarazat).toContain('=');
   });
 
@@ -45,7 +45,7 @@ describe('Kapcsolható segítség (tasks 5.3)', () => {
     const nezet = segitsegNezet(s, 'ember', [], true);
     expect(nezet.csakLerakas).toBe(true);
     expect(nezet.szabalyosKezlapok).toEqual([]);
-    expect(nezet.szabalySzoveg).toContain('egy lapot kell leraknod');
+    expect(nezet.szabalySzoveg).toContain('lay down exactly one card');
   });
 
   it('nem a soron lévő fél nem kap felfedést', () => {
