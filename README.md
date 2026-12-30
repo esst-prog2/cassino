@@ -122,3 +122,13 @@ Beállítások képernyőn egyetlen megerősített művelettel törölhető.
 - Narratív specifikáció: `openspec/changes/mobile-hungarian-casino-pwa/`
 - Műszaki modell: `.kotta/spec/` (184 node, 11 forma)
 - A megvalósítás során önállóan meghozott döntések: [DECISIONS.md](DECISIONS.md)
+
+## License
+
+This project is licensed under the MIT + No Capture License
+(MITNC-1.1).
+
+We support reciprocal access to AI research and development
+capabilities.
+
+See [LICENSE](LICENSE) for the full terms.
